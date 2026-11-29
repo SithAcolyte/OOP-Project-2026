@@ -4,11 +4,14 @@
  */
 package users;
 
+import java.io.Serializable;
+
 /**
  *
  * @author hteto
  */
-public class User {
+public class User implements Serializable {
+    private static final long serialVersionUID = 1L;
  
     //data members filds for user info
     private String userID;

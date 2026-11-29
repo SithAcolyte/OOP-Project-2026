@@ -9,13 +9,14 @@ package users;
  * @author hteto
  */
 public class Donor extends User {
+    private static final long serialVersionUID = 1L;
     
     private String collectionAddress;
     private String collectionInstructions;
     
     public Donor(String userID, String name,
             String phone, String email,
-            String collectionAddress, String collectionsInstructions){
+            String collectionAddress, String collectionInstructions){
         
         super(userID, name, phone, email);
         

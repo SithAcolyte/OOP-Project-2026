@@ -9,6 +9,7 @@ package users;
  * @author hteto
  */
 public class Recipient extends User {
+    private static final long serialVersionUID = 1L;
 
     private String preferredCollectionMethod;
 
