@@ -8,25 +8,28 @@ package food;
  *
  * @author jsisk
  */
-public abstract class FoodListing {
+public abstract class FoodListing implements Collectable {
     protected String listingID;
     protected String title;
-    protected double originalPrice;
-    protected double discountedPrice;
+    protected int quantity;
     protected String donorID;
 
     //Constructor
-    public FoodListing(String listingID, String title, double originalPrice, double discountedPrice, String donorID) {
+    public FoodListing(String listingID, String title, int quantity, String donorID) {
         this.listingID = listingID;
         this.title = title;
-        this.originalPrice = originalPrice;
-        this.discountedPrice = discountedPrice;
+        setQuantity(quantity);
         this.donorID = donorID;
     }
     
     //Abstract methods to be implemented by subclasses
     public abstract String getDetails();
-    public abstract double calculateDiscount();
+    
+    
+    @Override
+    public boolean isAvailable() {
+        return quantity > 0;
+    }
     
     //Getters and Setters
 
@@ -46,20 +49,12 @@ public abstract class FoodListing {
         this.title = title;
     }
 
-    public double getOriginalPrice() {
-        return originalPrice;
+    public int getQuantity() {
+        return quantity;
     }
 
-    public void setOriginalPrice(double originalPrice) {
-        this.originalPrice = originalPrice;
-    }
-
-    public double getDiscountedPrice() {
-        return discountedPrice;
-    }
-
-    public void setDiscountedPrice(double discountedPrice) {
-        this.discountedPrice = discountedPrice;
+    public void setQuantity(int quantity) {
+        this.quantity = quantity;
     }
 
     public String getDonorID() {
@@ -69,7 +64,5 @@ public abstract class FoodListing {
     public void setDonorID(String donorID) {
         this.donorID = donorID;
     }
-    
-    
-    
+  
 }
