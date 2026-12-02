@@ -1,60 +1,63 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
+/**
+ * FoodSaver user registration and profile management.
+ * @author ASH
  */
 package users;
 
-/**
- *
- * @author hteto
- */
-public class RegisterUserForm extends javax.swing.JFrame {
+public class ASHRegisterUserGUI extends javax.swing.JFrame {
 
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(RegisterUserForm.class.getName());
 
     /**
-     * Creates new form RegisterUserForm
+     * Creates new form ASHRegisterUserGUI
      */
-    //keey the manager that his form uses to access userList
-    private final UserManager userManager; //userManager field
-    private User editingUser;
+    // Share one manager so both forms work with the same ArrayList.
+    private final ASHUserManager userManager; //userManager field
+    private ASHUser editingUser;
 
-    //Constuctor : use the shared manager when opening this from the main menu
-    public RegisterUserForm() {
-        this(new UserManager());
+    // Open this screen with the application-wide manager.
+    public ASHRegisterUserGUI() {
+        this(ASHUserManager.getSharedInstance());
     }
 
-    public void loadUserForEditing(User user) {
-        editingUser = user;
+    public void loadUserForEditing(ASHUser user) {
+        editingUser = user; // Keep the actual list object for the Update button.
 
         nameTF.setText(user.getName());
         phoneTF.setText(user.getPhone());
         emailTF.setText(user.getEmail());
 
-        if (user instanceof Donor) {
-            Donor donor = (Donor) user;
+        if (user instanceof ASHDonor) {
+            ASHDonor donor = (ASHDonor) user;
             userTypeComboBox.setSelectedItem("Donor");
             collectionAddressTF.setText(donor.getCollectionAddress());
             collectionInstructionsTA.setText(donor.getCollectionInstructions());
-        } else if (user instanceof Recipient) {
-            Recipient recipient = (Recipient) user;
+        } else if (user instanceof ASHRecipient) {
+            ASHRecipient recipient = (ASHRecipient) user;
             userTypeComboBox.setSelectedItem("Recipient");
             collectionMethodComboBox.setSelectedItem(
                     recipient.getPreferredCollectionMethod());
         }
 
+        updateBtn.setEnabled(true); // Editing is now available.
         userTypeComboBox.setEnabled(false);
         registerBtn.setEnabled(false);
     }
 
-    //use the manager passes in by another form
-    public RegisterUserForm(UserManager userManager) {
+    // Accept the same manager when navigating from another user screen.
+    public ASHRegisterUserGUI(ASHUserManager userManager) {
         this.userManager = userManager;
-        initComponents(); //create the buttons, text fileds and panels
-        updateUserPanels(); //to define the selected userType
+        // NetBeans creates the existing components and layout.
+        initComponents();
+        setLocationRelativeTo(null); // Centre this screen for consistent navigation.
+        if (!userManager.getLastError().isEmpty()) {
+            javax.swing.JOptionPane.showMessageDialog(this, userManager.getLastError());
+        }
+        registerBtn.setEnabled(userManager.isDataLoaded());
+        updateBtn.setEnabled(false); // Select an existing profile before updating.
+        updateUserPanels(); // Show the fields for the selected role.
     }
 
-    //
+    // Show only the fields needed for the selected role.
     private void updateUserPanels() {
         boolean isDonor = "Donor".equals(userTypeComboBox.getSelectedItem());
 
@@ -261,27 +264,29 @@ public class RegisterUserForm extends javax.swing.JFrame {
 
     private void userTypeComboBoxActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_userTypeComboBoxActionPerformed
 
-        updateUserPanels(); //to callthe method for related panel
+        updateUserPanels(); // Show the panel for the selected role.
 
     }//GEN-LAST:event_userTypeComboBoxActionPerformed
 
     private void manageUsersBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_manageUsersBtnActionPerformed
-        new ManageUsersForm(userManager).setVisible(true);
-        this.dispose();
+        new ASHManageUsersGUI(userManager).setVisible(true);
+        this.dispose(); // Close this window after opening its destination.
     }//GEN-LAST:event_manageUsersBtnActionPerformed
 
     private void homeBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_homeBtnActionPerformed
         main.MainMenuForm menu = new main.MainMenuForm();
         menu.setLocationRelativeTo(null); //make sure it is in the center of the screen
         menu.setVisible(true); //open mainMenu
-        this.dispose(); //close the current form
+        this.dispose(); // Close this window after opening its destination.
     }//GEN-LAST:event_homeBtnActionPerformed
 
     private void registerBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_registerBtnActionPerformed
+        // Read input and remove accidental spaces at the beginning and end.
         String name = nameTF.getText().trim();
         String phone = phoneTF.getText().trim();
         String email = emailTF.getText().trim();
 
+        // Stop before changing any objects if required input is missing.
         if (name.isEmpty() || phone.isEmpty() || email.isEmpty()) {
             javax.swing.JOptionPane.showMessageDialog(
                     this, "Please enter a name, phone number and email.");
@@ -290,7 +295,8 @@ public class RegisterUserForm extends javax.swing.JFrame {
 
         String id = userManager.generateUserID(
                 (String) userTypeComboBox.getSelectedItem());
-        User user;
+        // One superclass reference can hold either subclass object.
+        ASHUser user;
 
         if ("Donor".equals(userTypeComboBox.getSelectedItem())) {
             String address = collectionAddressTF.getText().trim();
@@ -302,21 +308,24 @@ public class RegisterUserForm extends javax.swing.JFrame {
                 return;
             }
 
-            user = new Donor(id, name, phone, email, address, instructions);
+            user = new ASHDonor(id, name, phone, email, address, instructions);
         } else {
             String method = (String) collectionMethodComboBox.getSelectedItem();
-            user = new Recipient(id, name, phone, email, method);
+            user = new ASHRecipient(id, name, phone, email, method);
         }
 
-        userManager.addUser(user); //add profile in the arrayList
+        // Add the complete donor or recipient object to the shared ArrayList.
+        userManager.addUser(user);
+        // Saving returns false after a handled IOException; do not claim success.
         if (!userManager.saveUsers()) {
             javax.swing.JOptionPane.showMessageDialog(this,
-                    "The change was made in memory but could not be saved. See the Output window.");
+                    "The change is in memory but was not saved. " + userManager.getLastError());
             loadUserForEditing(user);
             return;
         }
-        new ManageUsersForm(userManager).setVisible(true); //can see anew profile
-        this.dispose();
+        javax.swing.JOptionPane.showMessageDialog(this, "Profile added and saved to ash-users.txt.");
+        new ASHManageUsersGUI(userManager).setVisible(true); // Display the new profile.
+        this.dispose(); // Close this window after opening its destination.
     }//GEN-LAST:event_registerBtnActionPerformed
 
     private void updateBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_updateBtnActionPerformed
@@ -326,17 +335,19 @@ public class RegisterUserForm extends javax.swing.JFrame {
             return;
         }
 
+        // Read input and remove accidental spaces at the beginning and end.
         String name = nameTF.getText().trim();
         String phone = phoneTF.getText().trim();
         String email = emailTF.getText().trim();
 
+        // Stop before changing any objects if required input is missing.
         if (name.isEmpty() || phone.isEmpty() || email.isEmpty()) {
             javax.swing.JOptionPane.showMessageDialog(this,
                     "Please enter a name, phone number and email.");
             return;
         }
 
-        if (editingUser instanceof Donor) {
+        if (editingUser instanceof ASHDonor) {
             String address = collectionAddressTF.getText().trim();
 
             if (address.isEmpty()) {
@@ -345,11 +356,11 @@ public class RegisterUserForm extends javax.swing.JFrame {
                 return;
             }
 
-            Donor donor = (Donor) editingUser;
+            ASHDonor donor = (ASHDonor) editingUser;
             donor.updateCollectionDetails(
                     address, collectionInstructionsTA.getText().trim());
-        } else if (editingUser instanceof Recipient) {
-            Recipient recipient = (Recipient) editingUser;
+        } else if (editingUser instanceof ASHRecipient) {
+            ASHRecipient recipient = (ASHRecipient) editingUser;
             recipient.setPreferredCollectionMethod(
                     (String) collectionMethodComboBox.getSelectedItem());
         }
@@ -357,18 +368,20 @@ public class RegisterUserForm extends javax.swing.JFrame {
         editingUser.setName(name);
         editingUser.updateContactDetail(phone, email);
 
+        // Saving returns false after a handled IOException; do not claim success.
         if (!userManager.saveUsers()) {
             javax.swing.JOptionPane.showMessageDialog(this,
-                    "The change was made in memory but could not be saved. See the Output window.");
+                    "The change is in memory but was not saved. " + userManager.getLastError());
             return;
         }
 
-        new ManageUsersForm(userManager).setVisible(true);
+        javax.swing.JOptionPane.showMessageDialog(this, "Profile updated and saved to ash-users.txt.");
+        new ASHManageUsersGUI(userManager).setVisible(true);
         dispose();
     }//GEN-LAST:event_updateBtnActionPerformed
 
     private void clearBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_clearBtnActionPerformed
-       System.out.println("Clear clicked");
+        // In edit mode, Clear restores the saved object values; otherwise it empties input.
         if (editingUser != null) {
             loadUserForEditing(editingUser);
             return;
@@ -385,31 +398,6 @@ public class RegisterUserForm extends javax.swing.JFrame {
         updateUserPanels();
         nameTF.requestFocusInWindow();
     }//GEN-LAST:event_clearBtnActionPerformed
-
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new RegisterUserForm().setVisible(true));
-    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton clearBtn;

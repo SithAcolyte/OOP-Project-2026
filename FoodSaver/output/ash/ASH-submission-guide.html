@@ -1,0 +1,1625 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<title>ASH FoodSaver submission guide and complete source</title>
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:1120px;margin:40px auto;padding:0 24px;color:#18302d}h1,h2,h3{line-height:1.2;color:#17654d}table{border-collapse:collapse;width:100%;margin:24px 0}th,td{border:1px solid #cbd9d2;padding:12px;text-align:left;vertical-align:top}th{background:#edf5ef}pre{background:#f4f6f5;padding:20px;overflow:auto;font:13px/1.5 Consolas,monospace;white-space:pre}code{font-family:Consolas,monospace}a{color:#17654d}.note{border-left:4px solid #39836a;padding:12px 20px;background:#edf5ef}@media print{body{max-width:none}pre{white-space:pre-wrap;overflow-wrap:anywhere}h2{break-before:page}tr{break-inside:avoid}}</style>
+<h1>ASH FoodSaver submission guide</h1>
+<p>Updated individual section: <code>users</code>. Prepared 2 December 2026.</p>
+<p>This guide contains the gap analysis, exact rename list, two-minute presentation script and complete Java source, including NetBeans-generated code. Changes have already been applied in the workspace.</p>
+<p class="note">Validation: all project Java sources compiled with JDK 25. The regression test passed 48 checks, including actual Swing Add, Search, Edit, Update, Delete and Home handlers. Both original .form files and every existing component variable name were preserved. All four original saved profiles were verified after conversion. A later additional profile was preserved too.</p>
+<h2>1. Gap analysis</h2><table><tr><th>Requirement</th><th>Original state</th><th>Implemented result</th></tr>
+<tr><td>Custom interface</td><td>Missing; Serializable was a Java marker interface, not a shared domain-method contract.</td><td>ASHUserProfile declares getDetails(), getRole() and updateContactDetail(). ASHUser implements it; subclasses inherit that contract.</td></tr>
+<tr><td>Inheritance and polymorphism</td><td>Already present: Donor and Recipient extended User and overrode getDetails(). The GUI did not demonstrate those calls.</td><td>Retained the hierarchy. The table calls getRole() through ASHUserProfile; double-click details calls the overridden getDetails().</td></tr>
+<tr><td>Three complete domain classes</td><td>User, Donor and Recipient existed; toString() overrides and individual donor setters were missing.</td><td>ASHUser, ASHDonor and ASHRecipient are concrete classes with private fields, constructors, accessors, toString() and domain methods. Shared accessors are inherited.</td></tr>
+<tr><td>ArrayList CRUD</td><td>Already present, including GUI search; search logic was inside the GUI.</td><td>ASHUserManager owns ArrayList&lt;ASHUser&gt;, validates duplicate IDs, provides searchUsers(), and deletes using Iterator.remove(). Blank Search displays all.</td></tr>
+<tr><td>File handling</td><td>Existing .txt file contained binary serialised objects, unlike the supplied text-file lesson.</td><td>FileReader/BufferedReader and FileWriter/BufferedWriter read/write ash-users.txt with try-catch and explicit close in finally. Multiline instructions and separators round-trip safely.</td></tr>
+<tr><td>Existing saved profiles</td><td>Renaming serialised Java classes would break direct loading of the old binary file.</td><td>Converted the four original profiles once, compared complete details, and left foodsaver-users.txt unchanged. New code uses ash-users.txt.</td></tr>
+<tr><td>Navigation and state</td><td>Two input screens and Home links existed. Reopening from Home constructed another manager.</td><td>A shared manager keeps the list consistent across navigation. MainMenuForm opens ASHRegisterUserGUI; main.FoodSaverApp remains the project launcher.</td></tr>
+<tr><td>GUI features and input</td><td>Registration, editing, search and deletion were already implemented.</td><td>Kept those features and added full-detail display. Registration accepts profile input; management accepts search input and selections. No new layout is required.</td></tr>
+<tr><td>NetBeans forms and naming</td><td>User classes lacked ASH; the two GUI names ended in Form.</td><td>Renamed both Java/.form pairs together, kept every existing GUI variable name, and preserved generated layout and form metadata.</td></tr>
+<tr><td>Build configuration</td><td>Project requested Java 26; the installed JDK is 25.</td><td>Set javac.source and javac.target to 25. Compiled all project sources successfully with JDK 25.</td></tr>
+</table><h2>2. Exact rename list</h2><p>All these files stay in the <code>users</code> package. The old names have already been replaced here; do not keep duplicate copies in Source Packages.</p><table><tr><th>Original</th><th>Current name</th></tr>
+<tr><td><code>User.java</code></td><td><code>ASHUser.java</code></td></tr>
+<tr><td><code>Donor.java</code></td><td><code>ASHDonor.java</code></td></tr>
+<tr><td><code>Recipient.java</code></td><td><code>ASHRecipient.java</code></td></tr>
+<tr><td><code>UserManager.java</code></td><td><code>ASHUserManager.java</code></td></tr>
+<tr><td><code>RegisterUserForm.java + .form</code></td><td><code>ASHRegisterUserGUI.java + .form</code></td></tr>
+<tr><td><code>ManageUsersForm.java + .form</code></td><td><code>ASHManageUsersGUI.java + .form</code></td></tr>
+<tr><td><code>New interface</code></td><td><code>ASHUserProfile.java</code></td></tr>
+</table><p><code>main.MainMenuForm</code> keeps its group name and now opens <code>users.ASHRegisterUserGUI</code>. <code>main.FoodSaverApp</code> remains the configured entry point. The other group sections retain their names and source code.</p>
+<h3>NetBeans steps</h3><ol><li>Refresh or reopen the existing FoodSaver project. The renames are already done on disk.</li><li>Check Source Packages → users: open ASHRegisterUserGUI and ASHManageUsersGUI in Design view. Each .java file must remain beside its matching .form file.</li><li>Set the Java platform to your installed JDK 25 if necessary. Project Properties → Run → Main Class remains main.FoodSaverApp.</li><li>Use Clean and Build to remove compiled classes with old names, then Run Project.</li></ol>
+<p>If applying these changes to another copy, use Refactor → Rename on each class and verify that NetBeans renames its .form partner and references. Then replace the complete source from this guide. Keep component identifiers such as nameTF, searchTF, usersTable and registerBtn exactly as supplied.</p>
+<h3>Data and errors</h3><p><code>ash-users.txt</code> is the new human-readable file in the application working directory. Its first line is ASH-USERS-1; each subsequent line has role, ID, name, phone, email and two role-specific fields separated by |. Percent, | and line breaks are escaped with simple String replacements. The old binary <code>foodsaver-users.txt</code> is retained as a backup and is not read by the new application.</p>
+<p>Save errors are shown in the GUI; changes remain in the shared in-memory list. A damaged existing input file blocks saving and mutation so it cannot be silently replaced with an empty list. Fix the file and restart to reload it. Like the basic lecture example, writing replaces the destination directly; it is not a transactional backup system.</p>
+<h3>Lecture alignment</h3><ul><li>Demo_file_IO.pdf, pages 3–17: explicit File, writer/reader, buffered stream, write/readLine, close and IOException handling. The implementation adds finally to ensure closure even after an error and corrects the slide's readLine/close typos.</li><li>Inheritance.pdf, pages 5–22: private fields, constructors, getters/setters, extends and super.</li><li>Interfaces.pdf, pages 5–9: public method declarations ending in semicolons and implements. Interface methods here are ordinary abstract declarations; they are not final methods.</li><li>Iterator.pdf, pages 4–6: hasNext(), next() and remove() on an ArrayList.</li><li>Design_Patterns.pdf: static shared instance and the simple singleton pattern.</li><li>OOP Concepts.pdf: classes, objects, encapsulation, comments and constructors.</li></ul><p>The ASH naming rule comes from your request. JDBC was supplied as reference material; your listed rubric requires file handling and does not require adding a database. The test harness uses reflection and temporary-file helpers only for verification; those are not part of the application design you need to present.</p>
+<h3>Scope and limits</h3><p>There are two existing input forms: registration/editing, and management with search input and row selection. Your section supports registration, search/display, editing, deletion and detailed profile viewing. This implementation addresses your supplied checklist; it is not a promise of a particular mark. Other group sections were compiled for integration, not reviewed against the full rubric. NetBeans Design view itself was not opened; form XML and generated layout were checked directly.</p>
+<h2>3. Two-minute presentation guide</h2>
+<h3>0:00–0:20 · Purpose and flow</h3><p>My section manages FoodSaver donors and recipients. The group project starts from FoodSaverApp, which opens the main menu. Users &amp; Donations opens my registration screen. From there I can register a profile, manage existing profiles, or return Home.</p>
+<h3>0:20–0:45 · Classes and inheritance</h3><p>I have three concrete domain classes: ASHUser, ASHDonor and ASHRecipient. ASHUser keeps the shared ID and contact fields private. The two subclasses extend it and call super in their constructors. Donors add collection addresses and instructions; recipients add a preferred collection method. Getters and setters control access to those fields.</p>
+<h3>0:45–1:10 · Interface and polymorphism</h3><p>ASHUserProfile is the shared contract. It declares methods for details, role and contact updates. ASHUser implements it, and the subclasses override the methods that differ. In the table, I call getRole through an interface reference. Double-clicking a row calls getDetails. Java chooses the donor or recipient version at runtime: that is polymorphism.</p>
+<h3>1:10–1:35 · ArrayList and GUI operations</h3><p>ASHUserManager stores both kinds of profile in an ArrayList of ASHUser objects. Register adds an object. Manage Users displays the list, and Search matches part of a name or ID. Clearing Search displays everyone. Edit opens the selected object for updating. Delete uses an Iterator to safely remove the selected object.</p>
+<h3>1:35–2:00 · Files and demonstration</h3><p>After adding, updating or deleting, I save the list as text using FileWriter and BufferedWriter. On startup, FileReader and BufferedReader rebuild the correct objects. Try-catch handles file errors, and finally closes the streams. I can demonstrate registering a donor, searching, editing, deleting, returning Home, and reopening the application to show persistence.</p>
+<h3>Live demonstration order</h3><ol><li>Run FoodSaverApp → Users &amp; Donations.</li><li>Register a donor, then a recipient. Point out the different input panels.</li><li>Search by part of a name. Clear the query and press Search to display everyone.</li><li>Double-click a row to show its subclass-specific details.</li><li>Select a row → Edit Selected → change a contact field → Update.</li><li>Select a demonstration profile → Delete Selected → confirm.</li><li>Use Home, reopen the section, then restart the app to demonstrate saved data.</li></ol>
+<h2>4. Complete Java files</h2><p>Every file below is included in full, with no omitted layout code or placeholders. Generated layout blocks are preserved so NetBeans can still manage them; explanatory comments focus on the authored logic.</p>
+<h3>src/users/ASHDonor.java</h3><pre><code>/**
+ * FoodSaver user registration and profile management.
+ * @author ASH
+ */
+package users;
+
+public class ASHDonor extends ASHUser {
+    
+    private String collectionAddress;
+    private String collectionInstructions;
+    
+    public ASHDonor(String userID, String name,
+            String phone, String email,
+            String collectionAddress, String collectionInstructions){
+        
+        // Initialise the shared fields using the superclass constructor.
+        super(userID, name, phone, email);
+        
+        // Save the value in this profile.
+        this.collectionAddress = collectionAddress;
+        // Save the value in this profile.
+        this.collectionInstructions = collectionInstructions;
+    }
+    
+    public String getCollectionAddress(){
+        return collectionAddress;
+    }
+    
+    public String getCollectionInstructions(){
+        return collectionInstructions;
+    }
+    
+    public void updateCollectionDetails(
+            String collectionAddress,
+            String collectionInstructions) {
+        
+        // Save the value in this profile.
+        this.collectionAddress = collectionAddress;
+        // Save the value in this profile.
+        this.collectionInstructions = collectionInstructions;        
+    }
+    
+    // Override the inherited method to include details specific to this role.
+    @Override
+    public String getDetails(){
+        return super.getDetails() + &quot;\nCollection Address: &quot; + collectionAddress+ &quot;\nCollection Instructions: &quot; + collectionInstructions;
+    }
+    
+
+    // The table calls this method through an ASHUser reference (polymorphism).
+    @Override
+    public String getRole() {
+        return &quot;Donor&quot;;
+    }
+
+    // Return the complete details when this object is displayed as text.
+    @Override
+    public String toString() {
+        return getDetails();
+    }
+
+    // Allow the collection address to be changed without exposing the field.
+    public void setCollectionAddress(String collectionAddress) {
+        // Save the value in this profile.
+        this.collectionAddress = collectionAddress;
+    }
+
+    // Allow the donor to revise their pickup instructions.
+    public void setCollectionInstructions(String collectionInstructions) {
+        // Save the value in this profile.
+        this.collectionInstructions = collectionInstructions;
+    }
+}
+</code></pre>
+<h3>src/users/ASHManageUsersGUI.java</h3><pre><code>/**
+ * FoodSaver user registration and profile management.
+ * @author ASH
+ */
+package users;
+
+public class ASHManageUsersGUI extends javax.swing.JFrame {
+    
+    
+    private final ASHUserManager userManager;
+    
+    public ASHManageUsersGUI(){
+        this(ASHUserManager.getSharedInstance());
+    }
+    /**
+     * Creates new form ASHManageUsersGUI
+     * @param userManager
+     */
+    public ASHManageUsersGUI(ASHUserManager userManager) {
+        this.userManager = userManager;
+        // NetBeans creates the existing components and layout.
+        initComponents();
+        setLocationRelativeTo(null); // Centre this screen for consistent navigation.
+        if (!userManager.getLastError().isEmpty()) {
+            javax.swing.JOptionPane.showMessageDialog(this, userManager.getLastError());
+        }
+
+        usersTable.setColumnSelectionAllowed(false); // Select a whole profile row.
+        usersTable.setRowSelectionAllowed(true);
+        usersTable.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        registerNewBtn.setEnabled(userManager.isDataLoaded());
+        editBtn.setEnabled(userManager.isDataLoaded());
+        deleteBtn.setEnabled(userManager.isDataLoaded());
+        searchTF.setToolTipText(&quot;Leave blank and press Search to display all users.&quot;);
+        usersTable.setToolTipText(&quot;Double-click a row to view the full profile details.&quot;);
+        // A mouse listener adds behaviour without changing any NetBeans component names.
+        usersTable.addMouseListener(new java.awt.event.MouseAdapter() {
+            @Override
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                if (evt.getClickCount() == 2) {
+                    showSelectedDetails();
+                }
+            }
+        });
+        displayUsers();
+    }
+
+    // Display subtype-specific information using the common interface contract.
+    private void showSelectedDetails() {
+        int row = usersTable.getSelectedRow();
+        if (row &lt; 0) {
+            return; // There is no profile to display when no row is selected.
+        }
+        int modelRow = usersTable.convertRowIndexToModel(row);
+        String id = (String) usersTable.getModel().getValueAt(modelRow, 0);
+        ASHUserProfile profile = userManager.findUser(id);
+        if (profile != null) {
+            // Same method call, different donor/recipient details: runtime polymorphism.
+            javax.swing.JOptionPane.showMessageDialog(this, profile.getDetails());
+        }
+    }
+    
+    // Display and search both use this method, avoiding duplicate table code.
+    private void displayUsers() {
+        javax.swing.table.DefaultTableModel model =
+                (javax.swing.table.DefaultTableModel) usersTable.getModel();
+        model.setRowCount(0); // Clear old rows so repeated searches do not duplicate them.
+        // A blank search returns every object; otherwise match part of an ID or name.
+        for (ASHUser user : userManager.searchUsers(searchTF.getText())) {
+            // Interface reference: the implementing object&#x27;s method is selected at runtime.
+            ASHUserProfile profile = user;
+            model.addRow(new Object[] {
+                user.getUserID(), user.getName(), profile.getRole(),
+                user.getPhone(), user.getEmail()
+            });
+        }
+    }
+
+    /**
+     * This method is called from within the constructor to initialize the form.
+     * WARNING: Do NOT modify this code. The content of this method is always
+     * regenerated by the Form Editor.
+     */
+    @SuppressWarnings(&quot;unchecked&quot;)
+    // &lt;editor-fold defaultstate=&quot;collapsed&quot; desc=&quot;Generated Code&quot;&gt;//GEN-BEGIN:initComponents
+    private void initComponents() {
+
+        titleLbl = new javax.swing.JLabel();
+        searchLbl = new javax.swing.JLabel();
+        searchTF = new javax.swing.JTextField();
+        searchBtn = new javax.swing.JButton();
+        usersScrollPane = new javax.swing.JScrollPane();
+        usersTable = new javax.swing.JTable();
+        registerNewBtn = new javax.swing.JButton();
+        editBtn = new javax.swing.JButton();
+        deleteBtn = new javax.swing.JButton();
+        homeBtn = new javax.swing.JButton();
+
+        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setTitle(&quot;Food Saver | Manage Users&quot;);
+
+        titleLbl.setFont(new java.awt.Font(&quot;Segoe UI&quot;, java.awt.Font.BOLD, 24));
+        titleLbl.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        titleLbl.setText(&quot;Food Saver: Manage Users&quot;);
+
+        searchLbl.setText(&quot;Search by User ID or Name&quot;);
+
+        searchBtn.setText(&quot;Search&quot;);
+        searchBtn.addActionListener(this::searchBtnActionPerformed);
+
+        usersTable.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null}
+            },
+            new String [] {
+                &quot;User ID&quot;, &quot;Name&quot;, &quot;Role&quot;, &quot;Phone&quot;, &quot;Email&quot;
+            }
+        ) {
+            Class[] types = new Class [] {
+                java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class
+            };
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false, false
+            };
+
+            public Class getColumnClass(int columnIndex) {
+                return types [columnIndex];
+            }
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        usersTable.setColumnSelectionAllowed(true);
+        usersScrollPane.setViewportView(usersTable);
+        usersTable.getColumnModel().getSelectionModel().setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+
+        registerNewBtn.setText(&quot;Register New User&quot;);
+        registerNewBtn.addActionListener(this::registerNewBtnActionPerformed);
+
+        editBtn.setText(&quot;Edit Selected&quot;);
+        editBtn.addActionListener(this::editBtnActionPerformed);
+
+        deleteBtn.setText(&quot;Delete Selected&quot;);
+        deleteBtn.addActionListener(this::deleteBtnActionPerformed);
+
+        homeBtn.setText(&quot;Home&quot;);
+        homeBtn.addActionListener(this::homeBtnActionPerformed);
+
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
+        getContentPane().setLayout(layout);
+        layout.setHorizontalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(layout.createSequentialGroup()
+                .addGap(20, 20, 20)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addComponent(titleLbl, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGroup(layout.createSequentialGroup()
+                .addComponent(searchLbl, javax.swing.GroupLayout.PREFERRED_SIZE, 180, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(10, 10, 10)
+                .addComponent(searchTF, javax.swing.GroupLayout.PREFERRED_SIZE, 220, Short.MAX_VALUE)
+                .addGap(10, 10, 10)
+                .addComponent(searchBtn, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addComponent(usersScrollPane, javax.swing.GroupLayout.PREFERRED_SIZE, 540, Short.MAX_VALUE)
+                .addGroup(layout.createSequentialGroup()
+                .addComponent(editBtn, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(8, 8, 8)
+                .addComponent(registerNewBtn, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(8, 8, 8)
+                .addComponent(deleteBtn, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(8, 8, 8)
+                .addComponent(homeBtn, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addGap(20, 20, 20)));
+        layout.setVerticalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(layout.createSequentialGroup()
+                .addGap(20, 20, 20)
+                .addComponent(titleLbl, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(16, 16, 16)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                .addComponent(searchLbl, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(searchTF, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(searchBtn, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(12, 12, 12)
+                .addComponent(usersScrollPane, javax.swing.GroupLayout.PREFERRED_SIZE, 220, Short.MAX_VALUE)
+                .addGap(12, 12, 12)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                .addComponent(editBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(registerNewBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(deleteBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(homeBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(20, 20, 20)));
+
+        pack();
+    }// &lt;/editor-fold&gt;//GEN-END:initComponents
+
+    private void registerNewBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_registerNewBtnActionPerformed
+        new ASHRegisterUserGUI(userManager).setVisible(true);
+        this.dispose(); // Close this window after opening its destination.
+    }//GEN-LAST:event_registerNewBtnActionPerformed
+
+    private void editBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_editBtnActionPerformed
+        // Use the selected row to find the stored ID, rather than a list index.
+        int row = usersTable.getSelectedRow();
+
+        if (row == -1) {
+            javax.swing.JOptionPane.showMessageDialog(this, &quot;Select a user first.&quot;);
+            return;
+        }
+
+        // Convert the visible row in case the table is sorted later.
+        int modelRow = usersTable.convertRowIndexToModel(row);
+        String userID = (String) usersTable.getModel().getValueAt(modelRow, 0);
+
+        for (ASHUser user : userManager.getUsers()) {
+            if (user.getUserID().equals(userID)) {
+                ASHRegisterUserGUI form = new ASHRegisterUserGUI(userManager);
+                form.loadUserForEditing(user);
+                form.setVisible(true);
+                dispose();
+                return;
+            }
+        }
+    }//GEN-LAST:event_editBtnActionPerformed
+
+    private void homeBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_homeBtnActionPerformed
+        main.MainMenuForm menu = new main.MainMenuForm();
+        menu.setLocationRelativeTo(null);
+        menu.setVisible(true);
+        this.dispose(); // Close this window after opening its destination.
+    }//GEN-LAST:event_homeBtnActionPerformed
+
+    private void searchBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_searchBtnActionPerformed
+        displayUsers();
+    }//GEN-LAST:event_searchBtnActionPerformed
+
+    private void deleteBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_deleteBtnActionPerformed
+        // Use the selected row to find the stored ID, rather than a list index.
+        int row = usersTable.getSelectedRow();
+        
+        if (row == -1) {
+            javax.swing.JOptionPane.showMessageDialog(this, &quot;Select a user first&quot;);
+            return;
+        }
+        
+        // Convert the visible row in case the table is sorted later.
+        int modelRow = usersTable.convertRowIndexToModel(row);
+        String userID = (String) usersTable.getModel().getValueAt(modelRow, 0);
+        
+        int choice = javax.swing.JOptionPane.showConfirmDialog(
+            this, &quot;Delete the selected user? &quot; , &quot;Confirm Delete&quot;,
+            javax.swing.JOptionPane.YES_NO_OPTION);
+        
+        if(choice == javax.swing.JOptionPane.YES_OPTION){
+            // Remove the matching object with an Iterator, as in the lecture notes.
+            userManager.deleteUser(userID);
+            displayUsers();
+            // Saving returns false after a handled IOException; do not claim success.
+            if (!userManager.saveUsers()) {
+                javax.swing.JOptionPane.showMessageDialog(this,
+                        &quot;The change is in memory but was not saved. &quot; + userManager.getLastError());
+                return;
+            }
+            javax.swing.JOptionPane.showMessageDialog(this, &quot;Profile deleted and file saved.&quot;);
+        }
+    }//GEN-LAST:event_deleteBtnActionPerformed
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton deleteBtn;
+    private javax.swing.JButton editBtn;
+    private javax.swing.JButton homeBtn;
+    private javax.swing.JButton registerNewBtn;
+    private javax.swing.JButton searchBtn;
+    private javax.swing.JLabel searchLbl;
+    private javax.swing.JTextField searchTF;
+    private javax.swing.JLabel titleLbl;
+    private javax.swing.JScrollPane usersScrollPane;
+    private javax.swing.JTable usersTable;
+    // End of variables declaration//GEN-END:variables
+
+}
+</code></pre>
+<h3>src/users/ASHRecipient.java</h3><pre><code>/**
+ * FoodSaver user registration and profile management.
+ * @author ASH
+ */
+package users;
+
+public class ASHRecipient extends ASHUser {
+
+    private String preferredCollectionMethod;
+
+    public ASHRecipient(String userID, String name, String phone,
+                     String email, String preferredCollectionMethod) {
+        // Initialise the shared fields using the superclass constructor.
+        super(userID, name, phone, email);
+        // Save the value in this profile.
+        this.preferredCollectionMethod = preferredCollectionMethod;
+    }
+
+    public String getPreferredCollectionMethod() {
+        return preferredCollectionMethod;
+    }
+
+    public void setPreferredCollectionMethod(String method) {
+        // Save the value in this profile.
+        this.preferredCollectionMethod = method;
+    }
+
+    // Override the inherited method to include details specific to this role.
+    @Override
+    public String getDetails() {
+        return super.getDetails()
+                + &quot;\nPreferred Collection Method: &quot; + preferredCollectionMethod;
+    }
+
+    // The table calls this method through an ASHUser reference (polymorphism).
+    @Override
+    public String getRole() {
+        return &quot;Recipient&quot;;
+    }
+
+    // Return the complete details when this object is displayed as text.
+    @Override
+    public String toString() {
+        return getDetails();
+    }
+}
+</code></pre>
+<h3>src/users/ASHRegisterUserGUI.java</h3><pre><code>/**
+ * FoodSaver user registration and profile management.
+ * @author ASH
+ */
+package users;
+
+public class ASHRegisterUserGUI extends javax.swing.JFrame {
+
+
+    /**
+     * Creates new form ASHRegisterUserGUI
+     */
+    // Share one manager so both forms work with the same ArrayList.
+    private final ASHUserManager userManager; //userManager field
+    private ASHUser editingUser;
+
+    // Open this screen with the application-wide manager.
+    public ASHRegisterUserGUI() {
+        this(ASHUserManager.getSharedInstance());
+    }
+
+    public void loadUserForEditing(ASHUser user) {
+        editingUser = user; // Keep the actual list object for the Update button.
+
+        nameTF.setText(user.getName());
+        phoneTF.setText(user.getPhone());
+        emailTF.setText(user.getEmail());
+
+        if (user instanceof ASHDonor) {
+            ASHDonor donor = (ASHDonor) user;
+            userTypeComboBox.setSelectedItem(&quot;Donor&quot;);
+            collectionAddressTF.setText(donor.getCollectionAddress());
+            collectionInstructionsTA.setText(donor.getCollectionInstructions());
+        } else if (user instanceof ASHRecipient) {
+            ASHRecipient recipient = (ASHRecipient) user;
+            userTypeComboBox.setSelectedItem(&quot;Recipient&quot;);
+            collectionMethodComboBox.setSelectedItem(
+                    recipient.getPreferredCollectionMethod());
+        }
+
+        updateBtn.setEnabled(true); // Editing is now available.
+        userTypeComboBox.setEnabled(false);
+        registerBtn.setEnabled(false);
+    }
+
+    // Accept the same manager when navigating from another user screen.
+    public ASHRegisterUserGUI(ASHUserManager userManager) {
+        this.userManager = userManager;
+        // NetBeans creates the existing components and layout.
+        initComponents();
+        setLocationRelativeTo(null); // Centre this screen for consistent navigation.
+        if (!userManager.getLastError().isEmpty()) {
+            javax.swing.JOptionPane.showMessageDialog(this, userManager.getLastError());
+        }
+        registerBtn.setEnabled(userManager.isDataLoaded());
+        updateBtn.setEnabled(false); // Select an existing profile before updating.
+        updateUserPanels(); // Show the fields for the selected role.
+    }
+
+    // Show only the fields needed for the selected role.
+    private void updateUserPanels() {
+        boolean isDonor = &quot;Donor&quot;.equals(userTypeComboBox.getSelectedItem());
+
+        donorPanel.setVisible(isDonor);
+        recipientPanel.setVisible(!isDonor);
+
+        pack();
+        revalidate();
+        repaint();
+    }
+
+    /**
+     * This method is called from within the constructor to initialize the form.
+     * WARNING: Do NOT modify this code. The content of this method is always
+     * regenerated by the Form Editor.
+     */
+    @SuppressWarnings(&quot;unchecked&quot;)
+    // &lt;editor-fold defaultstate=&quot;collapsed&quot; desc=&quot;Generated Code&quot;&gt;//GEN-BEGIN:initComponents
+    private void initComponents() {
+
+        titleLbl = new javax.swing.JLabel();
+        userTypeComboBox = new javax.swing.JComboBox&lt;&gt;();
+        userTypeLbl = new javax.swing.JLabel();
+        nameLbl = new javax.swing.JLabel();
+        nameTF = new javax.swing.JTextField();
+        jLabel1 = new javax.swing.JLabel();
+        emailLbl = new javax.swing.JLabel();
+        phoneTF = new javax.swing.JTextField();
+        emailTF = new javax.swing.JTextField();
+        donorPanel = new javax.swing.JPanel();
+        collectionAddressTF = new javax.swing.JTextField();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        collectionInstructionsTA = new javax.swing.JTextArea();
+        collectionInstructionsLbl = new javax.swing.JLabel();
+        collectionAddressLbl = new javax.swing.JLabel();
+        recipientPanel = new javax.swing.JPanel();
+        collectionMethodLbl = new javax.swing.JLabel();
+        collectionMethodComboBox = new javax.swing.JComboBox&lt;&gt;();
+        registerBtn = new javax.swing.JButton();
+        updateBtn = new javax.swing.JButton();
+        clearBtn = new javax.swing.JButton();
+        homeBtn = new javax.swing.JButton();
+        manageUsersBtn = new javax.swing.JButton();
+
+        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setTitle(&quot;Food Saver | Register User&quot;);
+
+        titleLbl.setFont(new java.awt.Font(&quot;Segoe UI&quot;, java.awt.Font.BOLD, 24));
+        titleLbl.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        titleLbl.setText(&quot;Food Saver: Register User&quot;);
+
+        userTypeComboBox.setModel(new javax.swing.DefaultComboBoxModel&lt;&gt;(new String[] { &quot;Donor&quot;, &quot;Recipient&quot; }));
+        userTypeComboBox.addActionListener(this::userTypeComboBoxActionPerformed);
+
+        userTypeLbl.setText(&quot;User Type&quot;);
+
+        nameLbl.setText(&quot;Name&quot;);
+
+        jLabel1.setText(&quot;Phone&quot;);
+
+        emailLbl.setText(&quot;Email&quot;);
+
+        donorPanel.setBorder(javax.swing.BorderFactory.createTitledBorder(&quot;Donor Details&quot;));
+
+        collectionInstructionsTA.setColumns(20);
+        collectionInstructionsTA.setRows(3);
+        collectionInstructionsTA.setText(&quot;\n\n&quot;);
+        jScrollPane1.setViewportView(collectionInstructionsTA);
+
+        collectionInstructionsLbl.setText(&quot;Collection Instructions&quot;);
+
+        collectionAddressLbl.setText(&quot;Collection Address&quot;);
+
+        javax.swing.GroupLayout donorPanelLayout = new javax.swing.GroupLayout(donorPanel);
+        donorPanel.setLayout(donorPanelLayout);
+        donorPanelLayout.setHorizontalGroup(donorPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(donorPanelLayout.createSequentialGroup()
+                .addGap(12, 12, 12)
+                .addGroup(donorPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addComponent(collectionAddressLbl, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(collectionInstructionsLbl, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(12, 12, 12)
+                .addGroup(donorPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addComponent(collectionAddressTF, javax.swing.GroupLayout.PREFERRED_SIZE, 260, Short.MAX_VALUE)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 260, Short.MAX_VALUE))
+                .addGap(12, 12, 12)));
+        donorPanelLayout.setVerticalGroup(donorPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(donorPanelLayout.createSequentialGroup()
+                .addGap(10, 10, 10)
+                .addGroup(donorPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                .addComponent(collectionAddressLbl, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(collectionAddressTF, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(10, 10, 10)
+                .addGroup(donorPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addComponent(collectionInstructionsLbl, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 72, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(10, 10, 10)));
+
+        recipientPanel.setBorder(javax.swing.BorderFactory.createTitledBorder(&quot;Recipient Details&quot;));
+
+        collectionMethodLbl.setText(&quot;Preferred Collection Method&quot;);
+
+        collectionMethodComboBox.setModel(new javax.swing.DefaultComboBoxModel&lt;&gt;(new String[] { &quot;Self-pickup&quot;, &quot;Volunteer collection&quot; }));
+
+        javax.swing.GroupLayout recipientPanelLayout = new javax.swing.GroupLayout(recipientPanel);
+        recipientPanel.setLayout(recipientPanelLayout);
+        recipientPanelLayout.setHorizontalGroup(recipientPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(recipientPanelLayout.createSequentialGroup()
+                .addGap(12, 12, 12)
+                .addComponent(collectionMethodLbl, javax.swing.GroupLayout.PREFERRED_SIZE, 190, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(12, 12, 12)
+                .addComponent(collectionMethodComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, 240, Short.MAX_VALUE)
+                .addGap(12, 12, 12)));
+        recipientPanelLayout.setVerticalGroup(recipientPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(recipientPanelLayout.createSequentialGroup()
+                .addGap(10, 10, 10)
+                .addGroup(recipientPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                .addComponent(collectionMethodLbl, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(collectionMethodComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(10, 10, 10)));
+
+        registerBtn.setText(&quot;Register&quot;);
+        registerBtn.addActionListener(this::registerBtnActionPerformed);
+
+        updateBtn.setText(&quot;Update&quot;);
+        updateBtn.addActionListener(this::updateBtnActionPerformed);
+
+        clearBtn.setText(&quot;Clear&quot;);
+        clearBtn.addActionListener(this::clearBtnActionPerformed);
+
+        homeBtn.setText(&quot;Home&quot;);
+        homeBtn.addActionListener(this::homeBtnActionPerformed);
+
+        manageUsersBtn.setText(&quot;Manage Users&quot;);
+        manageUsersBtn.addActionListener(this::manageUsersBtnActionPerformed);
+
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
+        getContentPane().setLayout(layout);
+        layout.setHorizontalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(layout.createSequentialGroup()
+                .addGap(20, 20, 20)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addComponent(titleLbl, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGroup(layout.createSequentialGroup()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addComponent(userTypeLbl, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(nameLbl, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(emailLbl, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(12, 12, 12)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addComponent(userTypeComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, 340, Short.MAX_VALUE)
+                .addComponent(nameTF, javax.swing.GroupLayout.PREFERRED_SIZE, 340, Short.MAX_VALUE)
+                .addComponent(phoneTF, javax.swing.GroupLayout.PREFERRED_SIZE, 340, Short.MAX_VALUE)
+                .addComponent(emailTF, javax.swing.GroupLayout.PREFERRED_SIZE, 340, Short.MAX_VALUE)))
+                .addComponent(donorPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(recipientPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGroup(layout.createSequentialGroup()
+                .addComponent(registerBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(8, 8, 8)
+                .addComponent(updateBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(8, 8, 8)
+                .addComponent(clearBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(8, 8, 8)
+                .addComponent(manageUsersBtn, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(8, 8, 8)
+                .addComponent(homeBtn, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addGap(20, 20, 20)));
+        layout.setVerticalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(layout.createSequentialGroup()
+                .addGap(20, 20, 20)
+                .addComponent(titleLbl, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(16, 16, 16)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                .addComponent(userTypeLbl, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(userTypeComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(10, 10, 10)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                .addComponent(nameLbl, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(nameTF, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(10, 10, 10)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(phoneTF, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(10, 10, 10)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                .addComponent(emailLbl, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(emailTF, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(10, 10, 10)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addComponent(donorPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(recipientPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(12, 12, 12)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                .addComponent(registerBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(updateBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(clearBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(manageUsersBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(homeBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(20, 20, 20)));
+
+        pack();
+    }// &lt;/editor-fold&gt;//GEN-END:initComponents
+
+    private void userTypeComboBoxActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_userTypeComboBoxActionPerformed
+
+        updateUserPanels(); // Show the panel for the selected role.
+
+    }//GEN-LAST:event_userTypeComboBoxActionPerformed
+
+    private void manageUsersBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_manageUsersBtnActionPerformed
+        new ASHManageUsersGUI(userManager).setVisible(true);
+        this.dispose(); // Close this window after opening its destination.
+    }//GEN-LAST:event_manageUsersBtnActionPerformed
+
+    private void homeBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_homeBtnActionPerformed
+        main.MainMenuForm menu = new main.MainMenuForm();
+        menu.setLocationRelativeTo(null); //make sure it is in the center of the screen
+        menu.setVisible(true); //open mainMenu
+        this.dispose(); // Close this window after opening its destination.
+    }//GEN-LAST:event_homeBtnActionPerformed
+
+    private void registerBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_registerBtnActionPerformed
+        // Read input and remove accidental spaces at the beginning and end.
+        String name = nameTF.getText().trim();
+        String phone = phoneTF.getText().trim();
+        String email = emailTF.getText().trim();
+
+        // Stop before changing any objects if required input is missing.
+        if (name.isEmpty() || phone.isEmpty() || email.isEmpty()) {
+            javax.swing.JOptionPane.showMessageDialog(
+                    this, &quot;Please enter a name, phone number and email.&quot;);
+            return;
+        }
+
+        String id = userManager.generateUserID(
+                (String) userTypeComboBox.getSelectedItem());
+        // One superclass reference can hold either subclass object.
+        ASHUser user;
+
+        if (&quot;Donor&quot;.equals(userTypeComboBox.getSelectedItem())) {
+            String address = collectionAddressTF.getText().trim();
+            String instructions = collectionInstructionsTA.getText().trim();
+
+            if (address.isEmpty()) {
+                javax.swing.JOptionPane.showMessageDialog(
+                        this, &quot;Please enter a collection address&quot;);
+                return;
+            }
+
+            user = new ASHDonor(id, name, phone, email, address, instructions);
+        } else {
+            String method = (String) collectionMethodComboBox.getSelectedItem();
+            user = new ASHRecipient(id, name, phone, email, method);
+        }
+
+        // Add the complete donor or recipient object to the shared ArrayList.
+        userManager.addUser(user);
+        // Saving returns false after a handled IOException; do not claim success.
+        if (!userManager.saveUsers()) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    &quot;The change is in memory but was not saved. &quot; + userManager.getLastError());
+            loadUserForEditing(user);
+            return;
+        }
+        javax.swing.JOptionPane.showMessageDialog(this, &quot;Profile added and saved to ash-users.txt.&quot;);
+        new ASHManageUsersGUI(userManager).setVisible(true); // Display the new profile.
+        this.dispose(); // Close this window after opening its destination.
+    }//GEN-LAST:event_registerBtnActionPerformed
+
+    private void updateBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_updateBtnActionPerformed
+        if (editingUser == null) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    &quot;Open a profile using Edit Selected first.&quot;);
+            return;
+        }
+
+        // Read input and remove accidental spaces at the beginning and end.
+        String name = nameTF.getText().trim();
+        String phone = phoneTF.getText().trim();
+        String email = emailTF.getText().trim();
+
+        // Stop before changing any objects if required input is missing.
+        if (name.isEmpty() || phone.isEmpty() || email.isEmpty()) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    &quot;Please enter a name, phone number and email.&quot;);
+            return;
+        }
+
+        if (editingUser instanceof ASHDonor) {
+            String address = collectionAddressTF.getText().trim();
+
+            if (address.isEmpty()) {
+                javax.swing.JOptionPane.showMessageDialog(this,
+                        &quot;Please enter a collection address.&quot;);
+                return;
+            }
+
+            ASHDonor donor = (ASHDonor) editingUser;
+            donor.updateCollectionDetails(
+                    address, collectionInstructionsTA.getText().trim());
+        } else if (editingUser instanceof ASHRecipient) {
+            ASHRecipient recipient = (ASHRecipient) editingUser;
+            recipient.setPreferredCollectionMethod(
+                    (String) collectionMethodComboBox.getSelectedItem());
+        }
+
+        editingUser.setName(name);
+        editingUser.updateContactDetail(phone, email);
+
+        // Saving returns false after a handled IOException; do not claim success.
+        if (!userManager.saveUsers()) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    &quot;The change is in memory but was not saved. &quot; + userManager.getLastError());
+            return;
+        }
+
+        javax.swing.JOptionPane.showMessageDialog(this, &quot;Profile updated and saved to ash-users.txt.&quot;);
+        new ASHManageUsersGUI(userManager).setVisible(true);
+        dispose();
+    }//GEN-LAST:event_updateBtnActionPerformed
+
+    private void clearBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_clearBtnActionPerformed
+        // In edit mode, Clear restores the saved object values; otherwise it empties input.
+        if (editingUser != null) {
+            loadUserForEditing(editingUser);
+            return;
+        }
+
+        nameTF.setText(&quot;&quot;);
+        phoneTF.setText(&quot;&quot;);
+        emailTF.setText(&quot;&quot;);
+        collectionAddressTF.setText(&quot;&quot;);
+        collectionInstructionsTA.setText(&quot;&quot;);
+
+        userTypeComboBox.setSelectedItem(&quot;Donor&quot;);
+        collectionMethodComboBox.setSelectedItem(&quot;Self-pickup&quot;);
+        updateUserPanels();
+        nameTF.requestFocusInWindow();
+    }//GEN-LAST:event_clearBtnActionPerformed
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton clearBtn;
+    private javax.swing.JLabel collectionAddressLbl;
+    private javax.swing.JTextField collectionAddressTF;
+    private javax.swing.JLabel collectionInstructionsLbl;
+    private javax.swing.JTextArea collectionInstructionsTA;
+    private javax.swing.JComboBox&lt;String&gt; collectionMethodComboBox;
+    private javax.swing.JLabel collectionMethodLbl;
+    private javax.swing.JPanel donorPanel;
+    private javax.swing.JLabel emailLbl;
+    private javax.swing.JTextField emailTF;
+    private javax.swing.JButton homeBtn;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JButton manageUsersBtn;
+    private javax.swing.JLabel nameLbl;
+    private javax.swing.JTextField nameTF;
+    private javax.swing.JTextField phoneTF;
+    private javax.swing.JPanel recipientPanel;
+    private javax.swing.JButton registerBtn;
+    private javax.swing.JLabel titleLbl;
+    private javax.swing.JButton updateBtn;
+    private javax.swing.JComboBox&lt;String&gt; userTypeComboBox;
+    private javax.swing.JLabel userTypeLbl;
+    // End of variables declaration//GEN-END:variables
+}
+</code></pre>
+<h3>src/users/ASHUser.java</h3><pre><code>/**
+ * FoodSaver user registration and profile management.
+ * @author ASH
+ */
+package users;
+
+
+public class ASHUser implements ASHUserProfile {
+ 
+    // Private fields hide the profile data; callers use getters and setters.
+    private String userID;
+    private String name;
+    private String phone;
+    private String email;
+
+    // The constructor gives each new object its own starting values.
+    public ASHUser(String userID, String name, String phone, String email) {
+        // Store the supplied value in this object.
+        this.userID = userID;
+        // Store the supplied value in this object.
+        this.name = name;
+        // Store the supplied value in this object.
+        this.phone = phone;
+        // Store the supplied value in this object.
+        this.email = email;
+    }
+
+    // Getters read one field; setters update that field on this object. 
+    public String getUserID() {
+        // Return this private field to the caller.
+        return userID;
+    }
+
+    public void setUserID(String userID) {
+        // Store the supplied value in this object.
+        this.userID = userID;
+    }
+
+    public String getName() {
+        // Return this private field to the caller.
+        return name;
+    }
+
+    public void setName(String name) {
+        // Store the supplied value in this object.
+        this.name = name;
+    }
+
+    public String getPhone() {
+        // Return this private field to the caller.
+        return phone;
+    }
+
+    public void setPhone(String phone) {
+        // Store the supplied value in this object.
+        this.phone = phone;
+    }
+
+    public String getEmail() {
+        // Return this private field to the caller.
+        return email;
+    }
+
+    public void setEmail(String email) {
+        // Store the supplied value in this object.
+        this.email = email;
+    }
+    
+    // to change contact details, for future editing
+    @Override
+    public void updateContactDetail(String phone, String email){
+        // Store the supplied value in this object.
+        this.phone = phone;
+        // Store the supplied value in this object.
+        this.email = email;
+    }
+    
+    //to display details
+    @Override
+    public String getDetails(){
+        return &quot;User ID: &quot; + userID + &quot;\nName: &quot; + name +
+         &quot;\nPhone: &quot; + phone + &quot;\nEmail: &quot; + email;       
+    }
+    
+    // A base user has a general role; subclasses override this method.
+    @Override
+    public String getRole() {
+        return &quot;User&quot;;
+    }
+
+    // Object.toString() now returns useful profile information for every subtype.
+    @Override
+    public String toString() {
+        // Dynamic dispatch calls a donor&#x27;s or recipient&#x27;s getDetails() at runtime.
+        return getDetails();
+    }
+}
+</code></pre>
+<h3>src/users/ASHUserManager.java</h3><pre><code>/**
+ * Stores profiles and reads/writes the lecturer-style text file.
+ * @author ASH
+ */
+package users;
+
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.Locale;
+import java.io.File;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+
+public class ASHUserManager {
+    // One static reference is shared by all windows (the singleton in the notes).
+    private static ASHUserManager sharedInstance;
+    // The list holds superclass references to donor and recipient objects.
+    private final ArrayList&lt;ASHUser&gt; users;
+    private final File userFile;
+    private String lastError;
+    private boolean dataLoaded;
+
+    public ASHUserManager() {
+        this(new File(&quot;ash-users.txt&quot;)); // Default file in the project working folder.
+    }
+
+    // An overloaded constructor lets tests use a separate file.
+    public ASHUserManager(File userFile) {
+        this.userFile = userFile;
+        users = new ArrayList&lt;ASHUser&gt;(); // Initialise before calling list methods.
+        lastError = &quot;&quot;;
+        dataLoaded = loadUsers(); // Restore saved profiles on startup.
+    }
+
+    public static ASHUserManager getSharedInstance() {
+        if (sharedInstance == null) {
+            sharedInstance = new ASHUserManager(); // Create only on the first call.
+        }
+        return sharedInstance; // Home navigation will reuse the same list.
+    }
+
+    public String getLastError() {
+        return lastError; // Let the GUI explain errors instead of crashing.
+    }
+
+    public boolean isDataLoaded() {
+        return dataLoaded; // Disable changes when an existing file cannot be read.
+    }
+
+    // Add a complete object after checking that its ID is unique.
+    public void addUser(ASHUser user) {
+        if (!dataLoaded) {
+            throw new IllegalStateException(&quot;Fix the data file and restart before adding users.&quot;);
+        }
+        if (user == null || user.getUserID() == null || user.getUserID().trim().isEmpty()) {
+            throw new IllegalArgumentException(&quot;A profile needs a user ID.&quot;);
+        }
+        if (findUser(user.getUserID()) != null) {
+            throw new IllegalArgumentException(&quot;That user ID already exists.&quot;);
+        }
+        users.add(user); // ArrayList grows automatically when adding an object.
+    }
+
+    public ArrayList&lt;ASHUser&gt; getUsers() {
+        // A copy stops callers accidentally adding/removing stored entries.
+        return new ArrayList&lt;ASHUser&gt;(users);
+    }
+
+    // Find an exact ID for editing, deletion or duplicate detection.
+    public ASHUser findUser(String userID) {
+        for (ASHUser user : users) {
+            if (user.getUserID().equalsIgnoreCase(userID)) {
+                return user;
+            }
+        }
+        return null; // No object matched the ID.
+    }
+
+    // Partial ID/name search; a blank query means Display All.
+    public ArrayList&lt;ASHUser&gt; searchUsers(String query) {
+        ArrayList&lt;ASHUser&gt; matches = new ArrayList&lt;ASHUser&gt;();
+        String text = query.trim().toLowerCase(Locale.ROOT);
+        for (ASHUser user : users) {
+            if (user.getUserID().toLowerCase(Locale.ROOT).contains(text)
+                    || user.getName().toLowerCase(Locale.ROOT).contains(text)) {
+                matches.add(user); // Collect matching objects for the GUI table.
+            }
+        }
+        return matches;
+    }
+
+    // Follow the lecture&#x27;s Iterator hasNext/next/remove technique.
+    public boolean deleteUser(String userID) {
+        if (!dataLoaded) {
+            return false;
+        }
+        Iterator&lt;ASHUser&gt; it = users.iterator();
+        while (it.hasNext()) { // Is there another profile?
+            ASHUser user = it.next(); // Get that object.
+            if (user.getUserID().equalsIgnoreCase(userID)) {
+                it.remove(); // Safely remove the most recently returned object.
+                return true;
+            }
+        }
+        return false; // Nothing was deleted because the ID was not found.
+    }
+
+    public String generateUserID(String userType) {
+        String prefix;
+        if (&quot;Donor&quot;.equals(userType)) {
+            prefix = &quot;D&quot;;
+        } else if (&quot;Recipient&quot;.equals(userType)) {
+            prefix = &quot;R&quot;;
+        } else {
+            throw new IllegalArgumentException(&quot;Unknown user type.&quot;);
+        }
+        int number = 1;
+        String id = String.format(Locale.ROOT, &quot;%s%03d&quot;, prefix, number);
+        while (findUser(id) != null) { // Skip existing IDs, even after deletion.
+            number++;
+            id = String.format(Locale.ROOT, &quot;%s%03d&quot;, prefix, number);
+        }
+        return id;
+    }
+
+    // Preserve separators and multiline instructions within one record line.
+    private String encode(String text) {
+        // Escape percent first so we do not change our newly added markers.
+        return text.replace(&quot;%&quot;, &quot;%25&quot;).replace(&quot;|&quot;, &quot;%7C&quot;)
+                .replace(&quot;\r&quot;, &quot;%0D&quot;).replace(&quot;\n&quot;, &quot;%0A&quot;);
+    }
+
+    private String decode(String text) {
+        // Restore percent last so literal text such as %0A remains literal text.
+        return text.replace(&quot;%7C&quot;, &quot;|&quot;).replace(&quot;%0D&quot;, &quot;\r&quot;)
+                .replace(&quot;%0A&quot;, &quot;\n&quot;).replace(&quot;%25&quot;, &quot;%&quot;);
+    }
+
+    public boolean saveUsers() {
+        if (!dataLoaded) {
+            lastError = &quot;Fix the unreadable data file and restart before saving.&quot;;
+            return false; // Never replace unreadable data with an empty list.
+        }
+        BufferedWriter bWriter = null;
+        boolean saved = false;
+        try {
+            // FileWriter and BufferedWriter match the text-file lecture example.
+            FileWriter fw = new FileWriter(userFile);
+            bWriter = new BufferedWriter(fw);
+            bWriter.write(&quot;ASH-USERS-1\n&quot;); // Identify our expected text format.
+            for (ASHUser user : users) {
+                String extra1 = &quot;&quot;;
+                String extra2 = &quot;&quot;;
+                if (user instanceof ASHDonor) {
+                    ASHDonor donor = (ASHDonor) user;
+                    extra1 = donor.getCollectionAddress();
+                    extra2 = donor.getCollectionInstructions();
+                } else if (user instanceof ASHRecipient) {
+                    ASHRecipient recipient = (ASHRecipient) user;
+                    extra1 = recipient.getPreferredCollectionMethod();
+                }
+                // The actual subclass supplies getRole(): this is polymorphism.
+                bWriter.write(user.getRole() + &quot;|&quot; + encode(user.getUserID()) + &quot;|&quot;
+                        + encode(user.getName()) + &quot;|&quot; + encode(user.getPhone()) + &quot;|&quot;
+                        + encode(user.getEmail()) + &quot;|&quot; + encode(extra1) + &quot;|&quot; + encode(extra2));
+                bWriter.write(&quot;\n&quot;); // Put the next profile on a new line.
+            }
+            saved = true;
+            lastError = &quot;&quot;;
+        } catch (IOException e) {
+            lastError = &quot;Problem writing &quot; + userFile + &quot;: &quot; + e.getMessage();
+            System.out.println(lastError);
+        } finally {
+            // finally runs even after an exception, allowing reliable stream closure.
+            if (bWriter != null) {
+                try {
+                    bWriter.close(); // Flush the buffered text and release the file.
+                } catch (IOException e) {
+                    lastError = &quot;Problem closing the saved file: &quot; + e.getMessage();
+                    saved = false; // A failed flush must not be reported as success.
+                }
+            }
+        }
+        return saved;
+    }
+
+    private boolean loadUsers() {
+        if (!userFile.exists()) {
+            return true; // First run: saving later will create the file.
+        }
+        BufferedReader bReader = null;
+        ArrayList&lt;ASHUser&gt; loadedUsers = new ArrayList&lt;ASHUser&gt;();
+        boolean loaded = false;
+        try {
+            FileReader fr = new FileReader(userFile);
+            bReader = new BufferedReader(fr);
+            if (!&quot;ASH-USERS-1&quot;.equals(bReader.readLine())) {
+                throw new IOException(&quot;Unrecognised file header.&quot;);
+            }
+            String line = bReader.readLine(); // First profile after the header.
+            while (line != null) { // null means end of file, as in the notes.
+                // -1 preserves the empty last field used for recipients.
+                String[] fields = line.split(&quot;\\|&quot;, -1);
+                if (fields.length != 7) {
+                    throw new IOException(&quot;A profile must contain seven fields.&quot;);
+                }
+                for (int i = 1; i &lt; fields.length; i++) {
+                    fields[i] = decode(fields[i]);
+                }
+                if (fields[1].trim().isEmpty() || fields[2].trim().isEmpty()
+                        || fields[3].trim().isEmpty() || fields[4].trim().isEmpty()) {
+                    throw new IOException(&quot;A profile is missing required details.&quot;);
+                }
+                for (ASHUser existing : loadedUsers) {
+                    if (existing.getUserID().equalsIgnoreCase(fields[1])) {
+                        throw new IOException(&quot;Duplicate user ID in the file.&quot;);
+                    }
+                }
+                ASHUser user; // Rebuild the correct subclass from its role label.
+                if (&quot;Donor&quot;.equals(fields[0])) {
+                    if (fields[5].trim().isEmpty()) {
+                        throw new IOException(&quot;A donor needs a collection address.&quot;);
+                    }
+                    user = new ASHDonor(fields[1], fields[2], fields[3], fields[4], fields[5], fields[6]);
+                } else if (&quot;Recipient&quot;.equals(fields[0])) {
+                    if (!&quot;Self-pickup&quot;.equals(fields[5]) &amp;&amp; !&quot;Volunteer collection&quot;.equals(fields[5])) {
+                        throw new IOException(&quot;Invalid recipient collection method.&quot;);
+                    }
+                    user = new ASHRecipient(fields[1], fields[2], fields[3], fields[4], fields[5]);
+                } else if (&quot;User&quot;.equals(fields[0])) {
+                    user = new ASHUser(fields[1], fields[2], fields[3], fields[4]);
+                } else {
+                    throw new IOException(&quot;Unknown profile type.&quot;);
+                }
+                loadedUsers.add(user);
+                line = bReader.readLine(); // Advance so the loop eventually finishes.
+            }
+            loaded = true;
+        } catch (IOException e) {
+            lastError = &quot;Problem reading &quot; + userFile + &quot;: &quot; + e.getMessage();
+            System.out.println(lastError);
+        } finally {
+            if (bReader != null) {
+                try {
+                    bReader.close(); // Release the file even when reading fails.
+                } catch (IOException e) {
+                    lastError = &quot;Problem closing the input file: &quot; + e.getMessage();
+                    loaded = false;
+                }
+            }
+        }
+        if (loaded) {
+            // Publish only a complete valid read, never a partially loaded list.
+            users.addAll(loadedUsers);
+        }
+        return loaded;
+    }
+
+    @Override
+    public String toString() {
+        return &quot;User manager: &quot; + users.size() + &quot; profiles in &quot; + userFile;
+    }
+}
+</code></pre>
+<h3>src/users/ASHUserProfile.java</h3><pre><code>/**
+ * Shared behaviour promised by every FoodSaver user profile.
+ * @author ASH
+ */
+package users;
+
+// An interface declares WHAT a profile can do; implementing classes provide HOW.
+public interface ASHUserProfile {
+    // Method declarations end with semicolons because the bodies are in ASHUser.
+    public String getDetails();
+
+    // Donors and recipients provide different roles using the same method name.
+    public String getRole();
+
+    // All profile types support updating their shared contact information.
+    public void updateContactDetail(String phone, String email);
+}
+</code></pre>
+<h3>src/main/MainMenuForm.java</h3><pre><code>/**
+ * Group landing screen; ASH updated the users navigation link.
+ * @author ASH
+ */
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
+ */
+package main;
+
+/**
+ *
+ * @author hteto
+ */
+public class MainMenuForm extends javax.swing.JFrame {
+    
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(MainMenuForm.class.getName());
+
+    /**
+     * Creates new form MainMenuForm
+     */
+    public MainMenuForm() {
+        initComponents();
+    }
+
+    /**
+     * This method is called from within the constructor to initialize the form.
+     * WARNING: Do NOT modify this code. The content of this method is always
+     * regenerated by the Form Editor.
+     */
+    @SuppressWarnings(&quot;unchecked&quot;)
+    // &lt;editor-fold defaultstate=&quot;collapsed&quot; desc=&quot;Generated Code&quot;&gt;//GEN-BEGIN:initComponents
+    private void initComponents() {
+
+        foodListingsBtn = new javax.swing.JButton();
+        collectionsBtn = new javax.swing.JButton();
+        userDonationsBtn = new javax.swing.JButton();
+        titleLbl = new javax.swing.JLabel();
+        subtitleLbl = new javax.swing.JLabel();
+
+        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setTitle(&quot;Food Saver | Main Menu&quot;);
+
+        foodListingsBtn.setFont(new java.awt.Font(&quot;Segoe UI&quot;, 1, 15)); // NOI18N
+        foodListingsBtn.setText(&quot;Food Listings&quot;);
+        foodListingsBtn.addActionListener(this::foodListingsBtnActionPerformed);
+
+        collectionsBtn.setFont(new java.awt.Font(&quot;Segoe UI&quot;, 1, 15)); // NOI18N
+        collectionsBtn.setText(&quot;Requests &amp; Collections&quot;);
+        collectionsBtn.addActionListener(this::collectionsBtnActionPerformed);
+
+        userDonationsBtn.setFont(new java.awt.Font(&quot;Segoe UI&quot;, 1, 15)); // NOI18N
+        userDonationsBtn.setText(&quot;Users &amp; Donations&quot;);
+        userDonationsBtn.addActionListener(this::userDonationsBtnActionPerformed);
+
+        titleLbl.setFont(new java.awt.Font(&quot;Segoe UI&quot;, 1, 30)); // NOI18N
+        titleLbl.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        titleLbl.setText(&quot;Food Saver&quot;);
+
+        subtitleLbl.setFont(new java.awt.Font(&quot;Segoe UI&quot;, 0, 14)); // NOI18N
+        subtitleLbl.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        subtitleLbl.setText(&quot;Share surplus food. Reduce waste.&quot;);
+
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
+        getContentPane().setLayout(layout);
+        layout.setHorizontalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(layout.createSequentialGroup()
+                .addGap(24, 24, 24)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addComponent(titleLbl, javax.swing.GroupLayout.PREFERRED_SIZE, 300, Short.MAX_VALUE)
+                .addComponent(subtitleLbl, javax.swing.GroupLayout.PREFERRED_SIZE, 300, Short.MAX_VALUE)
+                .addComponent(foodListingsBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 300, Short.MAX_VALUE)
+                .addComponent(collectionsBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 300, Short.MAX_VALUE)
+                .addComponent(userDonationsBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 300, Short.MAX_VALUE))
+                .addGap(24, 24, 24)));
+        layout.setVerticalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(layout.createSequentialGroup()
+                .addGap(24, 24, 24)
+                .addComponent(titleLbl, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(6, 6, 6)
+                .addComponent(subtitleLbl, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(20, 20, 20)
+                .addComponent(foodListingsBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(10, 10, 10)
+                .addComponent(collectionsBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(10, 10, 10)
+                .addComponent(userDonationsBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(24, 24, 24)));
+
+        pack();
+    }// &lt;/editor-fold&gt;//GEN-END:initComponents
+
+    private void collectionsBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_collectionsBtnActionPerformed
+        //Opens the Reservation GUI (reservation package)
+        //Reservation.ReservationGUI resGUI = new Reservation.ReservationGUI();
+        //resGUI.setLocationRelativeTo(null);
+        //resGUI.setVisible(true);
+        new Reservation.ReservationGUI().setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_collectionsBtnActionPerformed
+
+    private void userDonationsBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_userDonationsBtnActionPerformed
+        //Opens the User Registration form (users package)
+        //users.ASHRegisterUserGUI userForm = new users.ASHRegisterUserGUI(); //to create users registration window
+        // userForm.setLocationRelativeTo(null); //to show the window in the middle of the screen 
+        //userForm.setVisible(true); //to open in the window
+        new users.ASHRegisterUserGUI().setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_userDonationsBtnActionPerformed
+
+    private void foodListingsBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_foodListingsBtnActionPerformed
+        new food.FoodListingGUI().setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_foodListingsBtnActionPerformed
+
+    /**
+     * @param args the command line arguments
+     */
+    public static void main(String args[]) {
+        /* Set the Nimbus look and feel */
+        //&lt;editor-fold defaultstate=&quot;collapsed&quot; desc=&quot; Look and feel setting code (optional) &quot;&gt;
+        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
+         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
+         */
+        try {
+            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
+                if (&quot;Nimbus&quot;.equals(info.getName())) {
+                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
+                    break;
+                }
+            }
+        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
+            logger.log(java.util.logging.Level.SEVERE, null, ex);
+        }
+        //&lt;/editor-fold&gt;
+
+        /* Create and display the form */
+        java.awt.EventQueue.invokeLater(() -&gt; new MainMenuForm().setVisible(true));
+    }
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton collectionsBtn;
+    private javax.swing.JButton foodListingsBtn;
+    private javax.swing.JLabel subtitleLbl;
+    private javax.swing.JLabel titleLbl;
+    private javax.swing.JButton userDonationsBtn;
+    // End of variables declaration//GEN-END:variables
+   
+}
+</code></pre>
+<h3>test/users/ASHUserManagerTest.java</h3><pre><code>/**
+ * Small regression checks using separate test files, not the real profiles.
+ * @author ASH
+ */
+package users;
+
+import java.io.File;
+import java.nio.file.Files;
+import javax.swing.JButton;
+import javax.swing.JTable;
+import javax.swing.JTextField;
+import javax.swing.SwingUtilities;
+
+public class ASHUserManagerTest {
+    private static int checks;
+
+    private static void check(boolean passed, String message) {
+        checks++;
+        if (!passed) {
+            throw new AssertionError(message);
+        }
+    }
+
+    // Reflection only in this test: production GUI fields remain private and unchanged.
+    private static Object component(Object form, String name) throws Exception {
+        java.lang.reflect.Field field = form.getClass().getDeclaredField(name);
+        field.setAccessible(true);
+        return field.get(form);
+    }
+
+    public static void main(String[] args) throws Exception {
+        File directory = Files.createTempDirectory(new File(&quot;tmp/ash&quot;).toPath(), &quot;test-&quot;).toFile();
+        File file = new File(directory, &quot;users.txt&quot;);
+        ASHUserManager manager = new ASHUserManager(file);
+        check(manager.isDataLoaded() &amp;&amp; manager.getUsers().isEmpty(), &quot;First run should be empty&quot;);
+        ASHDonor donor = new ASHDonor(&quot;D001&quot;, &quot;Alice&quot;, &quot;0123&quot;, &quot;a@example.com&quot;,
+                &quot;NCI | Dublin&quot;, &quot;Ring bell\nWait here\r\n100% ready %0A&quot;);
+        ASHRecipient recipient = new ASHRecipient(&quot;R001&quot;, &quot;Bob&quot;, &quot;0456&quot;, &quot;b@example.com&quot;, &quot;Self-pickup&quot;);
+        manager.addUser(donor);
+        manager.addUser(recipient);
+        check(manager.getUsers().size() == 2, &quot;Add both subclasses&quot;);
+        check(manager.searchUsers(&quot;&quot;).size() == 2, &quot;Blank search displays all&quot;);
+        check(manager.searchUsers(&quot; ALI &quot;).get(0) == donor, &quot;Partial case-insensitive name search&quot;);
+        check(manager.searchUsers(&quot;r001&quot;).get(0) == recipient, &quot;Case-insensitive ID search&quot;);
+        check(manager.searchUsers(&quot;missing&quot;).isEmpty(), &quot;Missing query&quot;);
+        check(manager.generateUserID(&quot;Donor&quot;).equals(&quot;D002&quot;), &quot;No duplicate generated ID&quot;);
+        boolean duplicateRejected = false;
+        try {
+            manager.addUser(donor);
+        } catch (IllegalArgumentException ex) {
+            duplicateRejected = true;
+        }
+        check(duplicateRejected, &quot;Duplicate ID rejected&quot;);
+        ASHUserProfile profile = donor;
+        check(profile.getRole().equals(&quot;Donor&quot;) &amp;&amp; profile.getDetails().contains(&quot;NCI | Dublin&quot;), &quot;Interface dispatch&quot;);
+        ASHUser base = recipient;
+        check(base.toString().contains(&quot;Self-pickup&quot;), &quot;Overridden details through superclass&quot;);
+        check(new ASHUser(&quot;U001&quot;, &quot;General&quot;, &quot;1&quot;, &quot;g@example.com&quot;).getRole().equals(&quot;User&quot;), &quot;Third concrete domain class&quot;);
+        manager.getUsers().clear();
+        check(manager.getUsers().size() == 2, &quot;List structure is encapsulated&quot;);
+        check(manager.saveUsers(), &quot;Save text&quot;);
+        check(Files.readString(file.toPath()).startsWith(&quot;ASH-USERS-1&quot;), &quot;Human-readable header&quot;);
+        ASHUserManager loaded = new ASHUserManager(file);
+        check(loaded.isDataLoaded() &amp;&amp; loaded.getUsers().size() == 2, &quot;Reload both objects&quot;);
+        check(loaded.findUser(&quot;D001&quot;) instanceof ASHDonor, &quot;Restore donor subclass&quot;);
+        check(loaded.findUser(&quot;R001&quot;) instanceof ASHRecipient, &quot;Restore recipient subclass&quot;);
+        check(((ASHDonor) loaded.findUser(&quot;D001&quot;)).getCollectionInstructions().equals(donor.getCollectionInstructions()), &quot;Multiline percent and separator round-trip&quot;);
+        loaded.findUser(&quot;R001&quot;).updateContactDetail(&quot;0999&quot;, &quot;new@example.com&quot;);
+        check(loaded.saveUsers(), &quot;Save edited contact&quot;);
+        loaded = new ASHUserManager(file);
+        check(loaded.findUser(&quot;R001&quot;).getPhone().equals(&quot;0999&quot;), &quot;Update survives reload&quot;);
+        check(loaded.deleteUser(&quot;d001&quot;), &quot;Delete case-insensitive ID&quot;);
+        check(!loaded.deleteUser(&quot;missing&quot;), &quot;Delete unknown ID&quot;);
+        check(loaded.saveUsers() &amp;&amp; new ASHUserManager(file).getUsers().size() == 1, &quot;Delete survives reload&quot;);
+
+        String[] invalidFiles = {&quot;bad header&quot;, &quot;ASH-USERS-1\nshort\n&quot;,
+            &quot;ASH-USERS-1\nUnknown|A|Name|1|a@b||\n&quot;,
+            &quot;ASH-USERS-1\nUser|A|Name|1|a@b||\nUser|A|Name|1|a@b||\n&quot;};
+        for (String invalid : invalidFiles) {
+            File badFile = new File(directory, &quot;bad.txt&quot;);
+            Files.writeString(badFile.toPath(), invalid);
+            ASHUserManager bad = new ASHUserManager(badFile);
+            check(!bad.isDataLoaded() &amp;&amp; bad.getUsers().isEmpty(), &quot;Bad file rejected without partial load&quot;);
+            check(!bad.saveUsers() &amp;&amp; Files.readString(badFile.toPath()).equals(invalid), &quot;Bad file not overwritten&quot;);
+        }
+        File missingParent = new File(directory, &quot;absent/users.txt&quot;);
+        ASHUserManager cannotSave = new ASHUserManager(missingParent);
+        cannotSave.addUser(donor);
+        check(!cannotSave.saveUsers() &amp;&amp; !cannotSave.getLastError().isEmpty(), &quot;IOException caught on write&quot;);
+
+        // Construct both Swing forms on the event dispatch thread and test actual components.
+        SwingUtilities.invokeAndWait(() -&gt; {
+            ASHManageUsersGUI manage = new ASHManageUsersGUI(manager);
+            ASHRegisterUserGUI register = new ASHRegisterUserGUI(manager);
+            try {
+                JTable table = (JTable) component(manage, &quot;usersTable&quot;);
+                check(table.getRowCount() == 2, &quot;GUI displays list&quot;);
+                check(table.getValueAt(0, 2).equals(&quot;Donor&quot;), &quot;GUI polymorphic role&quot;);
+                ((JTextField) component(manage, &quot;searchTF&quot;)).setText(&quot;bob&quot;);
+                ((JButton) component(manage, &quot;searchBtn&quot;)).doClick();
+                check(table.getRowCount() == 1 &amp;&amp; table.getValueAt(0, 0).equals(&quot;R001&quot;), &quot;GUI Search button&quot;);
+                ((JTextField) component(manage, &quot;searchTF&quot;)).setText(&quot;&quot;);
+                ((JButton) component(manage, &quot;searchBtn&quot;)).doClick();
+                check(table.getRowCount() == 2, &quot;GUI Display All&quot;);
+                register.loadUserForEditing(donor);
+                check(((JTextField) component(register, &quot;nameTF&quot;)).getText().equals(&quot;Alice&quot;), &quot;Edit loads selected object&quot;);
+                check(((JButton) component(register, &quot;updateBtn&quot;)).isEnabled(), &quot;Update enabled for existing profile&quot;);
+                check(!((JButton) component(register, &quot;registerBtn&quot;)).isEnabled(), &quot;Edit cannot create duplicate profile&quot;);
+            } catch (Exception ex) {
+                throw new RuntimeException(ex);
+            } finally {
+                manage.dispose();
+                register.dispose();
+            }
+        });
+        // Exercise real Add, Edit, Update and Delete button handlers with isolated data.
+        SwingUtilities.invokeAndWait(() -&gt; {
+            ASHRegisterUserGUI form = new ASHRegisterUserGUI(manager);
+            // Automatically acknowledge test dialogs, including the delete confirmation.
+            javax.swing.Timer dialogs = new javax.swing.Timer(100, evt -&gt; {
+                for (java.awt.Window window : java.awt.Window.getWindows()) {
+                    if (window instanceof javax.swing.JDialog &amp;&amp; window.isVisible()) {
+                        javax.swing.JDialog dialog = (javax.swing.JDialog) window;
+                        for (java.awt.Component child : dialog.getContentPane().getComponents()) {
+                            if (child instanceof javax.swing.JOptionPane) {
+                                ((javax.swing.JOptionPane) child).setValue(javax.swing.JOptionPane.YES_OPTION);
+                            }
+                        }
+                        dialog.dispose();
+                    }
+                }
+            });
+            dialogs.start();
+            try {
+                // Missing fields must not add an object.
+                ((JButton) component(form, &quot;registerBtn&quot;)).doClick();
+                check(manager.getUsers().size() == 2, &quot;GUI rejects missing input&quot;);
+                ((JTextField) component(form, &quot;nameTF&quot;)).setText(&quot;Carol&quot;);
+                ((JTextField) component(form, &quot;phoneTF&quot;)).setText(&quot;0789&quot;);
+                ((JTextField) component(form, &quot;emailTF&quot;)).setText(&quot;c@example.com&quot;);
+                ((JTextField) component(form, &quot;collectionAddressTF&quot;)).setText(&quot;Campus&quot;);
+                ((JButton) component(form, &quot;registerBtn&quot;)).doClick();
+                check(manager.getUsers().size() == 3, &quot;GUI Add button&quot;);
+                check(new ASHUserManager(file).findUser(&quot;D002&quot;) != null, &quot;GUI Add persisted&quot;);
+                ASHManageUsersGUI manage = null;
+                for (java.awt.Window window : java.awt.Window.getWindows()) {
+                    if (window instanceof ASHManageUsersGUI &amp;&amp; window.isVisible()) {
+                        manage = (ASHManageUsersGUI) window;
+                    }
+                }
+                check(manage != null, &quot;Register navigates to Manage&quot;);
+                JTable table = (JTable) component(manage, &quot;usersTable&quot;);
+                table.setRowSelectionInterval(2, 2);
+                ((JButton) component(manage, &quot;editBtn&quot;)).doClick();
+                ASHRegisterUserGUI edit = null;
+                for (java.awt.Window window : java.awt.Window.getWindows()) {
+                    if (window instanceof ASHRegisterUserGUI &amp;&amp; window.isVisible()) {
+                        edit = (ASHRegisterUserGUI) window;
+                    }
+                }
+                check(edit != null, &quot;Edit opens registration screen&quot;);
+                ((JTextField) component(edit, &quot;nameTF&quot;)).setText(&quot;Caroline&quot;);
+                ((JButton) component(edit, &quot;updateBtn&quot;)).doClick();
+                check(new ASHUserManager(file).findUser(&quot;D002&quot;).getName().equals(&quot;Caroline&quot;), &quot;GUI Update persisted&quot;);
+                for (java.awt.Window window : java.awt.Window.getWindows()) {
+                    if (window instanceof ASHManageUsersGUI &amp;&amp; window.isVisible()) {
+                        manage = (ASHManageUsersGUI) window;
+                    }
+                }
+                table = (JTable) component(manage, &quot;usersTable&quot;);
+                table.setRowSelectionInterval(2, 2);
+                ((JButton) component(manage, &quot;deleteBtn&quot;)).doClick();
+                check(manager.findUser(&quot;D002&quot;) == null &amp;&amp; table.getRowCount() == 2, &quot;GUI Delete refreshes display&quot;);
+                check(new ASHUserManager(file).findUser(&quot;D002&quot;) == null, &quot;GUI Delete persisted&quot;);
+                ((JButton) component(manage, &quot;homeBtn&quot;)).doClick();
+                boolean homeShown = false;
+                for (java.awt.Window window : java.awt.Window.getWindows()) {
+                    if (window instanceof main.MainMenuForm &amp;&amp; window.isVisible()) {
+                        homeShown = true;
+                    }
+                }
+                check(homeShown, &quot;Home returns to group landing screen&quot;);
+            } catch (Exception ex) {
+                throw new RuntimeException(ex);
+            } finally {
+                dialogs.stop();
+                for (java.awt.Window window : java.awt.Window.getWindows()) {
+                    window.dispose();
+                }
+            }
+        });
+        System.out.println(&quot;PASS: &quot; + checks + &quot; checks; test files: &quot; + directory);
+    }
+}
+</code></pre>
+<h2>5. Existing launcher (unchanged, included for context)</h2><pre><code>/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.FoodSaverApp to edit this template
+ */
+package main;
+
+import javax.swing.SwingUtilities;
+
+/**
+ *
+ * @author hteto
+ */
+public class FoodSaverApp {
+    
+    public static void main(String[] args){
+        
+        SwingUtilities.invokeLater(() -&gt; { //create Swing GUI in Event Dispatch Thread
+            MainMenuForm menu = new MainMenuForm(); //creating landing page window
+            menu.setLocationRelativeTo(null); // to set the windown in the midlle of the screen 
+            menu.setVisible(true); // to show the window
+    });
+    }
+}
+</code></pre>
+</html>

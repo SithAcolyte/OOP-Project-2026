@@ -1,3 +1,7 @@
+/**
+ * Group landing screen; ASH updated the users navigation link.
+ * @author ASH
+ */
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
@@ -97,10 +101,10 @@ public class MainMenuForm extends javax.swing.JFrame {
 
     private void userDonationsBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_userDonationsBtnActionPerformed
         //Opens the User Registration form (users package)
-        //users.RegisterUserForm userForm = new users.RegisterUserForm(); //to create users registration window
+        //users.ASHRegisterUserGUI userForm = new users.ASHRegisterUserGUI(); //to create users registration window
         // userForm.setLocationRelativeTo(null); //to show the window in the middle of the screen 
         //userForm.setVisible(true); //to open in the window
-        new users.RegisterUserForm().setVisible(true);
+        new users.ASHRegisterUserGUI().setVisible(true);
         this.dispose();
     }//GEN-LAST:event_userDonationsBtnActionPerformed
 
