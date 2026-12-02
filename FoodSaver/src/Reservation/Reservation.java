@@ -7,18 +7,20 @@ public class Reservation {
     private String foodName;
     private String requesterName;
     private String pickupLocation;
+    private String pickupDate;
     private String pickupTime;
     private String status;
 
     // Constructor
     public Reservation(String reservationID, String foodName,
             String requesterName, String pickupLocation,
-            String pickupTime) {
+            String pickupDate, String pickupTime) {
 
         this.reservationID = reservationID;
         this.foodName = foodName;
         this.requesterName = requesterName;
         this.pickupLocation = pickupLocation;
+        this.pickupDate = pickupDate;
         this.pickupTime = pickupTime;
         this.status = "Reserved";
     }
@@ -40,6 +42,10 @@ public class Reservation {
         return pickupLocation;
     }
 
+    public String getPickupDate() {
+        return pickupDate;
+    }
+
     public String getPickupTime() {
         return pickupTime;
     }
@@ -48,7 +54,7 @@ public class Reservation {
         return status;
     }
 
-    // Setters
+    // Setter
     public void setStatus(String status) {
         this.status = status;
     }
@@ -60,6 +66,7 @@ public class Reservation {
                 + "\nFood: " + foodName
                 + "\nRequester: " + requesterName
                 + "\nPickup Location: " + pickupLocation
+                + "\nPickup Date: " + pickupDate
                 + "\nPickup Time: " + pickupTime
                 + "\nStatus: " + status;
     }
