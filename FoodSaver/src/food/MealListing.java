@@ -13,22 +13,27 @@ public class MealListing extends FoodListing {
 private String dietaryType; // Example: Vegan, Gluten-Free etc...
 private String prepTime; // Example: 6pm today
 
-  public MealListing(String listingID, String title, double originalPrice, double discountedPrice, String donorID, String dietaryType, String prepTime) {
-        super(listingID, title, originalPrice, discountedPrice, donorID);
+  public MealListing(String listingID, String title, 
+          int quantity, String donorID, 
+          String dietaryType, String prepTime) {
+      super(listingID, title, quantity, donorID);
+        
         this.dietaryType = dietaryType;
         this.prepTime = prepTime;
     }
-
-@Override
-public double calculateDiscount() {
-    return originalPrice - discountedPrice;
-}
-
+  
 @Override
 public String getDetails() {
-    return "Meal Listing [ID: " + ", Title: " + title + ", Dietary: "
-            + dietaryType + ", Ready By: " + prepTime + ", Price: €" + discountedPrice 
-            + " (Was €" + originalPrice + ")]";
+    
+    return "Meal Listing [ID: " + listingID 
+            + ", Title: " + title 
+            + ", Dietary: " + dietaryType 
+            + ", Ready By: " + prepTime 
+            + ", Quantity: " + quantity
+            +", Status: "
+            + (isAvailable() ? "Available" : "Unavailable")
+            + "]";
+    
 }
 
 //Getters and Setters

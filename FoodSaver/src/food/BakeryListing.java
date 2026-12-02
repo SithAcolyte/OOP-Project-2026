@@ -12,21 +12,21 @@ public class BakeryListing extends FoodListing {
     private boolean containsAllergens;
     private String bakedDate;  
     
-    public BakeryListing(String listingID, String title, double originalPrice, double discountedPrice, String donorID, boolean containsAllergens, String bakedDate) {
-        super(listingID, title, originalPrice, discountedPrice, donorID);
+    public BakeryListing(String listingID, String title, int quantity, String donorID, boolean containsAllergens, String bakedDate) {
+        super(listingID, title, quantity, donorID);
         this.containsAllergens = containsAllergens;
         this.bakedDate = bakedDate;
     }
-    
-    @Override
-    public double calculateDiscount() {
-        return originalPrice - discountedPrice;
-    }   
+      
         @Override
         public String getDetails() {
-            return "Meal Listing [ID: " + ", Title: " + title + ", Baked Date: " 
-            + bakedDate + ", Allergens Present: " + containsAllergens + ", Price: €" + discountedPrice 
-            + " (Was €" + originalPrice + ")]";
+            return "Bakery Listing [ID: " + listingID 
+                    + ", Title: " + title 
+                    + ", Baked Date: " + bakedDate 
+                    + ", Allergens Present: " + containsAllergens 
+                    +", Status: "
+                    + (isAvailable() ? "Available" : "Unavailable")
+                    + "]";
         }
         //Getters and Setters
 
