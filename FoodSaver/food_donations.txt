@@ -1,0 +1,31 @@
+
+MEAL,M001,Vegan Buddha Bowl,5,DNR-101,Vegan,19:30
+BAKERY,B001,Sourdough Bread Loaf,8,DNR-102,true,2026-12-02
+MEAL,M002,Chicken Curry and Rice,12,DNR-103,Non-Vegetarian,18:00
+MEAL,M003,Vegetable Lasagne,6,DNR-104,Vegetarian,17:30
+BAKERY,B002,Chocolate Croissants,15,DNR-102,true,2026-12-02
+MEAL,M004,Tomato and Basil Soup,10,DNR-105,Vegan,16:00
+BAKERY,B003,White Bread Rolls,24,DNR-106,true,2026-12-02
+MEAL,M005,Beef Stew,8,DNR-103,Non-Vegetarian,18:30
+MEAL,M006,Chickpea and Spinach Curry,7,DNR-101,Vegan,19:00
+BAKERY,B004,Blueberry Muffins,12,DNR-107,true,2026-12-02
+MEAL,M007,Vegetable Stir Fry,9,DNR-104,Vegetarian,17:00
+BAKERY,B005,Wholemeal Bread Loaf,6,DNR-106,true,2026-12-01
+MEAL,M008,Roast Chicken Dinner,4,DNR-108,Non-Vegetarian,20:00
+BAKERY,B006,Apple Turnovers,10,DNR-107,true,2026-12-02
+MEAL,M009,Lentil and Vegetable Soup,15,DNR-105,Vegan,16:30
+BAKERY,B007,Cinnamon Rolls,8,DNR-102,true,2026-12-02
+MEAL,M010,Mushroom Risotto,6,DNR-104,Vegetarian,18:45
+BAKERY,B008,Gluten Free Bread,5,DNR-109,true,2026-12-02
+MEAL,M011,Spaghetti Bolognese,10,DNR-108,Non-Vegetarian,19:15
+BAKERY,B009,Plain Scones,18,DNR-106,true,2026-12-02
+MEAL,M012,Falafel and Hummus Wrap,8,DNR-101,Vegan,15:30
+BAKERY,B010,Banana Bread,4,DNR-107,true,2026-12-01
+MEAL,M013,Macaroni and Cheese,0,DNR-104,Vegetarian,17:45
+BAKERY,B011,French Baguettes,9,DNR-102,true,2026-12-02
+MEAL,M014,Grilled Salmon and Vegetables,3,DNR-108,Pescatarian,18:15
+BAKERY,B012,Chocolate Brownies,14,DNR-107,true,2026-12-02
+MEAL,M015,Vegetable Couscous,11,DNR-105,Vegan,16:45
+BAKERY,B013,Irish Soda Bread,7,DNR-106,true,2026-12-02
+BAKERY,B014,Butter Croissants,0,DNR-102,true,2026-12-02
+BAKERY,B015,Allergen Free Rice Crackers,20,DNR-109,false,2026-12-02
