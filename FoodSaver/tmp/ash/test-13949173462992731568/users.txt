@@ -1,0 +1,2 @@
+ASH-USERS-1
+Recipient|R001|Bob|0999|new@example.com|Self-pickup|
