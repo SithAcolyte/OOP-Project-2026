@@ -1,62 +1,81 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
+/**
+ * FoodSaver user registration and profile management.
+ * @author ASH
  */
 package users;
 
-/**
- *
- * @author hteto
- */
-public class ManageUsersForm extends javax.swing.JFrame {
+public class ASHManageUsersGUI extends javax.swing.JFrame {
     
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(ManageUsersForm.class.getName());
     
-    private final UserManager userManager;
+    private final ASHUserManager userManager;
     
-    public ManageUsersForm(){
-        this(new UserManager());
+    public ASHManageUsersGUI(){
+        this(ASHUserManager.getSharedInstance());
     }
     /**
-     * Creates new form ManageUsersForm
+     * Creates new form ASHManageUsersGUI
      * @param userManager
      */
-    public ManageUsersForm(UserManager userManager) {
+    public ASHManageUsersGUI(ASHUserManager userManager) {
         this.userManager = userManager;
+        // NetBeans creates the existing components and layout.
         initComponents();
+        setLocationRelativeTo(null); // Centre this screen for consistent navigation.
+        if (!userManager.getLastError().isEmpty()) {
+            javax.swing.JOptionPane.showMessageDialog(this, userManager.getLastError());
+        }
+
+        usersTable.setColumnSelectionAllowed(false); // Select a whole profile row.
+        usersTable.setRowSelectionAllowed(true);
+        usersTable.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        registerNewBtn.setEnabled(userManager.isDataLoaded());
+        editBtn.setEnabled(userManager.isDataLoaded());
+        deleteBtn.setEnabled(userManager.isDataLoaded());
+        searchTF.setToolTipText("Leave blank and press Search to display all users.");
+        usersTable.setToolTipText("Double-click a row to view the full profile details.");
+        // A mouse listener adds behaviour without changing any NetBeans component names.
+        usersTable.addMouseListener(new java.awt.event.MouseAdapter() {
+            @Override
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                if (evt.getClickCount() == 2) {
+                    showSelectedDetails();
+                }
+            }
+        });
         displayUsers();
     }
+
+    // Display subtype-specific information using the common interface contract.
+    private void showSelectedDetails() {
+        int row = usersTable.getSelectedRow();
+        if (row < 0) {
+            return; // There is no profile to display when no row is selected.
+        }
+        int modelRow = usersTable.convertRowIndexToModel(row);
+        String id = (String) usersTable.getModel().getValueAt(modelRow, 0);
+        ASHUserProfile profile = userManager.findUser(id);
+        if (profile != null) {
+            // Same method call, different donor/recipient details: runtime polymorphism.
+            javax.swing.JOptionPane.showMessageDialog(this, profile.getDetails());
+        }
+    }
     
+    // Display and search both use this method, avoiding duplicate table code.
     private void displayUsers() {
-    javax.swing.table.DefaultTableModel model =
-            (javax.swing.table.DefaultTableModel) usersTable.getModel();
-
-    model.setRowCount(0);
-    
-    String query = searchTF.getText().trim().toLowerCase(java.util.Locale.ROOT);
-
-    for (User user : userManager.getUsers()) {
-        
-        String name = user.getName().toLowerCase(java.util.Locale.ROOT);
-        String id = user.getUserID().toLowerCase(java.util.Locale.ROOT);
-        
-        if(!query.isEmpty() && !name.contains(query) && !id.contains(query)){
-            continue;
+        javax.swing.table.DefaultTableModel model =
+                (javax.swing.table.DefaultTableModel) usersTable.getModel();
+        model.setRowCount(0); // Clear old rows so repeated searches do not duplicate them.
+        // A blank search returns every object; otherwise match part of an ID or name.
+        for (ASHUser user : userManager.searchUsers(searchTF.getText())) {
+            // Interface reference: the implementing object's method is selected at runtime.
+            ASHUserProfile profile = user;
+            model.addRow(new Object[] {
+                user.getUserID(), user.getName(), profile.getRole(),
+                user.getPhone(), user.getEmail()
+            });
         }
-        
-        String role;
-        if (user instanceof Donor) {
-            role = "Donor";
-        } else {
-            role = "Recipient";
-        }
+    }
 
-        model.addRow(new Object[] {
-            user.getUserID(), user.getName(), role,
-            user.getPhone(), user.getEmail()
-    });
-    }//close the for loop
-    } //close displayUsers()
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -176,11 +195,12 @@ public class ManageUsersForm extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void registerNewBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_registerNewBtnActionPerformed
-        new RegisterUserForm(userManager).setVisible(true);
-        this.dispose();
+        new ASHRegisterUserGUI(userManager).setVisible(true);
+        this.dispose(); // Close this window after opening its destination.
     }//GEN-LAST:event_registerNewBtnActionPerformed
 
     private void editBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_editBtnActionPerformed
+        // Use the selected row to find the stored ID, rather than a list index.
         int row = usersTable.getSelectedRow();
 
         if (row == -1) {
@@ -188,12 +208,13 @@ public class ManageUsersForm extends javax.swing.JFrame {
             return;
         }
 
+        // Convert the visible row in case the table is sorted later.
         int modelRow = usersTable.convertRowIndexToModel(row);
         String userID = (String) usersTable.getModel().getValueAt(modelRow, 0);
 
-        for (User user : userManager.getUsers()) {
+        for (ASHUser user : userManager.getUsers()) {
             if (user.getUserID().equals(userID)) {
-                RegisterUserForm form = new RegisterUserForm(userManager);
+                ASHRegisterUserGUI form = new ASHRegisterUserGUI(userManager);
                 form.loadUserForEditing(user);
                 form.setVisible(true);
                 dispose();
@@ -206,7 +227,7 @@ public class ManageUsersForm extends javax.swing.JFrame {
         main.MainMenuForm menu = new main.MainMenuForm();
         menu.setLocationRelativeTo(null);
         menu.setVisible(true);
-        this.dispose();
+        this.dispose(); // Close this window after opening its destination.
     }//GEN-LAST:event_homeBtnActionPerformed
 
     private void searchBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_searchBtnActionPerformed
@@ -214,6 +235,7 @@ public class ManageUsersForm extends javax.swing.JFrame {
     }//GEN-LAST:event_searchBtnActionPerformed
 
     private void deleteBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_deleteBtnActionPerformed
+        // Use the selected row to find the stored ID, rather than a list index.
         int row = usersTable.getSelectedRow();
         
         if (row == -1) {
@@ -221,6 +243,7 @@ public class ManageUsersForm extends javax.swing.JFrame {
             return;
         }
         
+        // Convert the visible row in case the table is sorted later.
         int modelRow = usersTable.convertRowIndexToModel(row);
         String userID = (String) usersTable.getModel().getValueAt(modelRow, 0);
         
@@ -229,40 +252,18 @@ public class ManageUsersForm extends javax.swing.JFrame {
             javax.swing.JOptionPane.YES_NO_OPTION);
         
         if(choice == javax.swing.JOptionPane.YES_OPTION){
+            // Remove the matching object with an Iterator, as in the lecture notes.
             userManager.deleteUser(userID);
             displayUsers();
+            // Saving returns false after a handled IOException; do not claim success.
             if (!userManager.saveUsers()) {
                 javax.swing.JOptionPane.showMessageDialog(this,
-                        "The change was made in memory but could not be saved. See the Output window.");
+                        "The change is in memory but was not saved. " + userManager.getLastError());
                 return;
             }
+            javax.swing.JOptionPane.showMessageDialog(this, "Profile deleted and file saved.");
         }
     }//GEN-LAST:event_deleteBtnActionPerformed
-
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new ManageUsersForm().setVisible(true));
-    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton deleteBtn;
@@ -277,7 +278,4 @@ public class ManageUsersForm extends javax.swing.JFrame {
     private javax.swing.JTable usersTable;
     // End of variables declaration//GEN-END:variables
 
-    //private void initComponents() {
-      //  throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
-    //}
 }
