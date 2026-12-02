@@ -1,2 +1,0 @@
-MEAL,M001,Vegan Buddha Bowl,12.5,5.0,DNR-101,Vegan,19:30
-BAKERY,B001,Sourdough Bread Loaf,4.5,2.0,DNR-102,false,2026-11-08
