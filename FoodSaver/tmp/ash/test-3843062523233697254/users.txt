@@ -1,0 +1,3 @@
+ASH-USERS-1
+Donor|D001|Alice|0123|a@example.com|NCI %7C Dublin|Ring bell%0AWait here%0D%0A100%25 ready %250A
+Recipient|R001|Bob|0456|b@example.com|Self-pickup|

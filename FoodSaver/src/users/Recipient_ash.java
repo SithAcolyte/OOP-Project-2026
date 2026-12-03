@@ -4,11 +4,11 @@
  */
 package users;
 
-public class ASHRecipient extends ASHUser {
+public class Recipient_ash extends User_ash {
 
     private String preferredCollectionMethod;
 
-    public ASHRecipient(String userID, String name, String phone,
+    public Recipient_ash(String userID, String name, String phone,
                      String email, String preferredCollectionMethod) {
         // Initialise the shared fields using the superclass constructor.
         super(userID, name, phone, email);
@@ -32,7 +32,7 @@ public class ASHRecipient extends ASHUser {
                 + "\nPreferred Collection Method: " + preferredCollectionMethod;
     }
 
-    // The table calls this method through an ASHUser reference (polymorphism).
+    // The table calls this method through an User_ash reference (polymorphism).
     @Override
     public String getRole() {
         return "Recipient";

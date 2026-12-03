@@ -11,7 +11,7 @@ import javax.swing.JTable;
 import javax.swing.JTextField;
 import javax.swing.SwingUtilities;
 
-public class ASHUserManagerTest {
+public class UserManagerTest_ash {
     private static int checks;
 
     private static void check(boolean passed, String message) {
@@ -31,11 +31,11 @@ public class ASHUserManagerTest {
     public static void main(String[] args) throws Exception {
         File directory = Files.createTempDirectory(new File("tmp/ash").toPath(), "test-").toFile();
         File file = new File(directory, "users.txt");
-        ASHUserManager manager = new ASHUserManager(file);
+        UserManager_ash manager = new UserManager_ash(file);
         check(manager.isDataLoaded() && manager.getUsers().isEmpty(), "First run should be empty");
-        ASHDonor donor = new ASHDonor("D001", "Alice", "0123", "a@example.com",
+        Donor_ash donor = new Donor_ash("D001", "Alice", "0123", "a@example.com",
                 "NCI | Dublin", "Ring bell\nWait here\r\n100% ready %0A");
-        ASHRecipient recipient = new ASHRecipient("R001", "Bob", "0456", "b@example.com", "Self-pickup");
+        Recipient_ash recipient = new Recipient_ash("R001", "Bob", "0456", "b@example.com", "Self-pickup");
         manager.addUser(donor);
         manager.addUser(recipient);
         check(manager.getUsers().size() == 2, "Add both subclasses");
@@ -51,27 +51,27 @@ public class ASHUserManagerTest {
             duplicateRejected = true;
         }
         check(duplicateRejected, "Duplicate ID rejected");
-        ASHUserProfile profile = donor;
+        UserProfile_ash profile = donor;
         check(profile.getRole().equals("Donor") && profile.getDetails().contains("NCI | Dublin"), "Interface dispatch");
-        ASHUser base = recipient;
+        User_ash base = recipient;
         check(base.toString().contains("Self-pickup"), "Overridden details through superclass");
-        check(new ASHUser("U001", "General", "1", "g@example.com").getRole().equals("User"), "Third concrete domain class");
+        check(new User_ash("U001", "General", "1", "g@example.com").getRole().equals("User"), "Third concrete domain class");
         manager.getUsers().clear();
         check(manager.getUsers().size() == 2, "List structure is encapsulated");
         check(manager.saveUsers(), "Save text");
         check(Files.readString(file.toPath()).startsWith("ASH-USERS-1"), "Human-readable header");
-        ASHUserManager loaded = new ASHUserManager(file);
+        UserManager_ash loaded = new UserManager_ash(file);
         check(loaded.isDataLoaded() && loaded.getUsers().size() == 2, "Reload both objects");
-        check(loaded.findUser("D001") instanceof ASHDonor, "Restore donor subclass");
-        check(loaded.findUser("R001") instanceof ASHRecipient, "Restore recipient subclass");
-        check(((ASHDonor) loaded.findUser("D001")).getCollectionInstructions().equals(donor.getCollectionInstructions()), "Multiline percent and separator round-trip");
+        check(loaded.findUser("D001") instanceof Donor_ash, "Restore donor subclass");
+        check(loaded.findUser("R001") instanceof Recipient_ash, "Restore recipient subclass");
+        check(((Donor_ash) loaded.findUser("D001")).getCollectionInstructions().equals(donor.getCollectionInstructions()), "Multiline percent and separator round-trip");
         loaded.findUser("R001").updateContactDetail("0999", "new@example.com");
         check(loaded.saveUsers(), "Save edited contact");
-        loaded = new ASHUserManager(file);
+        loaded = new UserManager_ash(file);
         check(loaded.findUser("R001").getPhone().equals("0999"), "Update survives reload");
         check(loaded.deleteUser("d001"), "Delete case-insensitive ID");
         check(!loaded.deleteUser("missing"), "Delete unknown ID");
-        check(loaded.saveUsers() && new ASHUserManager(file).getUsers().size() == 1, "Delete survives reload");
+        check(loaded.saveUsers() && new UserManager_ash(file).getUsers().size() == 1, "Delete survives reload");
 
         String[] invalidFiles = {"bad header", "ASH-USERS-1\nshort\n",
             "ASH-USERS-1\nUnknown|A|Name|1|a@b||\n",
@@ -79,19 +79,19 @@ public class ASHUserManagerTest {
         for (String invalid : invalidFiles) {
             File badFile = new File(directory, "bad.txt");
             Files.writeString(badFile.toPath(), invalid);
-            ASHUserManager bad = new ASHUserManager(badFile);
+            UserManager_ash bad = new UserManager_ash(badFile);
             check(!bad.isDataLoaded() && bad.getUsers().isEmpty(), "Bad file rejected without partial load");
             check(!bad.saveUsers() && Files.readString(badFile.toPath()).equals(invalid), "Bad file not overwritten");
         }
         File missingParent = new File(directory, "absent/users.txt");
-        ASHUserManager cannotSave = new ASHUserManager(missingParent);
+        UserManager_ash cannotSave = new UserManager_ash(missingParent);
         cannotSave.addUser(donor);
         check(!cannotSave.saveUsers() && !cannotSave.getLastError().isEmpty(), "IOException caught on write");
 
         // Construct both Swing forms on the event dispatch thread and test actual components.
         SwingUtilities.invokeAndWait(() -> {
-            ASHManageUsersGUI manage = new ASHManageUsersGUI(manager);
-            ASHRegisterUserGUI register = new ASHRegisterUserGUI(manager);
+            ManageUsersGUI_ash manage = new ManageUsersGUI_ash(manager);
+            RegisterUserGUI_ash register = new RegisterUserGUI_ash(manager);
             try {
                 JTable table = (JTable) component(manage, "usersTable");
                 check(table.getRowCount() == 2, "GUI displays list");
@@ -115,7 +115,7 @@ public class ASHUserManagerTest {
         });
         // Exercise real Add, Edit, Update and Delete button handlers with isolated data.
         SwingUtilities.invokeAndWait(() -> {
-            ASHRegisterUserGUI form = new ASHRegisterUserGUI(manager);
+            RegisterUserGUI_ash form = new RegisterUserGUI_ash(manager);
             // Automatically acknowledge test dialogs, including the delete confirmation.
             javax.swing.Timer dialogs = new javax.swing.Timer(100, evt -> {
                 for (java.awt.Window window : java.awt.Window.getWindows()) {
@@ -141,37 +141,37 @@ public class ASHUserManagerTest {
                 ((JTextField) component(form, "collectionAddressTF")).setText("Campus");
                 ((JButton) component(form, "registerBtn")).doClick();
                 check(manager.getUsers().size() == 3, "GUI Add button");
-                check(new ASHUserManager(file).findUser("D002") != null, "GUI Add persisted");
-                ASHManageUsersGUI manage = null;
+                check(new UserManager_ash(file).findUser("D002") != null, "GUI Add persisted");
+                ManageUsersGUI_ash manage = null;
                 for (java.awt.Window window : java.awt.Window.getWindows()) {
-                    if (window instanceof ASHManageUsersGUI && window.isVisible()) {
-                        manage = (ASHManageUsersGUI) window;
+                    if (window instanceof ManageUsersGUI_ash && window.isVisible()) {
+                        manage = (ManageUsersGUI_ash) window;
                     }
                 }
                 check(manage != null, "Register navigates to Manage");
                 JTable table = (JTable) component(manage, "usersTable");
                 table.setRowSelectionInterval(2, 2);
                 ((JButton) component(manage, "editBtn")).doClick();
-                ASHRegisterUserGUI edit = null;
+                RegisterUserGUI_ash edit = null;
                 for (java.awt.Window window : java.awt.Window.getWindows()) {
-                    if (window instanceof ASHRegisterUserGUI && window.isVisible()) {
-                        edit = (ASHRegisterUserGUI) window;
+                    if (window instanceof RegisterUserGUI_ash && window.isVisible()) {
+                        edit = (RegisterUserGUI_ash) window;
                     }
                 }
                 check(edit != null, "Edit opens registration screen");
                 ((JTextField) component(edit, "nameTF")).setText("Caroline");
                 ((JButton) component(edit, "updateBtn")).doClick();
-                check(new ASHUserManager(file).findUser("D002").getName().equals("Caroline"), "GUI Update persisted");
+                check(new UserManager_ash(file).findUser("D002").getName().equals("Caroline"), "GUI Update persisted");
                 for (java.awt.Window window : java.awt.Window.getWindows()) {
-                    if (window instanceof ASHManageUsersGUI && window.isVisible()) {
-                        manage = (ASHManageUsersGUI) window;
+                    if (window instanceof ManageUsersGUI_ash && window.isVisible()) {
+                        manage = (ManageUsersGUI_ash) window;
                     }
                 }
                 table = (JTable) component(manage, "usersTable");
                 table.setRowSelectionInterval(2, 2);
                 ((JButton) component(manage, "deleteBtn")).doClick();
                 check(manager.findUser("D002") == null && table.getRowCount() == 2, "GUI Delete refreshes display");
-                check(new ASHUserManager(file).findUser("D002") == null, "GUI Delete persisted");
+                check(new UserManager_ash(file).findUser("D002") == null, "GUI Delete persisted");
                 ((JButton) component(manage, "homeBtn")).doClick();
                 boolean homeShown = false;
                 for (java.awt.Window window : java.awt.Window.getWindows()) {

@@ -4,19 +4,19 @@
  */
 package users;
 
-public class ASHManageUsersGUI extends javax.swing.JFrame {
+public class ManageUsersGUI_ash extends javax.swing.JFrame {
     
     
-    private final ASHUserManager userManager;
+    private final UserManager_ash userManager;
     
-    public ASHManageUsersGUI(){
-        this(ASHUserManager.getSharedInstance());
+    public ManageUsersGUI_ash(){
+        this(UserManager_ash.getSharedInstance());
     }
     /**
-     * Creates new form ASHManageUsersGUI
+     * Creates new form ManageUsersGUI_ash
      * @param userManager
      */
-    public ASHManageUsersGUI(ASHUserManager userManager) {
+    public ManageUsersGUI_ash(UserManager_ash userManager) {
         this.userManager = userManager;
         // NetBeans creates the existing components and layout.
         initComponents();
@@ -53,7 +53,7 @@ public class ASHManageUsersGUI extends javax.swing.JFrame {
         }
         int modelRow = usersTable.convertRowIndexToModel(row);
         String id = (String) usersTable.getModel().getValueAt(modelRow, 0);
-        ASHUserProfile profile = userManager.findUser(id);
+        UserProfile_ash profile = userManager.findUser(id);
         if (profile != null) {
             // Same method call, different donor/recipient details: runtime polymorphism.
             javax.swing.JOptionPane.showMessageDialog(this, profile.getDetails());
@@ -66,9 +66,9 @@ public class ASHManageUsersGUI extends javax.swing.JFrame {
                 (javax.swing.table.DefaultTableModel) usersTable.getModel();
         model.setRowCount(0); // Clear old rows so repeated searches do not duplicate them.
         // A blank search returns every object; otherwise match part of an ID or name.
-        for (ASHUser user : userManager.searchUsers(searchTF.getText())) {
+        for (User_ash user : userManager.searchUsers(searchTF.getText())) {
             // Interface reference: the implementing object's method is selected at runtime.
-            ASHUserProfile profile = user;
+            UserProfile_ash profile = user;
             model.addRow(new Object[] {
                 user.getUserID(), user.getName(), profile.getRole(),
                 user.getPhone(), user.getEmail()
@@ -195,7 +195,7 @@ public class ASHManageUsersGUI extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void registerNewBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_registerNewBtnActionPerformed
-        new ASHRegisterUserGUI(userManager).setVisible(true);
+        new RegisterUserGUI_ash(userManager).setVisible(true);
         this.dispose(); // Close this window after opening its destination.
     }//GEN-LAST:event_registerNewBtnActionPerformed
 
@@ -212,9 +212,9 @@ public class ASHManageUsersGUI extends javax.swing.JFrame {
         int modelRow = usersTable.convertRowIndexToModel(row);
         String userID = (String) usersTable.getModel().getValueAt(modelRow, 0);
 
-        for (ASHUser user : userManager.getUsers()) {
+        for (User_ash user : userManager.getUsers()) {
             if (user.getUserID().equals(userID)) {
-                ASHRegisterUserGUI form = new ASHRegisterUserGUI(userManager);
+                RegisterUserGUI_ash form = new RegisterUserGUI_ash(userManager);
                 form.loadUserForEditing(user);
                 form.setVisible(true);
                 dispose();
