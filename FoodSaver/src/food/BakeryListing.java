@@ -25,6 +25,7 @@ public class BakeryListing extends FoodListing {
                     + ", Baked Date: " + bakedDate 
                     + ", Allergens Present: " + containsAllergens 
                     +", Status: "
+                    +", Quantity: " + quantity
                     + (isAvailable() ? "Available" : "Unavailable")
                     + "]";
         }

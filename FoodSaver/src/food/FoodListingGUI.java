@@ -251,6 +251,7 @@ private static final Color DARK_GREY = new Color(55, 71, 79);
         JButton clearButton = new JButton("Clear Fields");
         JButton saveButton = new JButton("Save to File");
         JButton loadButton = new JButton("Load from File");
+        JButton browseButton = new JButton("Browse Food");
         JButton homeButton = new JButton("Home/Menu");
         
         styleButton(addButton, GREEN);
@@ -260,6 +261,7 @@ private static final Color DARK_GREY = new Color(55, 71, 79);
         styleButton(clearButton, GREY);
         styleButton(saveButton, GREEN);
         styleButton(loadButton, BLUE);
+        styleButton(browseButton, GREEN);
         styleButton(homeButton, DARK_GREY);
         
         updateButton.setForeground(Color.BLACK);
@@ -271,6 +273,7 @@ private static final Color DARK_GREY = new Color(55, 71, 79);
         buttonPanel.add(clearButton);
         buttonPanel.add(saveButton);
         buttonPanel.add(loadButton);
+        buttonPanel.add(browseButton);
         buttonPanel.add(homeButton);
 
         JPanel southPanel = new JPanel(new BorderLayout());
@@ -491,6 +494,21 @@ private static final Color DARK_GREY = new Color(55, 71, 79);
                 loadFromFile();
             }
         });
+        
+        //Browse available food
+        
+        browseButton.addActionListener(e -> {
+            
+            FoodBrowseGUI browsePage =
+                    new FoodBrowseGUI(manager, this);
+            
+            browsePage.setVisible(true);
+            
+            
+            this.setVisible(false);
+            
+            
+        });
 
         // Return to main menu
         homeButton.addActionListener(e -> {
@@ -632,7 +650,7 @@ private static final Color DARK_GREY = new Color(55, 71, 79);
     }
 
     // Refresh table
-    private void refreshTable() {
+    public void refreshTable() {
 
         tableModel.setRowCount(0);
 
