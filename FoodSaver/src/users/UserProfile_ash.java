@@ -5,8 +5,8 @@
 package users;
 
 // An interface declares WHAT a profile can do; implementing classes provide HOW.
-public interface ASHUserProfile {
-    // Method declarations end with semicolons because the bodies are in ASHUser.
+public interface UserProfile_ash {
+    // Method declarations end with semicolons because the bodies are in User_ash.
     public String getDetails();
 
     // Donors and recipients provide different roles using the same method name.

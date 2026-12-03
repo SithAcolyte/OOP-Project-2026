@@ -14,30 +14,30 @@ import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.IOException;
 
-public class ASHUserManager {
+public class UserManager_ash {
     // One static reference is shared by all windows (the singleton in the notes).
-    private static ASHUserManager sharedInstance;
+    private static UserManager_ash sharedInstance;
     // The list holds superclass references to donor and recipient objects.
-    private final ArrayList<ASHUser> users;
+    private final ArrayList<User_ash> users;
     private final File userFile;
     private String lastError;
     private boolean dataLoaded;
 
-    public ASHUserManager() {
+    public UserManager_ash() {
         this(new File("ash-users.txt")); // Default file in the project working folder.
     }
 
     // An overloaded constructor lets tests use a separate file.
-    public ASHUserManager(File userFile) {
+    public UserManager_ash(File userFile) {
         this.userFile = userFile;
-        users = new ArrayList<ASHUser>(); // Initialise before calling list methods.
+        users = new ArrayList<User_ash>(); // Initialise before calling list methods.
         lastError = "";
         dataLoaded = loadUsers(); // Restore saved profiles on startup.
     }
 
-    public static ASHUserManager getSharedInstance() {
+    public static UserManager_ash getSharedInstance() {
         if (sharedInstance == null) {
-            sharedInstance = new ASHUserManager(); // Create only on the first call.
+            sharedInstance = new UserManager_ash(); // Create only on the first call.
         }
         return sharedInstance; // Home navigation will reuse the same list.
     }
@@ -51,7 +51,7 @@ public class ASHUserManager {
     }
 
     // Add a complete object after checking that its ID is unique.
-    public void addUser(ASHUser user) {
+    public void addUser(User_ash user) {
         if (!dataLoaded) {
             throw new IllegalStateException("Fix the data file and restart before adding users.");
         }
@@ -64,14 +64,14 @@ public class ASHUserManager {
         users.add(user); // ArrayList grows automatically when adding an object.
     }
 
-    public ArrayList<ASHUser> getUsers() {
+    public ArrayList<User_ash> getUsers() {
         // A copy stops callers accidentally adding/removing stored entries.
-        return new ArrayList<ASHUser>(users);
+        return new ArrayList<User_ash>(users);
     }
 
     // Find an exact ID for editing, deletion or duplicate detection.
-    public ASHUser findUser(String userID) {
-        for (ASHUser user : users) {
+    public User_ash findUser(String userID) {
+        for (User_ash user : users) {
             if (user.getUserID().equalsIgnoreCase(userID)) {
                 return user;
             }
@@ -80,10 +80,10 @@ public class ASHUserManager {
     }
 
     // Partial ID/name search; a blank query means Display All.
-    public ArrayList<ASHUser> searchUsers(String query) {
-        ArrayList<ASHUser> matches = new ArrayList<ASHUser>();
+    public ArrayList<User_ash> searchUsers(String query) {
+        ArrayList<User_ash> matches = new ArrayList<User_ash>();
         String text = query.trim().toLowerCase(Locale.ROOT);
-        for (ASHUser user : users) {
+        for (User_ash user : users) {
             if (user.getUserID().toLowerCase(Locale.ROOT).contains(text)
                     || user.getName().toLowerCase(Locale.ROOT).contains(text)) {
                 matches.add(user); // Collect matching objects for the GUI table.
@@ -97,9 +97,9 @@ public class ASHUserManager {
         if (!dataLoaded) {
             return false;
         }
-        Iterator<ASHUser> it = users.iterator();
+        Iterator<User_ash> it = users.iterator();
         while (it.hasNext()) { // Is there another profile?
-            ASHUser user = it.next(); // Get that object.
+            User_ash user = it.next(); // Get that object.
             if (user.getUserID().equalsIgnoreCase(userID)) {
                 it.remove(); // Safely remove the most recently returned object.
                 return true;
@@ -151,15 +151,15 @@ public class ASHUserManager {
             FileWriter fw = new FileWriter(userFile);
             bWriter = new BufferedWriter(fw);
             bWriter.write("ASH-USERS-1\n"); // Identify our expected text format.
-            for (ASHUser user : users) {
+            for (User_ash user : users) {
                 String extra1 = "";
                 String extra2 = "";
-                if (user instanceof ASHDonor) {
-                    ASHDonor donor = (ASHDonor) user;
+                if (user instanceof Donor_ash) {
+                    Donor_ash donor = (Donor_ash) user;
                     extra1 = donor.getCollectionAddress();
                     extra2 = donor.getCollectionInstructions();
-                } else if (user instanceof ASHRecipient) {
-                    ASHRecipient recipient = (ASHRecipient) user;
+                } else if (user instanceof Recipient_ash) {
+                    Recipient_ash recipient = (Recipient_ash) user;
                     extra1 = recipient.getPreferredCollectionMethod();
                 }
                 // The actual subclass supplies getRole(): this is polymorphism.
@@ -192,7 +192,7 @@ public class ASHUserManager {
             return true; // First run: saving later will create the file.
         }
         BufferedReader bReader = null;
-        ArrayList<ASHUser> loadedUsers = new ArrayList<ASHUser>();
+        ArrayList<User_ash> loadedUsers = new ArrayList<User_ash>();
         boolean loaded = false;
         try {
             FileReader fr = new FileReader(userFile);
@@ -214,24 +214,24 @@ public class ASHUserManager {
                         || fields[3].trim().isEmpty() || fields[4].trim().isEmpty()) {
                     throw new IOException("A profile is missing required details.");
                 }
-                for (ASHUser existing : loadedUsers) {
+                for (User_ash existing : loadedUsers) {
                     if (existing.getUserID().equalsIgnoreCase(fields[1])) {
                         throw new IOException("Duplicate user ID in the file.");
                     }
                 }
-                ASHUser user; // Rebuild the correct subclass from its role label.
+                User_ash user; // Rebuild the correct subclass from its role label.
                 if ("Donor".equals(fields[0])) {
                     if (fields[5].trim().isEmpty()) {
                         throw new IOException("A donor needs a collection address.");
                     }
-                    user = new ASHDonor(fields[1], fields[2], fields[3], fields[4], fields[5], fields[6]);
+                    user = new Donor_ash(fields[1], fields[2], fields[3], fields[4], fields[5], fields[6]);
                 } else if ("Recipient".equals(fields[0])) {
                     if (!"Self-pickup".equals(fields[5]) && !"Volunteer collection".equals(fields[5])) {
                         throw new IOException("Invalid recipient collection method.");
                     }
-                    user = new ASHRecipient(fields[1], fields[2], fields[3], fields[4], fields[5]);
+                    user = new Recipient_ash(fields[1], fields[2], fields[3], fields[4], fields[5]);
                 } else if ("User".equals(fields[0])) {
-                    user = new ASHUser(fields[1], fields[2], fields[3], fields[4]);
+                    user = new User_ash(fields[1], fields[2], fields[3], fields[4]);
                 } else {
                     throw new IOException("Unknown profile type.");
                 }

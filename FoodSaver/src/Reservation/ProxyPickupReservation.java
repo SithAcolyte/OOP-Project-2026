@@ -29,7 +29,7 @@ public class ProxyPickupReservation extends Reservation
 
     @Override
     public void collectReservation() {
-       setStatus("Complete");   
+       setStatus("Complete");
     }
 
     @Override

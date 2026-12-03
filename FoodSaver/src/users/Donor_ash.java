@@ -4,12 +4,12 @@
  */
 package users;
 
-public class ASHDonor extends ASHUser {
+public class Donor_ash extends User_ash {
     
     private String collectionAddress;
     private String collectionInstructions;
     
-    public ASHDonor(String userID, String name,
+    public Donor_ash(String userID, String name,
             String phone, String email,
             String collectionAddress, String collectionInstructions){
         
@@ -47,7 +47,7 @@ public class ASHDonor extends ASHUser {
     }
     
 
-    // The table calls this method through an ASHUser reference (polymorphism).
+    // The table calls this method through an User_ash reference (polymorphism).
     @Override
     public String getRole() {
         return "Donor";

@@ -5,7 +5,7 @@
 package users;
 
 
-public class ASHUser implements ASHUserProfile {
+public class User_ash implements UserProfile_ash {
  
     // Private fields hide the profile data; callers use getters and setters.
     private String userID;
@@ -14,7 +14,7 @@ public class ASHUser implements ASHUserProfile {
     private String email;
 
     // The constructor gives each new object its own starting values.
-    public ASHUser(String userID, String name, String phone, String email) {
+    public User_ash(String userID, String name, String phone, String email) {
         // Store the supplied value in this object.
         this.userID = userID;
         // Store the supplied value in this object.

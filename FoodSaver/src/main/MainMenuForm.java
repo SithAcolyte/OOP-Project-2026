@@ -101,10 +101,10 @@ public class MainMenuForm extends javax.swing.JFrame {
 
     private void userDonationsBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_userDonationsBtnActionPerformed
         //Opens the User Registration form (users package)
-        //users.ASHRegisterUserGUI userForm = new users.ASHRegisterUserGUI(); //to create users registration window
+        //users.RegisterUserGUI_ash userForm = new users.RegisterUserGUI_ash(); //to create users registration window
         // userForm.setLocationRelativeTo(null); //to show the window in the middle of the screen 
         //userForm.setVisible(true); //to open in the window
-        new users.ASHRegisterUserGUI().setVisible(true);
+        new users.RegisterUserGUI_ash().setVisible(true);
         this.dispose();
     }//GEN-LAST:event_userDonationsBtnActionPerformed
 
