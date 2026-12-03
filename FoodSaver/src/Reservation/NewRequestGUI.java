@@ -3,6 +3,8 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package Reservation;
+import java.awt.*;
+import javax.swing.*;
 
 /**
  *
@@ -16,8 +18,106 @@ public class NewRequestGUI extends javax.swing.JFrame {
      * Creates new form NewRequestGUI
      */
     public NewRequestGUI() {
+        
         initComponents();
+        styleForm();
+    } 
+    
+    
+private void styleForm() {
+
+    Color background = new Color(245, 248, 245);
+    Color darkGreen = new Color(48, 91, 65);
+    Color softGreen = new Color(225, 239, 226);
+    Color textColor = new Color(45, 55, 48);
+
+    getContentPane().setBackground(background);
+
+    // Window
+    setTitle("FoodSaver - Make a Reservation");
+    setSize(780, 820);
+    setMinimumSize(new Dimension(720, 760));
+    setLocationRelativeTo(null);
+
+    // Main title
+    jLabel1.setFont(new Font("SansSerif", Font.BOLD, 28));
+    jLabel1.setForeground(darkGreen);
+
+    jLabel2.setFont(new Font("SansSerif", Font.PLAIN, 15));
+    jLabel2.setForeground(Color.GRAY);
+
+    // Section headings
+    JLabel[] headings = {
+        jLabel3, jLabel5, jLabel7, jLabel11
+    };
+
+    for (JLabel label : headings) {
+        label.setFont(new Font("SansSerif", Font.BOLD, 19));
+        label.setForeground(darkGreen);
     }
+
+    // Field labels
+    JLabel[] labels = {
+        jLabel4, jLabel6, jLabel8, jLabel9, jLabel10
+    };
+
+    for (JLabel label : labels) {
+        label.setFont(new Font("SansSerif", Font.BOLD, 15));
+        label.setForeground(textColor);
+    }
+
+    // Text fields
+    JTextField[] fields = {
+        jTextField1, jTextField2, jTextField3,
+        jTextField4, jTextField5
+    };
+
+    for (JTextField field : fields) {
+        field.setFont(new Font("SansSerif", Font.PLAIN, 15));
+        field.setBackground(Color.WHITE);
+        field.setForeground(textColor);
+
+        field.setBorder(BorderFactory.createCompoundBorder(
+            BorderFactory.createLineBorder(
+                new Color(205, 218, 207), 1),
+            BorderFactory.createEmptyBorder(8, 10, 8, 10)
+        ));
+    }
+
+    // Collection method
+    jRadioButton1.setFont(new Font("SansSerif", Font.PLAIN, 15));
+    jRadioButton2.setFont(new Font("SansSerif", Font.PLAIN, 15));
+
+    jRadioButton1.setBackground(background);
+    jRadioButton2.setBackground(background);
+
+    // Buttons
+    // Buttons
+jButton1.setText("Submit Reservation");
+jButton1.setFont(new Font("SansSerif", Font.BOLD, 14));
+jButton1.setPreferredSize(new Dimension(170, 40));
+jButton1.setBackground(darkGreen);
+jButton1.setForeground(Color.WHITE);
+jButton1.setOpaque(true);
+jButton1.setContentAreaFilled(true);
+jButton1.setBorderPainted(false);
+jButton1.setFocusPainted(false);
+jButton1.setCursor(new Cursor(Cursor.HAND_CURSOR));
+
+jButton2.setText("Cancel");
+jButton2.setFont(new Font("SansSerif", Font.BOLD, 14));
+jButton2.setPreferredSize(new Dimension(110, 40));
+jButton2.setBackground(softGreen);
+jButton2.setForeground(darkGreen);
+jButton2.setOpaque(true);
+jButton2.setContentAreaFilled(true);
+jButton2.setBorderPainted(false);
+jButton2.setFocusPainted(false);
+jButton2.setCursor(new Cursor(Cursor.HAND_CURSOR));
+}
+
+    
+    
 
     /**
      * This method is called from within the constructor to initialize the form.
