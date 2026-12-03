@@ -4,35 +4,35 @@
  */
 package users;
 
-public class ASHRegisterUserGUI extends javax.swing.JFrame {
+public class RegisterUserGUI_ash extends javax.swing.JFrame {
 
 
     /**
-     * Creates new form ASHRegisterUserGUI
+     * Creates new form RegisterUserGUI_ash
      */
     // Share one manager so both forms work with the same ArrayList.
-    private final ASHUserManager userManager; //userManager field
-    private ASHUser editingUser;
+    private final UserManager_ash userManager; //userManager field
+    private User_ash editingUser;
 
     // Open this screen with the application-wide manager.
-    public ASHRegisterUserGUI() {
-        this(ASHUserManager.getSharedInstance());
+    public RegisterUserGUI_ash() {
+        this(UserManager_ash.getSharedInstance());
     }
 
-    public void loadUserForEditing(ASHUser user) {
+    public void loadUserForEditing(User_ash user) {
         editingUser = user; // Keep the actual list object for the Update button.
 
         nameTF.setText(user.getName());
         phoneTF.setText(user.getPhone());
         emailTF.setText(user.getEmail());
 
-        if (user instanceof ASHDonor) {
-            ASHDonor donor = (ASHDonor) user;
+        if (user instanceof Donor_ash) {
+            Donor_ash donor = (Donor_ash) user;
             userTypeComboBox.setSelectedItem("Donor");
             collectionAddressTF.setText(donor.getCollectionAddress());
             collectionInstructionsTA.setText(donor.getCollectionInstructions());
-        } else if (user instanceof ASHRecipient) {
-            ASHRecipient recipient = (ASHRecipient) user;
+        } else if (user instanceof Recipient_ash) {
+            Recipient_ash recipient = (Recipient_ash) user;
             userTypeComboBox.setSelectedItem("Recipient");
             collectionMethodComboBox.setSelectedItem(
                     recipient.getPreferredCollectionMethod());
@@ -44,7 +44,7 @@ public class ASHRegisterUserGUI extends javax.swing.JFrame {
     }
 
     // Accept the same manager when navigating from another user screen.
-    public ASHRegisterUserGUI(ASHUserManager userManager) {
+    public RegisterUserGUI_ash(UserManager_ash userManager) {
         this.userManager = userManager;
         // NetBeans creates the existing components and layout.
         initComponents();
@@ -269,7 +269,7 @@ public class ASHRegisterUserGUI extends javax.swing.JFrame {
     }//GEN-LAST:event_userTypeComboBoxActionPerformed
 
     private void manageUsersBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_manageUsersBtnActionPerformed
-        new ASHManageUsersGUI(userManager).setVisible(true);
+        new ManageUsersGUI_ash(userManager).setVisible(true);
         this.dispose(); // Close this window after opening its destination.
     }//GEN-LAST:event_manageUsersBtnActionPerformed
 
@@ -296,7 +296,7 @@ public class ASHRegisterUserGUI extends javax.swing.JFrame {
         String id = userManager.generateUserID(
                 (String) userTypeComboBox.getSelectedItem());
         // One superclass reference can hold either subclass object.
-        ASHUser user;
+        User_ash user;
 
         if ("Donor".equals(userTypeComboBox.getSelectedItem())) {
             String address = collectionAddressTF.getText().trim();
@@ -308,10 +308,10 @@ public class ASHRegisterUserGUI extends javax.swing.JFrame {
                 return;
             }
 
-            user = new ASHDonor(id, name, phone, email, address, instructions);
+            user = new Donor_ash(id, name, phone, email, address, instructions);
         } else {
             String method = (String) collectionMethodComboBox.getSelectedItem();
-            user = new ASHRecipient(id, name, phone, email, method);
+            user = new Recipient_ash(id, name, phone, email, method);
         }
 
         // Add the complete donor or recipient object to the shared ArrayList.
@@ -324,7 +324,7 @@ public class ASHRegisterUserGUI extends javax.swing.JFrame {
             return;
         }
         javax.swing.JOptionPane.showMessageDialog(this, "Profile added and saved to ash-users.txt.");
-        new ASHManageUsersGUI(userManager).setVisible(true); // Display the new profile.
+        new ManageUsersGUI_ash(userManager).setVisible(true); // Display the new profile.
         this.dispose(); // Close this window after opening its destination.
     }//GEN-LAST:event_registerBtnActionPerformed
 
@@ -347,7 +347,7 @@ public class ASHRegisterUserGUI extends javax.swing.JFrame {
             return;
         }
 
-        if (editingUser instanceof ASHDonor) {
+        if (editingUser instanceof Donor_ash) {
             String address = collectionAddressTF.getText().trim();
 
             if (address.isEmpty()) {
@@ -356,11 +356,11 @@ public class ASHRegisterUserGUI extends javax.swing.JFrame {
                 return;
             }
 
-            ASHDonor donor = (ASHDonor) editingUser;
+            Donor_ash donor = (Donor_ash) editingUser;
             donor.updateCollectionDetails(
                     address, collectionInstructionsTA.getText().trim());
-        } else if (editingUser instanceof ASHRecipient) {
-            ASHRecipient recipient = (ASHRecipient) editingUser;
+        } else if (editingUser instanceof Recipient_ash) {
+            Recipient_ash recipient = (Recipient_ash) editingUser;
             recipient.setPreferredCollectionMethod(
                     (String) collectionMethodComboBox.getSelectedItem());
         }
@@ -376,7 +376,7 @@ public class ASHRegisterUserGUI extends javax.swing.JFrame {
         }
 
         javax.swing.JOptionPane.showMessageDialog(this, "Profile updated and saved to ash-users.txt.");
-        new ASHManageUsersGUI(userManager).setVisible(true);
+        new ManageUsersGUI_ash(userManager).setVisible(true);
         dispose();
     }//GEN-LAST:event_updateBtnActionPerformed
 
