@@ -5,9 +5,12 @@
 package food;
 
 /**
+ * Defines a common contract for determining whether
+ * a food donation is available for collection.
  *
- * @author jsisk
+ * @author Jamie Sisk
  */
+
 public interface Collectable {
     
     boolean isAvailable();

@@ -5,8 +5,11 @@
 package food;
 
 /**
+ * Displays available food donations in a searchable catalogue.
+ * Allows recipients to filter listings by category
+ * and view individual food donation details.
  *
- * @author jsisk
+ * @author Jamie Sisk
  */
 
 import javax.swing.*;

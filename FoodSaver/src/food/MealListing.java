@@ -5,8 +5,11 @@
 package food;
 
 /**
+ * Represents a prepared meal donation.
+ * Inherits common attributes from FoodListing and adds
+ * dietary information and preparation time.
  *
- * @author jsisk
+ * @author Jamie Sisk
  */
 public class MealListing extends FoodListing {
 

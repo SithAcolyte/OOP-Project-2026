@@ -5,8 +5,11 @@
 package food;
 
 /**
+ * Displays detailed information about a selected food donation.
+ * Validates recipient identifiers and requested quantities
+ * before opening the Requests and Collections reservation form.
  *
- * @author jsisk
+ * @author Jamie Sisk
  */
 import Reservation.NewRequestGUI;
 import users.UserManager_ash;

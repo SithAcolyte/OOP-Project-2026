@@ -5,10 +5,18 @@
 package food;
 
 /**
+ * Abstract superclass representing a food donation.
+ * Stores common attributes shared by meal and bakery listings.
+ * Implements the Collectable interface to determine availability.
  *
- * @author jsisk
+ * @author Jamie Sisk
  */
+
 public abstract class FoodListing implements Collectable {
+    
+    // Protected attributes are shared with the MealListing
+// and BakeryListing subclasses through inheritance.
+    
     protected String listingID;
     protected String title;
     protected int quantity;
@@ -22,10 +30,14 @@ public abstract class FoodListing implements Collectable {
         this.donorID = donorID;
     }
     
-    //Abstract methods to be implemented by subclasses
+    
+   // Abstract method requiring each subclass to provide
+    // its own implementation of the listing details.
     public abstract String getDetails();
     
     
+    // Implements the Collectable interface.
+// A donation is available when its quantity is greater than zero.
     @Override
     public boolean isAvailable() {
         return quantity > 0;

@@ -5,10 +5,7 @@
  */
 package food;
 
-import Reservation.NewRequestGUI;
-import users.UserManager_ash;
-import users.User_ash;
-import users.Recipient_ash;
+
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
@@ -18,9 +15,13 @@ import java.util.Scanner;
 import javax.swing.table.DefaultTableCellRenderer;
 
 /**
+ * Provides the main graphical interface for managing food donations.
+ * Supports CRUD operations, input validation, persistent file
+ * storage and navigation to the food catalogue.
  *
- * @author jsisk
+ * @author Jamie Sisk
  */
+
 public class FoodListingGUI extends JFrame {
 
     private ListingManager manager;

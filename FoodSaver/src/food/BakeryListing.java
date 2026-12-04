@@ -5,9 +5,13 @@
 package food;
 
 /**
+ * Represents a bakery food donation.
+ * Extends FoodListing with allergen information
+ * and the date the product was baked.
  *
- * @author jsisk
+ * @author Jamie Sisk
  */
+
 public class BakeryListing extends FoodListing {
     private boolean containsAllergens;
     private String bakedDate;  
@@ -23,9 +27,9 @@ public class BakeryListing extends FoodListing {
             return "Bakery Listing [ID: " + listingID 
                     + ", Title: " + title 
                     + ", Baked Date: " + bakedDate 
-                    + ", Allergens Present: " + containsAllergens 
-                    +", Status: "
+                    + ", Allergens Present: " + containsAllergens
                     +", Quantity: " + quantity
+                    +", Status: "              
                     + (isAvailable() ? "Available" : "Unavailable")
                     + "]";
         }

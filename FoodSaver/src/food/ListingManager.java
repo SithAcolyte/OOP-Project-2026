@@ -7,9 +7,13 @@ package food;
 import java.util.ArrayList;
 
 /**
+ * Manages food donation objects using an ArrayList.
+ * Provides functionality to add, display, search,
+ * update and delete food listings.
  *
- * @author jsisk
+ * @author Jamie Sisk
  */
+
 public class ListingManager {
     private ArrayList<FoodListing> listings;
     
