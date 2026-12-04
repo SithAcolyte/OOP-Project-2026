@@ -1,7 +1,7 @@
+
 package Reservation;
 
 import java.util.ArrayList;
-import java.util.Iterator;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.FileReader;
@@ -55,19 +55,14 @@ public class ReservationManager {
 
     // Delete reservation
     public boolean deleteReservation(String reservationID) {
-        // Iterator goes through the list one reservation at a time
-        Iterator<Reservation> it = reservations.iterator();
+        Reservation reservation = searchReservation(reservationID);
 
-        while (it.hasNext()) {                    // is there another reservation?
-            Reservation reservation = it.next();  // get that reservation
-
-            if (reservation.getReservationID().equalsIgnoreCase(reservationID)) {
-                it.remove();                      // safely remove it from the list
-                return true;
-            }
+        if (reservation != null) {
+            reservations.remove(reservation);
+            return true;
         }
 
-        return false; // ID not found, nothing deleted
+        return false;
     }
 
     // Confirm self collection

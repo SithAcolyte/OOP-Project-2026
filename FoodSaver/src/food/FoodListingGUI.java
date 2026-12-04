@@ -5,6 +5,10 @@
  */
 package food;
 
+import Reservation.NewRequestGUI;
+import users.UserManager_ash;
+import users.User_ash;
+import users.Recipient_ash;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;

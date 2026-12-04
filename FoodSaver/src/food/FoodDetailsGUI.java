@@ -8,7 +8,10 @@ package food;
  *
  * @author jsisk
  */
-
+import Reservation.NewRequestGUI;
+import users.UserManager_ash;
+import users.User_ash;
+import users.Recipient_ash;
 import javax.swing.*;
 import java.awt.*;
 
@@ -209,7 +212,7 @@ public class FoodDetailsGUI extends JFrame {
 
         buttonPanel.setBackground(BACKGROUND);
 
-        reserveButton = new JButton("Prepare Reservation");
+        reserveButton = new JButton("Continue Reservation");
 
         JButton backButton = new JButton("Back to Available Food");
 
@@ -267,6 +270,22 @@ public class FoodDetailsGUI extends JFrame {
 
             return;
         }
+            
+            UserManager_ash userManager =
+        UserManager_ash.getSharedInstance();
+
+User_ash recipient = userManager.findUser(recipientID);
+
+if (!(recipient instanceof Recipient_ash)) {
+    JOptionPane.showMessageDialog(this,
+            "Please enter a valid registered recipient ID.",
+            "Invalid Recipient",
+            JOptionPane.ERROR_MESSAGE);
+    return;
+}
+
+String requesterName = recipient.getName();
+        
 
         try {
 
@@ -294,6 +313,8 @@ public class FoodDetailsGUI extends JFrame {
 
             return;
         }
+        
+        
 
         if (requestedQuantity <= 0
                 || requestedQuantity > currentListing.getQuantity()) {
@@ -317,27 +338,18 @@ public class FoodDetailsGUI extends JFrame {
             return;
         }
 
-        /*
-         * Integration point:
-         *
-         * Pass the following information to the
-         * Requests and Collections section:
-         *
-         * currentListing.getListingID()
-         * recipientID
-         * requestedQuantity
-         * currentListing.getDonorID()
-         *
-         * Only deduct stock after the reservation
-         * has been successfully created and saved.
-         */
 
-        JOptionPane.showMessageDialog(this,
-                "Reservation details validated."
-                + "\nRequests and Collections integration is pending."
-                + "\nNo reservation has been saved.",
-                "Reservation Preview",
-                JOptionPane.INFORMATION_MESSAGE);
+        // Open the Requests and Collections reservation form
+        NewRequestGUI requestPage = new NewRequestGUI(
+                currentListing.getTitle(),
+                requesterName,
+                this
+        );
+
+        requestPage.setLocationRelativeTo(null);
+        requestPage.setVisible(true);
+
+        this.setVisible(false);
     }
 
     // Return to food catalogue

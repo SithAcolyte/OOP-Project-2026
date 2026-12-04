@@ -3,8 +3,11 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package Reservation;
-import java.awt.*;
-import javax.swing.*;
+
+
+import javax.swing.JFrame;
+import javax.swing.WindowConstants;
+import java.io.File;
 
 /**
  *
@@ -17,107 +20,30 @@ public class NewRequestGUI extends javax.swing.JFrame {
     /**
      * Creates new form NewRequestGUI
      */
+    
+    private JFrame previousPage;
+    
     public NewRequestGUI() {
-        
         initComponents();
-        styleForm();
-    } 
-    
-    
-private void styleForm() {
-
-    Color background = new Color(245, 248, 245);
-    Color darkGreen = new Color(48, 91, 65);
-    Color softGreen = new Color(225, 239, 226);
-    Color textColor = new Color(45, 55, 48);
-
-    getContentPane().setBackground(background);
-
-    // Window
-    setTitle("FoodSaver - Make a Reservation");
-    setSize(780, 820);
-    setMinimumSize(new Dimension(720, 760));
-    setLocationRelativeTo(null);
-
-    // Main title
-    jLabel1.setFont(new Font("SansSerif", Font.BOLD, 28));
-    jLabel1.setForeground(darkGreen);
-
-    jLabel2.setFont(new Font("SansSerif", Font.PLAIN, 15));
-    jLabel2.setForeground(Color.GRAY);
-
-    // Section headings
-    JLabel[] headings = {
-        jLabel3, jLabel5, jLabel7, jLabel11
-    };
-
-    for (JLabel label : headings) {
-        label.setFont(new Font("SansSerif", Font.BOLD, 19));
-        label.setForeground(darkGreen);
     }
-
-    // Field labels
-    JLabel[] labels = {
-        jLabel4, jLabel6, jLabel8, jLabel9, jLabel10
-    };
-
-    for (JLabel label : labels) {
-        label.setFont(new Font("SansSerif", Font.BOLD, 15));
-        label.setForeground(textColor);
-    }
-
-    // Text fields
-    JTextField[] fields = {
-        jTextField1, jTextField2, jTextField3,
-        jTextField4, jTextField5
-    };
-
-    for (JTextField field : fields) {
-        field.setFont(new Font("SansSerif", Font.PLAIN, 15));
-        field.setBackground(Color.WHITE);
-        field.setForeground(textColor);
-
-        field.setBorder(BorderFactory.createCompoundBorder(
-            BorderFactory.createLineBorder(
-                new Color(205, 218, 207), 1),
-            BorderFactory.createEmptyBorder(8, 10, 8, 10)
-        ));
-    }
-
-    // Collection method
-    jRadioButton1.setFont(new Font("SansSerif", Font.PLAIN, 15));
-    jRadioButton2.setFont(new Font("SansSerif", Font.PLAIN, 15));
-
-    jRadioButton1.setBackground(background);
-    jRadioButton2.setBackground(background);
-
-    // Buttons
-    // Buttons
-jButton1.setText("Submit Reservation");
-jButton1.setFont(new Font("SansSerif", Font.BOLD, 14));
-jButton1.setPreferredSize(new Dimension(170, 40));
-jButton1.setBackground(darkGreen);
-jButton1.setForeground(Color.WHITE);
-jButton1.setOpaque(true);
-jButton1.setContentAreaFilled(true);
-jButton1.setBorderPainted(false);
-jButton1.setFocusPainted(false);
-jButton1.setCursor(new Cursor(Cursor.HAND_CURSOR));
-
-jButton2.setText("Cancel");
-jButton2.setFont(new Font("SansSerif", Font.BOLD, 14));
-jButton2.setPreferredSize(new Dimension(110, 40));
-jButton2.setBackground(softGreen);
-jButton2.setForeground(darkGreen);
-jButton2.setOpaque(true);
-jButton2.setContentAreaFilled(true);
-jButton2.setBorderPainted(false);
-jButton2.setFocusPainted(false);
-jButton2.setCursor(new Cursor(Cursor.HAND_CURSOR));
-}
-
     
-    
+        public NewRequestGUI(String foodName, String requesterName, JFrame previousPage) {
+        this();
+        this.previousPage = previousPage;
+        jTextField2.setText(foodName);
+        jTextField2.setEditable(false);
+        jTextField3.setText(requesterName);
+        jTextField3.setEditable(false);
+        setLocationRelativeTo(null);
+        setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
+        addWindowListener(new java.awt.event.WindowAdapter() {
+            @Override
+            public void windowClosing(java.awt.event.WindowEvent e) {
+                previousPage.setVisible(true);
+                dispose();
+            }
+        });
+    }
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -343,6 +269,17 @@ jButton2.setCursor(new Cursor(Cursor.HAND_CURSOR));
                 "Please select a collection method.");
         return;
     }
+    
+    File reservationFile = new File("reservations.txt");
+    
+    
+    if(reservationFile.exists()) {
+        if(!ReservationGUI.manager.loadFromFile()) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Existing reservations could not be loaded");
+            return;
+        }
+    }
 
     // Generate unique reservation ID
     int number = 1;
@@ -408,28 +345,38 @@ jButton2.setCursor(new Cursor(Cursor.HAND_CURSOR));
             "Reservation created successfully!\n"
             + "Reservation ID: " + reservationID);
 
+if (previousPage != null) {
+    previousPage.setVisible(true);
+} else {
     ReservationGUI page = new ReservationGUI();
     page.setLocationRelativeTo(null);
     page.setVisible(true);
+}
 
-    this.dispose();
+this.dispose();
         } else {
             javax.swing.JOptionPane.showMessageDialog(this,
                     "Reservation added, but file could not be saved.");
         }
 
-    } else {
-        javax.swing.JOptionPane.showMessageDialog(this,
-                "Reservation could not be created.");
-    }
+} else {
+    // Remove the unsaved reservation from memory
+    ReservationGUI.manager.deleteReservation(reservationID);
+
+    javax.swing.JOptionPane.showMessageDialog(this,
+            "Reservation could not be saved.");
+}
 
     }//GEN-LAST:event_jButton1ActionPerformed
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
-       ReservationGUI previousPage = new ReservationGUI();
-    previousPage.setLocationRelativeTo(null);
-    previousPage.setVisible(true);
-    this.dispose();
+        if (previousPage != null) {
+            previousPage.setVisible(true);
+        } else {
+            ReservationGUI page = new ReservationGUI();
+            page.setLocationRelativeTo(null);
+            page.setVisible(true);
+        }
     }//GEN-LAST:event_jButton2ActionPerformed
 
     /**
