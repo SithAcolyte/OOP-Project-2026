@@ -55,7 +55,7 @@ private static final Color DARK_GREY = new Color(55, 71, 79);
         manager = new ListingManager();
 
         setTitle("Food Saver - Section 1: Food Listing Management");
-        setSize(1100, 600);
+        setSize(1250, 650);
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setLocationRelativeTo(null);
         setLayout(new BorderLayout(10, 10));
@@ -245,7 +245,8 @@ private static final Color DARK_GREY = new Color(55, 71, 79);
         });
 
         // Button panel
-        JPanel buttonPanel = new JPanel(new FlowLayout());
+        JPanel buttonPanel = new JPanel(
+        new GridLayout(2, 5, 5, 5));
         buttonPanel.setBackground(BACKGROUND);
 
         JButton addButton = new JButton("Add Listing");
