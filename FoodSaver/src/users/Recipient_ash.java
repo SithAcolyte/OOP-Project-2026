@@ -13,7 +13,7 @@ public class Recipient_ash extends User_ash {
         // Initialise the shared fields using the superclass constructor.
         super(userID, name, phone, email);
         // Save the value in this profile.
-        this.preferredCollectionMethod = preferredCollectionMethod;
+        setPreferredCollectionMethod(preferredCollectionMethod);
     }
 
     public String getPreferredCollectionMethod() {
@@ -22,7 +22,8 @@ public class Recipient_ash extends User_ash {
 
     public void setPreferredCollectionMethod(String method) {
         // Save the value in this profile.
-        this.preferredCollectionMethod = method;
+        this.preferredCollectionMethod = "Volunteer collection".equals(method)
+                ? "Proxy Pickup" : method;
     }
 
     // Override the inherited method to include details specific to this role.

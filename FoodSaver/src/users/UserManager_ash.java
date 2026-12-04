@@ -13,6 +13,9 @@ import java.io.FileWriter;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 
 public class UserManager_ash {
     // One static reference is shared by all windows (the singleton in the notes).
@@ -144,47 +147,54 @@ public class UserManager_ash {
             lastError = "Fix the unreadable data file and restart before saving.";
             return false; // Never replace unreadable data with an empty list.
         }
-        BufferedWriter bWriter = null;
-        boolean saved = false;
+        Path temporary = null;
         try {
+            // Write beside the original, then replace it only after close succeeds.
+            temporary = Files.createTempFile(userFile.getAbsoluteFile().getParentFile().toPath(),
+                    "ash-users-", ".tmp");
             // FileWriter and BufferedWriter match the text-file lecture example.
-            FileWriter fw = new FileWriter(userFile);
-            bWriter = new BufferedWriter(fw);
-            bWriter.write("ASH-USERS-1\n"); // Identify our expected text format.
-            for (User_ash user : users) {
-                String extra1 = "";
-                String extra2 = "";
-                if (user instanceof Donor_ash) {
-                    Donor_ash donor = (Donor_ash) user;
-                    extra1 = donor.getCollectionAddress();
-                    extra2 = donor.getCollectionInstructions();
-                } else if (user instanceof Recipient_ash) {
-                    Recipient_ash recipient = (Recipient_ash) user;
-                    extra1 = recipient.getPreferredCollectionMethod();
+            try (BufferedWriter bWriter = new BufferedWriter(new FileWriter(temporary.toFile()))) {
+                bWriter.write("ASH-USERS-1\n"); // Identify our expected text format.
+                for (User_ash user : users) {
+                    String extra1 = "";
+                    String extra2 = "";
+                    if (user instanceof Donor_ash) {
+                        Donor_ash donor = (Donor_ash) user;
+                        extra1 = donor.getCollectionAddress();
+                        extra2 = donor.getCollectionInstructions();
+                    } else if (user instanceof Recipient_ash) {
+                        Recipient_ash recipient = (Recipient_ash) user;
+                        extra1 = recipient.getPreferredCollectionMethod();
+                    }
+                    // The actual subclass supplies getRole(): this is polymorphism.
+                    bWriter.write(user.getRole() + "|" + encode(user.getUserID()) + "|"
+                            + encode(user.getName()) + "|" + encode(user.getPhone()) + "|"
+                            + encode(user.getEmail()) + "|" + encode(extra1) + "|" + encode(extra2));
+                    bWriter.write("\n"); // Put the next profile on a new line.
                 }
-                // The actual subclass supplies getRole(): this is polymorphism.
-                bWriter.write(user.getRole() + "|" + encode(user.getUserID()) + "|"
-                        + encode(user.getName()) + "|" + encode(user.getPhone()) + "|"
-                        + encode(user.getEmail()) + "|" + encode(extra1) + "|" + encode(extra2));
-                bWriter.write("\n"); // Put the next profile on a new line.
             }
-            saved = true;
+            // No non-atomic fallback: if unsupported, retain the original file.
+            Files.move(temporary, userFile.toPath(), StandardCopyOption.ATOMIC_MOVE,
+                    StandardCopyOption.REPLACE_EXISTING);
             lastError = "";
+            return true;
         } catch (IOException e) {
-            lastError = "Problem writing " + userFile + ": " + e.getMessage();
-            System.out.println(lastError);
+            String saveError = "Changes were not saved. Problem writing " + userFile + ": " + e.getMessage();
+            // Discard pending additions, edits and deletions; rebuild from disk.
+            users.clear();
+            dataLoaded = loadUsers();
+            lastError = saveError + (dataLoaded ? " Saved profiles restored."
+                    : " " + lastError + " Restart after fixing the file.");
+            return false;
         } finally {
-            // finally runs even after an exception, allowing reliable stream closure.
-            if (bWriter != null) {
+            if (temporary != null) {
                 try {
-                    bWriter.close(); // Flush the buffered text and release the file.
+                    Files.deleteIfExists(temporary);
                 } catch (IOException e) {
-                    lastError = "Problem closing the saved file: " + e.getMessage();
-                    saved = false; // A failed flush must not be reported as success.
+                    System.out.println("Could not remove temporary file: " + temporary);
                 }
             }
         }
-        return saved;
     }
 
     private boolean loadUsers() {
@@ -226,7 +236,8 @@ public class UserManager_ash {
                     }
                     user = new Donor_ash(fields[1], fields[2], fields[3], fields[4], fields[5], fields[6]);
                 } else if ("Recipient".equals(fields[0])) {
-                    if (!"Self-pickup".equals(fields[5]) && !"Volunteer collection".equals(fields[5])) {
+                    if (!"Self-pickup".equals(fields[5]) && !"Volunteer collection".equals(fields[5])
+                            && !"Proxy Pickup".equals(fields[5])) {
                         throw new IOException("Invalid recipient collection method.");
                     }
                     user = new Recipient_ash(fields[1], fields[2], fields[3], fields[4], fields[5]);

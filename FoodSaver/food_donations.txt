@@ -1,4 +1,3 @@
-
 MEAL,M001,Vegan Buddha Bowl,5,DNR-101,Vegan,19:30
 BAKERY,B001,Sourdough Bread Loaf,8,DNR-102,true,2026-12-02
 MEAL,M002,Chicken Curry and Rice,12,DNR-103,Non-Vegetarian,18:00

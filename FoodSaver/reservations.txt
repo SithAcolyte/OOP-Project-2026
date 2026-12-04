@@ -1,2 +1,4 @@
 SELF|FS001|sandwich|chaca|nci|20-09-2026|10.00|Complete
 PROXY|FS002|pizza|chaca|nci|23-09-2026|10.00|helena|friend|Complete
+SELF|FS003|French Baguettes|Ash|NCI|29/12/26|10AM|Reserved
+PROXY|FS004|Sandwich|Riri|Spencer's Dock|tomorrow|2PM|Alex|Friend|Reserved

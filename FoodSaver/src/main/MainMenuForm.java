@@ -41,21 +41,28 @@ public class MainMenuForm extends javax.swing.JFrame {
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Food Saver | Main Menu");
 
+        foodListingsBtn.setBackground(new java.awt.Color(153, 255, 153));
         foodListingsBtn.setFont(new java.awt.Font("Segoe UI", 1, 15)); // NOI18N
         foodListingsBtn.setText("Food Listings");
+        foodListingsBtn.setOpaque(true);
         foodListingsBtn.addActionListener(this::foodListingsBtnActionPerformed);
 
+        collectionsBtn.setBackground(new java.awt.Color(232, 241, 252));
         collectionsBtn.setFont(new java.awt.Font("Segoe UI", 1, 15)); // NOI18N
         collectionsBtn.setText("Requests & Collections");
         collectionsBtn.addActionListener(this::collectionsBtnActionPerformed);
 
+        userDonationsBtn.setBackground(new java.awt.Color(0, 102, 204));
         userDonationsBtn.setFont(new java.awt.Font("Segoe UI", 1, 15)); // NOI18N
+        userDonationsBtn.setForeground(new java.awt.Color(255, 255, 255));
         userDonationsBtn.setText("Users & Donations");
         userDonationsBtn.addActionListener(this::userDonationsBtnActionPerformed);
 
         titleLbl.setFont(new java.awt.Font("Segoe UI", 1, 30)); // NOI18N
+        titleLbl.setForeground(new java.awt.Color(27, 94, 64));
         titleLbl.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         titleLbl.setText("Food Saver");
+        titleLbl.setOpaque(true);
 
         subtitleLbl.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         subtitleLbl.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -63,29 +70,33 @@ public class MainMenuForm extends javax.swing.JFrame {
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addGroup(layout.createSequentialGroup()
+        layout.setHorizontalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
                 .addGap(24, 24, 24)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addComponent(titleLbl, javax.swing.GroupLayout.PREFERRED_SIZE, 300, Short.MAX_VALUE)
-                .addComponent(subtitleLbl, javax.swing.GroupLayout.PREFERRED_SIZE, 300, Short.MAX_VALUE)
-                .addComponent(foodListingsBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 300, Short.MAX_VALUE)
-                .addComponent(collectionsBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 300, Short.MAX_VALUE)
-                .addComponent(userDonationsBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 300, Short.MAX_VALUE))
-                .addGap(24, 24, 24)));
-        layout.setVerticalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addGroup(layout.createSequentialGroup()
+                    .addComponent(titleLbl, javax.swing.GroupLayout.PREFERRED_SIZE, 300, Short.MAX_VALUE)
+                    .addComponent(subtitleLbl, javax.swing.GroupLayout.PREFERRED_SIZE, 300, Short.MAX_VALUE)
+                    .addComponent(foodListingsBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 300, Short.MAX_VALUE)
+                    .addComponent(collectionsBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 300, Short.MAX_VALUE)
+                    .addComponent(userDonationsBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 300, Short.MAX_VALUE))
+                .addGap(24, 24, 24))
+        );
+        layout.setVerticalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
                 .addGap(24, 24, 24)
-                .addComponent(titleLbl, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(titleLbl)
                 .addGap(6, 6, 6)
-                .addComponent(subtitleLbl, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(subtitleLbl)
                 .addGap(20, 20, 20)
                 .addComponent(foodListingsBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(10, 10, 10)
                 .addComponent(collectionsBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(10, 10, 10)
                 .addComponent(userDonationsBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(24, 24, 24)));
+                .addGap(24, 24, 24))
+        );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -100,11 +111,7 @@ public class MainMenuForm extends javax.swing.JFrame {
     }//GEN-LAST:event_collectionsBtnActionPerformed
 
     private void userDonationsBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_userDonationsBtnActionPerformed
-        //Opens the User Registration form (users package)
-        //users.ASHRegisterUserGUI userForm = new users.ASHRegisterUserGUI(); //to create users registration window
-        // userForm.setLocationRelativeTo(null); //to show the window in the middle of the screen 
-        //userForm.setVisible(true); //to open in the window
-        new users.RegisterUserGUI_ash().setVisible(true);
+        new users.ManageUsersGUI_ash().setVisible(true);
         this.dispose();
     }//GEN-LAST:event_userDonationsBtnActionPerformed
 
