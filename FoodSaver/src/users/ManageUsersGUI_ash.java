@@ -98,10 +98,14 @@ public class ManageUsersGUI_ash extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Food Saver | Manage Users");
+        setBackground(new java.awt.Color(235, 248, 239));
 
-        titleLbl.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 24));
+        titleLbl.setBackground(new java.awt.Color(255, 255, 255));
+        titleLbl.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        titleLbl.setForeground(new java.awt.Color(27, 94, 64));
         titleLbl.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         titleLbl.setText("Food Saver: Manage Users");
+        titleLbl.setOpaque(true);
 
         searchLbl.setText("Search by User ID or Name");
 
@@ -137,59 +141,71 @@ public class ManageUsersGUI_ash extends javax.swing.JFrame {
         usersScrollPane.setViewportView(usersTable);
         usersTable.getColumnModel().getSelectionModel().setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
 
+        registerNewBtn.setBackground(new java.awt.Color(33, 115, 70));
+        registerNewBtn.setForeground(new java.awt.Color(255, 255, 255));
         registerNewBtn.setText("Register New User");
         registerNewBtn.addActionListener(this::registerNewBtnActionPerformed);
 
+        editBtn.setBackground(new java.awt.Color(37, 85, 140));
+        editBtn.setForeground(new java.awt.Color(255, 255, 255));
         editBtn.setText("Edit Selected");
         editBtn.addActionListener(this::editBtnActionPerformed);
 
+        deleteBtn.setBackground(new java.awt.Color(171, 49, 49));
+        deleteBtn.setForeground(new java.awt.Color(255, 255, 255));
         deleteBtn.setText("Delete Selected");
         deleteBtn.addActionListener(this::deleteBtnActionPerformed);
 
+        homeBtn.setBackground(new java.awt.Color(75, 85, 99));
+        homeBtn.setForeground(new java.awt.Color(255, 255, 255));
         homeBtn.setText("Home");
         homeBtn.addActionListener(this::homeBtnActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addGroup(layout.createSequentialGroup()
+        layout.setHorizontalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
                 .addGap(20, 20, 20)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addComponent(titleLbl, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addGroup(layout.createSequentialGroup()
-                .addComponent(searchLbl, javax.swing.GroupLayout.PREFERRED_SIZE, 180, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(10, 10, 10)
-                .addComponent(searchTF, javax.swing.GroupLayout.PREFERRED_SIZE, 220, Short.MAX_VALUE)
-                .addGap(10, 10, 10)
-                .addComponent(searchBtn, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addComponent(usersScrollPane, javax.swing.GroupLayout.PREFERRED_SIZE, 540, Short.MAX_VALUE)
-                .addGroup(layout.createSequentialGroup()
-                .addComponent(editBtn, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(8, 8, 8)
-                .addComponent(registerNewBtn, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(8, 8, 8)
-                .addComponent(deleteBtn, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(8, 8, 8)
-                .addComponent(homeBtn, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addGap(20, 20, 20)));
-        layout.setVerticalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addGroup(layout.createSequentialGroup()
+                    .addComponent(titleLbl, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(searchLbl, javax.swing.GroupLayout.PREFERRED_SIZE, 180, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(10, 10, 10)
+                        .addComponent(searchTF, javax.swing.GroupLayout.PREFERRED_SIZE, 220, Short.MAX_VALUE)
+                        .addGap(10, 10, 10)
+                        .addComponent(searchBtn))
+                    .addComponent(usersScrollPane, javax.swing.GroupLayout.PREFERRED_SIZE, 540, Short.MAX_VALUE)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(editBtn)
+                        .addGap(8, 8, 8)
+                        .addComponent(registerNewBtn)
+                        .addGap(8, 8, 8)
+                        .addComponent(deleteBtn)
+                        .addGap(8, 8, 8)
+                        .addComponent(homeBtn)))
+                .addGap(20, 20, 20))
+        );
+        layout.setVerticalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
                 .addGap(20, 20, 20)
-                .addComponent(titleLbl, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(titleLbl)
                 .addGap(16, 16, 16)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                .addComponent(searchLbl, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addComponent(searchTF, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addComponent(searchBtn, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(searchLbl)
+                    .addComponent(searchTF, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(searchBtn))
                 .addGap(12, 12, 12)
                 .addComponent(usersScrollPane, javax.swing.GroupLayout.PREFERRED_SIZE, 220, Short.MAX_VALUE)
                 .addGap(12, 12, 12)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                .addComponent(editBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addComponent(registerNewBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addComponent(deleteBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addComponent(homeBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(20, 20, 20)));
+                    .addComponent(editBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(registerNewBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(deleteBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(homeBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(20, 20, 20))
+        );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -254,13 +270,17 @@ public class ManageUsersGUI_ash extends javax.swing.JFrame {
         if(choice == javax.swing.JOptionPane.YES_OPTION){
             // Remove the matching object with an Iterator, as in the lecture notes.
             userManager.deleteUser(userID);
-            displayUsers();
             // Saving returns false after a handled IOException; do not claim success.
             if (!userManager.saveUsers()) {
                 javax.swing.JOptionPane.showMessageDialog(this,
-                        "The change is in memory but was not saved. " + userManager.getLastError());
+                        userManager.getLastError());
+                displayUsers();
+                registerNewBtn.setEnabled(userManager.isDataLoaded());
+                editBtn.setEnabled(userManager.isDataLoaded());
+                deleteBtn.setEnabled(userManager.isDataLoaded());
                 return;
             }
+            displayUsers();
             javax.swing.JOptionPane.showMessageDialog(this, "Profile deleted and file saved.");
         }
     }//GEN-LAST:event_deleteBtnActionPerformed

@@ -105,7 +105,8 @@ public class RegisterUserGUI_ash extends javax.swing.JFrame {
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Food Saver | Register User");
 
-        titleLbl.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 24));
+        titleLbl.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        titleLbl.setForeground(new java.awt.Color(0, 102, 0));
         titleLbl.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         titleLbl.setText("Food Saver: Register User");
 
@@ -133,131 +134,151 @@ public class RegisterUserGUI_ash extends javax.swing.JFrame {
 
         javax.swing.GroupLayout donorPanelLayout = new javax.swing.GroupLayout(donorPanel);
         donorPanel.setLayout(donorPanelLayout);
-        donorPanelLayout.setHorizontalGroup(donorPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addGroup(donorPanelLayout.createSequentialGroup()
+        donorPanelLayout.setHorizontalGroup(
+            donorPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(donorPanelLayout.createSequentialGroup()
                 .addGap(12, 12, 12)
                 .addGroup(donorPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addComponent(collectionAddressLbl, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addComponent(collectionInstructionsLbl, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(collectionAddressLbl, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(collectionInstructionsLbl, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(12, 12, 12)
                 .addGroup(donorPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addComponent(collectionAddressTF, javax.swing.GroupLayout.PREFERRED_SIZE, 260, Short.MAX_VALUE)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 260, Short.MAX_VALUE))
-                .addGap(12, 12, 12)));
-        donorPanelLayout.setVerticalGroup(donorPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addGroup(donorPanelLayout.createSequentialGroup()
+                    .addComponent(collectionAddressTF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGap(12, 12, 12))
+        );
+        donorPanelLayout.setVerticalGroup(
+            donorPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(donorPanelLayout.createSequentialGroup()
                 .addGap(10, 10, 10)
                 .addGroup(donorPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                .addComponent(collectionAddressLbl, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addComponent(collectionAddressTF, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(collectionAddressLbl)
+                    .addComponent(collectionAddressTF, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(10, 10, 10)
                 .addGroup(donorPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addComponent(collectionInstructionsLbl, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 72, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(10, 10, 10)));
+                    .addComponent(collectionInstructionsLbl)
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 72, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(10, 10, 10))
+        );
 
         recipientPanel.setBorder(javax.swing.BorderFactory.createTitledBorder("Recipient Details"));
 
         collectionMethodLbl.setText("Preferred Collection Method");
 
-        collectionMethodComboBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Self-pickup", "Volunteer collection" }));
+        collectionMethodComboBox.setBackground(new java.awt.Color(204, 255, 255));
+        collectionMethodComboBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Self-pickup", "Proxy Pickup" }));
 
         javax.swing.GroupLayout recipientPanelLayout = new javax.swing.GroupLayout(recipientPanel);
         recipientPanel.setLayout(recipientPanelLayout);
-        recipientPanelLayout.setHorizontalGroup(recipientPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addGroup(recipientPanelLayout.createSequentialGroup()
+        recipientPanelLayout.setHorizontalGroup(
+            recipientPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(recipientPanelLayout.createSequentialGroup()
                 .addGap(12, 12, 12)
                 .addComponent(collectionMethodLbl, javax.swing.GroupLayout.PREFERRED_SIZE, 190, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(12, 12, 12)
-                .addComponent(collectionMethodComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, 240, Short.MAX_VALUE)
-                .addGap(12, 12, 12)));
-        recipientPanelLayout.setVerticalGroup(recipientPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addGroup(recipientPanelLayout.createSequentialGroup()
+                .addComponent(collectionMethodComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGap(12, 12, 12))
+        );
+        recipientPanelLayout.setVerticalGroup(
+            recipientPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(recipientPanelLayout.createSequentialGroup()
                 .addGap(10, 10, 10)
                 .addGroup(recipientPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                .addComponent(collectionMethodLbl, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addComponent(collectionMethodComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(10, 10, 10)));
+                    .addComponent(collectionMethodLbl)
+                    .addComponent(collectionMethodComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(10, 10, 10))
+        );
 
+        registerBtn.setBackground(new java.awt.Color(255, 255, 102));
         registerBtn.setText("Register");
         registerBtn.addActionListener(this::registerBtnActionPerformed);
 
+        updateBtn.setBackground(new java.awt.Color(204, 255, 204));
+        updateBtn.setForeground(new java.awt.Color(0, 51, 51));
         updateBtn.setText("Update");
         updateBtn.addActionListener(this::updateBtnActionPerformed);
 
+        clearBtn.setBackground(new java.awt.Color(204, 204, 255));
         clearBtn.setText("Clear");
         clearBtn.addActionListener(this::clearBtnActionPerformed);
 
+        homeBtn.setBackground(new java.awt.Color(0, 153, 51));
+        homeBtn.setForeground(new java.awt.Color(255, 255, 255));
         homeBtn.setText("Home");
         homeBtn.addActionListener(this::homeBtnActionPerformed);
 
+        manageUsersBtn.setBackground(new java.awt.Color(255, 153, 153));
         manageUsersBtn.setText("Manage Users");
         manageUsersBtn.addActionListener(this::manageUsersBtnActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addGroup(layout.createSequentialGroup()
+        layout.setHorizontalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
                 .addGap(20, 20, 20)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addComponent(titleLbl, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addGroup(layout.createSequentialGroup()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addComponent(userTypeLbl, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addComponent(nameLbl, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addComponent(emailLbl, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(12, 12, 12)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addComponent(userTypeComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, 340, Short.MAX_VALUE)
-                .addComponent(nameTF, javax.swing.GroupLayout.PREFERRED_SIZE, 340, Short.MAX_VALUE)
-                .addComponent(phoneTF, javax.swing.GroupLayout.PREFERRED_SIZE, 340, Short.MAX_VALUE)
-                .addComponent(emailTF, javax.swing.GroupLayout.PREFERRED_SIZE, 340, Short.MAX_VALUE)))
-                .addComponent(donorPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(recipientPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addGroup(layout.createSequentialGroup()
-                .addComponent(registerBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(8, 8, 8)
-                .addComponent(updateBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(8, 8, 8)
-                .addComponent(clearBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(8, 8, 8)
-                .addComponent(manageUsersBtn, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(8, 8, 8)
-                .addComponent(homeBtn, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addGap(20, 20, 20)));
-        layout.setVerticalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addGroup(layout.createSequentialGroup()
+                    .addComponent(titleLbl, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(userTypeLbl)
+                            .addComponent(nameLbl)
+                            .addComponent(jLabel1)
+                            .addComponent(emailLbl))
+                        .addGap(12, 12, 12)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(userTypeComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(nameTF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(phoneTF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(emailTF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                    .addComponent(donorPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(recipientPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(registerBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(8, 8, 8)
+                        .addComponent(updateBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(8, 8, 8)
+                        .addComponent(clearBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(8, 8, 8)
+                        .addComponent(manageUsersBtn)
+                        .addGap(8, 8, 8)
+                        .addComponent(homeBtn)))
+                .addGap(20, 20, 20))
+        );
+        layout.setVerticalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
                 .addGap(20, 20, 20)
-                .addComponent(titleLbl, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(titleLbl)
                 .addGap(16, 16, 16)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                .addComponent(userTypeLbl, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addComponent(userTypeComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(userTypeLbl)
+                    .addComponent(userTypeComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(10, 10, 10)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                .addComponent(nameLbl, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addComponent(nameTF, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(nameLbl)
+                    .addComponent(nameTF, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(10, 10, 10)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addComponent(phoneTF, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jLabel1)
+                    .addComponent(phoneTF, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(10, 10, 10)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                .addComponent(emailLbl, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addComponent(emailTF, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(emailLbl)
+                    .addComponent(emailTF, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(10, 10, 10)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addComponent(donorPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addComponent(recipientPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(donorPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(recipientPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(12, 12, 12)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                .addComponent(registerBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addComponent(updateBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addComponent(clearBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addComponent(manageUsersBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addComponent(homeBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(20, 20, 20)));
+                    .addComponent(registerBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(updateBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(clearBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(manageUsersBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(homeBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(20, 20, 20))
+        );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -280,16 +301,34 @@ public class RegisterUserGUI_ash extends javax.swing.JFrame {
         this.dispose(); // Close this window after opening its destination.
     }//GEN-LAST:event_homeBtnActionPerformed
 
+    // Register and Update apply exactly the same rules before changing an object.
+    private boolean validateInput() {
+        String error = null;
+        String email = emailTF.getText().trim();
+        if (nameTF.getText().trim().isEmpty() || phoneTF.getText().trim().isEmpty()
+                || email.isEmpty()) {
+            error = "Please enter a name, phone number and email.";
+        } else if (!email.matches("[^\\s@]+@[^\\s@.]+(?:\\.[^\\s@.]+)+")) {
+            error = "Please enter a valid email address (for example name@example.com).";
+        } else if ((editingUser instanceof Donor_ash
+                || (editingUser == null && "Donor".equals(userTypeComboBox.getSelectedItem())))
+                && collectionAddressTF.getText().trim().isEmpty()) {
+            error = "Please enter a collection address.";
+        }
+        if (error != null) {
+            javax.swing.JOptionPane.showMessageDialog(this, error);
+            return false;
+        }
+        return true;
+    }
+
     private void registerBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_registerBtnActionPerformed
         // Read input and remove accidental spaces at the beginning and end.
         String name = nameTF.getText().trim();
         String phone = phoneTF.getText().trim();
         String email = emailTF.getText().trim();
 
-        // Stop before changing any objects if required input is missing.
-        if (name.isEmpty() || phone.isEmpty() || email.isEmpty()) {
-            javax.swing.JOptionPane.showMessageDialog(
-                    this, "Please enter a name, phone number and email.");
+        if (!validateInput()) {
             return;
         }
 
@@ -302,12 +341,6 @@ public class RegisterUserGUI_ash extends javax.swing.JFrame {
             String address = collectionAddressTF.getText().trim();
             String instructions = collectionInstructionsTA.getText().trim();
 
-            if (address.isEmpty()) {
-                javax.swing.JOptionPane.showMessageDialog(
-                        this, "Please enter a collection address");
-                return;
-            }
-
             user = new Donor_ash(id, name, phone, email, address, instructions);
         } else {
             String method = (String) collectionMethodComboBox.getSelectedItem();
@@ -319,8 +352,8 @@ public class RegisterUserGUI_ash extends javax.swing.JFrame {
         // Saving returns false after a handled IOException; do not claim success.
         if (!userManager.saveUsers()) {
             javax.swing.JOptionPane.showMessageDialog(this,
-                    "The change is in memory but was not saved. " + userManager.getLastError());
-            loadUserForEditing(user);
+                    userManager.getLastError());
+            registerBtn.setEnabled(userManager.isDataLoaded());
             return;
         }
         javax.swing.JOptionPane.showMessageDialog(this, "Profile added and saved to ash-users.txt.");
@@ -340,21 +373,12 @@ public class RegisterUserGUI_ash extends javax.swing.JFrame {
         String phone = phoneTF.getText().trim();
         String email = emailTF.getText().trim();
 
-        // Stop before changing any objects if required input is missing.
-        if (name.isEmpty() || phone.isEmpty() || email.isEmpty()) {
-            javax.swing.JOptionPane.showMessageDialog(this,
-                    "Please enter a name, phone number and email.");
+        if (!validateInput()) {
             return;
         }
 
         if (editingUser instanceof Donor_ash) {
             String address = collectionAddressTF.getText().trim();
-
-            if (address.isEmpty()) {
-                javax.swing.JOptionPane.showMessageDialog(this,
-                        "Please enter a collection address.");
-                return;
-            }
 
             Donor_ash donor = (Donor_ash) editingUser;
             donor.updateCollectionDetails(
@@ -371,7 +395,12 @@ public class RegisterUserGUI_ash extends javax.swing.JFrame {
         // Saving returns false after a handled IOException; do not claim success.
         if (!userManager.saveUsers()) {
             javax.swing.JOptionPane.showMessageDialog(this,
-                    "The change is in memory but was not saved. " + userManager.getLastError());
+                    userManager.getLastError());
+            editingUser = userManager.findUser(editingUser.getUserID());
+            if (editingUser != null) {
+                loadUserForEditing(editingUser);
+            }
+            updateBtn.setEnabled(userManager.isDataLoaded() && editingUser != null);
             return;
         }
 
