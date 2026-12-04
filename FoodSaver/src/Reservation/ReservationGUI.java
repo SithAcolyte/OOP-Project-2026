@@ -25,219 +25,299 @@ public class ReservationGUI extends javax.swing.JFrame {
      * Creates new form ReservationGUI
      */
     public ReservationGUI() {
-         initComponents();
-    manager.loadFromFile();
 
-    setupDashboardLayout();
-    
-    AllBtn.addActionListener(evt -> showAllReservations());
-    ActiveBtn.addActionListener(evt -> showActiveReservations());
-    
-    
-    
+        initComponents();
+        manager.loadFromFile();
 
-    refreshReservationCards("All");
-    
+        styleDashboard();
+        setupDashboardLayout();
+
+        AllBtn.addActionListener(evt -> showAllReservations());
+        ActiveBtn.addActionListener(evt -> showActiveReservations());
+        CompleteBtn.addActionListener(evt -> showCompleteReservations());
+
+        refreshReservationCards("All");
     }
-    
+
     private void setupDashboardLayout() {
 
-    JPanel mainPanel = new JPanel(new BorderLayout(10, 10));
+        Color background = new Color(245, 248, 245);
 
-    mainPanel.setBorder(
-            BorderFactory.createEmptyBorder(15, 15, 15, 15));
+        JPanel mainPanel = new JPanel(new BorderLayout(20, 20));
+        mainPanel.setBackground(background);
+        mainPanel.setBorder(
+                BorderFactory.createEmptyBorder(25, 30, 25, 30));
 
-    JPanel topPanel = new JPanel(new BorderLayout());
+        JPanel headingRow = new JPanel(new BorderLayout());
+        headingRow.setOpaque(false);
 
-    JPanel navigationPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
-    navigationPanel.add(BackToDashboardBtn);
-    navigationPanel.add(NewRequestBtn);
+        JPanel actionButtons = new JPanel(
+                new FlowLayout(FlowLayout.RIGHT, 10, 0));
+        actionButtons.setOpaque(false);
 
-    topPanel.add(HeadingLbl, BorderLayout.WEST);
-    topPanel.add(navigationPanel, BorderLayout.EAST);
+        actionButtons.add(BackToDashboardBtn);
+        actionButtons.add(NewRequestBtn);
 
-    JPanel filterPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        headingRow.add(HeadingLbl, BorderLayout.WEST);
+        headingRow.add(actionButtons, BorderLayout.EAST);
 
-    filterPanel.add(AllBtn);
-    filterPanel.add(ActiveBtn);
-    filterPanel.add(CompleteBtn);
+        JPanel filterPanel = new JPanel(
+                new FlowLayout(FlowLayout.LEFT, 10, 0));
+        filterPanel.setOpaque(false);
 
-    JPanel headerPanel = new JPanel(new BorderLayout());
+        filterPanel.add(AllBtn);
+        filterPanel.add(ActiveBtn);
+        filterPanel.add(CompleteBtn);
 
-    headerPanel.add(topPanel, BorderLayout.NORTH);
-    headerPanel.add(filterPanel, BorderLayout.SOUTH);
+        JPanel topPanel = new JPanel();
+        topPanel.setLayout(new BoxLayout(topPanel, BoxLayout.Y_AXIS));
+        topPanel.setOpaque(false);
 
-    reservationListPanel = new JPanel();
+        topPanel.add(headingRow);
+        topPanel.add(Box.createVerticalStrut(20));
+        topPanel.add(filterPanel);
 
-    reservationListPanel.setLayout(
-            new BoxLayout(reservationListPanel, BoxLayout.Y_AXIS));
+        reservationListPanel = new JPanel();
+        reservationListPanel.setLayout(
+                new BoxLayout(reservationListPanel, BoxLayout.Y_AXIS));
+        reservationListPanel.setBackground(background);
 
-    JScrollPane scrollPane = new JScrollPane(reservationListPanel);
+        JScrollPane scrollPane = new JScrollPane(reservationListPanel);
+        scrollPane.setBorder(null);
+        scrollPane.getVerticalScrollBar().setUnitIncrement(16);
+        scrollPane.getViewport().setBackground(background);
 
-    scrollPane.getVerticalScrollBar().setUnitIncrement(16);
+        firstPnl.setVisible(false);
+        jPanel3.setVisible(false);
 
-    mainPanel.add(headerPanel, BorderLayout.NORTH);
-    mainPanel.add(scrollPane, BorderLayout.CENTER);
+        mainPanel.add(topPanel, BorderLayout.NORTH);
+        mainPanel.add(scrollPane, BorderLayout.CENTER);
 
-    setContentPane(mainPanel);
+        setContentPane(mainPanel);
+        setTitle("FoodSaver - My Reservations");
+        setSize(1100, 800);
+        setMinimumSize(new Dimension(850, 650));
+        setLocationRelativeTo(null);
+    }
 
-    setSize(850, 700);
-    setLocationRelativeTo(null);
-}
-    
-    private void showAllReservations() {
-    refreshReservationCards("All");
-}
+    private void styleDashboard() {
 
-private void showActiveReservations() {
-    refreshReservationCards("Active");
-}
+        Color background = new Color(245, 248, 245);
+        Color white = Color.WHITE;
+        Color darkGreen = new Color(48, 91, 65);
+        Color softGreen = new Color(225, 239, 226);
+        Color textColor = new Color(45, 55, 48);
 
-private void showCompleteReservations() {
-    refreshReservationCards("Complete");
-}
- 
+        setTitle("FoodSaver - My Reservations");
+        getContentPane().setBackground(background);
 
-/* Show Reservation Data */
+        HeadingLbl.setText("My Food Reservations");
+        HeadingLbl.setFont(new Font("SansSerif", Font.BOLD, 28));
+        HeadingLbl.setForeground(darkGreen);
 
-private void refreshReservationCards(String filter) {
+        JPanel[] cards = {firstPnl, jPanel3};
 
-    currentFilter = filter;
-    reservationListPanel.removeAll();
-
-    int count = 0;
-
-    for (Reservation r : manager.getAllReservations()) {
-
-        boolean complete =
-                "Complete".equalsIgnoreCase(r.getStatus());
-
-        if (filter.equals("All")
-                || (filter.equals("Active") && !complete)
-                || (filter.equals("Complete") && complete)) {
-
-            reservationListPanel.add(createReservationCard(r));
-
-            reservationListPanel.add(
-                    Box.createVerticalStrut(10));
-
-            count++;
+        for (JPanel card : cards) {
+            card.setBackground(white);
+            card.setBorder(BorderFactory.createCompoundBorder(
+                    BorderFactory.createLineBorder(new Color(215, 228, 216), 1),
+                    BorderFactory.createEmptyBorder(15, 15, 15, 15)
+            ));
         }
+
+        Panel1Pnl.setBackground(softGreen);
+        jPanel6.setBackground(softGreen);
+
+        JLabel[] details = {
+            ReservationIdLbl1, LocationLbl1, PickUpLbl1,
+            ReservationIdLbl2, LocationLbl2, PickUpLbl2
+        };
+
+        for (JLabel label : details) {
+            label.setFont(new Font("SansSerif", Font.PLAIN, 15));
+            label.setForeground(textColor);
+        }
+
+        JButton[] navigationButtons = {BackToDashboardBtn, NewRequestBtn};
+
+        for (JButton button : navigationButtons) {
+            button.setFont(new Font("SansSerif", Font.BOLD, 14));
+            button.setBackground(white);
+            button.setForeground(darkGreen);
+            button.setOpaque(true);
+            button.setContentAreaFilled(true);
+            button.setBorderPainted(false);
+            button.setFocusPainted(false);
+            button.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        }
+
+        JButton[] filters = {AllBtn, ActiveBtn, CompleteBtn};
+
+        for (JButton button : filters) {
+            button.setFont(new Font("SansSerif", Font.BOLD, 14));
+            button.setBackground(softGreen);
+            button.setForeground(darkGreen);
+            button.setOpaque(true);
+            button.setContentAreaFilled(true);
+            button.setBorderPainted(false);
+            button.setFocusPainted(false);
+            button.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        }
+
+        NewRequestBtn.setText("+ Add Request");
+        BackToDashboardBtn.setText("Home");
     }
 
-    if (count == 0) {
-        reservationListPanel.add(
-                new JLabel("No reservations found."));
+    private void showAllReservations() {
+        refreshReservationCards("All");
     }
 
-    reservationListPanel.revalidate();
-    reservationListPanel.repaint();
-}
+    private void showActiveReservations() {
+        refreshReservationCards("Active");
+    }
 
-private JPanel createReservationCard(Reservation r) {
+    private void showCompleteReservations() {
+        refreshReservationCards("Complete");
+    }
 
-    JPanel card = new JPanel(new BorderLayout(10, 10));
+    /* Show Reservation Data */
+    private void refreshReservationCards(String filter) {
 
-    card.setBackground(Color.WHITE);
+        currentFilter = filter;
+        reservationListPanel.removeAll();
 
-    card.setBorder(BorderFactory.createCompoundBorder(
-            BorderFactory.createLineBorder(
-                    new Color(200, 215, 200)),
-            BorderFactory.createEmptyBorder(15, 15, 15, 15)
-    ));
+        int count = 0;
 
-    card.setMaximumSize(
-            new Dimension(Integer.MAX_VALUE, 200));
+        for (Reservation r : manager.getAllReservations()) {
 
-    JLabel title = new JLabel(r.getFoodName());
+            boolean complete
+                    = "Complete".equalsIgnoreCase(r.getStatus());
 
-    title.setFont(new Font("SansSerif", Font.BOLD, 18));
-    title.setForeground(new Color(46, 125, 50));
+            if (filter.equals("All")
+                    || (filter.equals("Active") && !complete)
+                    || (filter.equals("Complete") && complete)) {
 
-    JPanel details = new JPanel(new GridLayout(4, 1, 5, 5));
+                reservationListPanel.add(createReservationCard(r));
 
-    details.setOpaque(false);
+                reservationListPanel.add(
+                        Box.createVerticalStrut(10));
 
-    details.add(new JLabel(
-            "Reservation ID: " + r.getReservationID()));
-
-    details.add(new JLabel(
-            "Location: " + r.getPickupLocation()));
-
-    details.add(new JLabel(
-            "Pickup: " + r.getPickupDate()
-            + " " + r.getPickupTime()));
-
-    details.add(new JLabel(
-            "Status: " + r.getStatus()));
-
-    JButton viewButton = new JButton("View");
-    JButton cancelButton = new JButton("Cancel");
-
-    viewButton.addActionListener(evt -> {
-
-        ViewGUI view = new ViewGUI(this, r);
-
-        view.setLocationRelativeTo(this);
-        view.setVisible(true);
-
-        this.setVisible(false);
-    });
-
-    cancelButton.setEnabled(
-            !"Complete".equalsIgnoreCase(r.getStatus()));
-
-    cancelButton.addActionListener(evt -> {
-
-        int confirm = JOptionPane.showConfirmDialog(
-                this,
-                "Are you sure you want to cancel this reservation?",
-                "Cancel Reservation",
-                JOptionPane.YES_NO_OPTION
-        );
-
-        if (confirm == JOptionPane.YES_OPTION) {
-
-            if (manager.deleteReservation(r.getReservationID())) {
-
-                if (manager.saveToFile()) {
-
-                    JOptionPane.showMessageDialog(this,
-                            "Reservation cancelled successfully!");
-
-                } else {
-
-                    manager.addReservation(r);
-
-                    JOptionPane.showMessageDialog(this,
-                            "Cancellation could not be saved.");
-                }
-
-                refreshReservationCards(currentFilter);
+                count++;
             }
         }
-    });
 
-    JPanel buttons = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+        if (count == 0) {
+            reservationListPanel.add(
+                    new JLabel("No reservations found."));
+        }
 
-    buttons.setOpaque(false);
-    buttons.add(cancelButton);
-    buttons.add(viewButton);
+        reservationListPanel.revalidate();
+        reservationListPanel.repaint();
+    }
 
-    card.add(title, BorderLayout.NORTH);
-    card.add(details, BorderLayout.CENTER);
-    card.add(buttons, BorderLayout.SOUTH);
+    private JPanel createReservationCard(Reservation r) {
 
-    return card;
-}
+        JPanel card = new JPanel(new BorderLayout(10, 10));
+
+        card.setBackground(Color.WHITE);
+
+        card.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(
+                        new Color(200, 215, 200)),
+                BorderFactory.createEmptyBorder(15, 15, 15, 15)
+        ));
+
+        card.setMaximumSize(
+                new Dimension(Integer.MAX_VALUE, 200));
+
+        JLabel title = new JLabel(r.getFoodName());
+
+        title.setFont(new Font("SansSerif", Font.BOLD, 18));
+        title.setForeground(new Color(46, 125, 50));
+
+        JPanel details = new JPanel(new GridLayout(4, 1, 5, 5));
+
+        details.setOpaque(false);
+
+        details.add(new JLabel(
+                "Reservation ID: " + r.getReservationID()));
+
+        details.add(new JLabel(
+                "Location: " + r.getPickupLocation()));
+
+        details.add(new JLabel(
+                "Pickup: " + r.getPickupDate()
+                + " " + r.getPickupTime()));
+
+        details.add(new JLabel(
+                "Status: " + r.getStatus()));
+
+        JButton viewButton = new JButton("View");
+        JButton cancelButton = new JButton("Cancel");
+
+        viewButton.addActionListener(evt -> {
+
+            ViewGUI view = new ViewGUI(this, r);
+
+            view.setLocationRelativeTo(this);
+            view.setVisible(true);
+
+            this.setVisible(false);
+        });
+
+        cancelButton.setEnabled(
+                !"Complete".equalsIgnoreCase(r.getStatus()));
+
+        cancelButton.addActionListener(evt -> {
+
+            int confirm = JOptionPane.showConfirmDialog(
+                    this,
+                    "Are you sure you want to cancel this reservation?",
+                    "Cancel Reservation",
+                    JOptionPane.YES_NO_OPTION
+            );
+
+            if (confirm == JOptionPane.YES_OPTION) {
+
+                if (manager.deleteReservation(r.getReservationID())) {
+
+                    if (manager.saveToFile()) {
+
+                        JOptionPane.showMessageDialog(this,
+                                "Reservation cancelled successfully!");
+
+                    } else {
+
+                        manager.addReservation(r);
+
+                        JOptionPane.showMessageDialog(this,
+                                "Cancellation could not be saved.");
+                    }
+
+                    refreshReservationCards(currentFilter);
+                }
+            }
+        });
+
+        JPanel buttons = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+
+        buttons.setOpaque(false);
+        buttons.add(cancelButton);
+        buttons.add(viewButton);
+
+        card.add(title, BorderLayout.NORTH);
+        card.add(details, BorderLayout.CENTER);
+        card.add(buttons, BorderLayout.SOUTH);
+
+        return card;
+    }
 
     /**
      * This method is called from within the constructor
      */
     @SuppressWarnings("unchecked")
 
-   
-   
+
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
@@ -489,42 +569,42 @@ private JPanel createReservationCard(Reservation r) {
 
     private void CancelBtn2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CancelBtn2ActionPerformed
         if (secondDisplayedReservation != null) {
-    int confirm = javax.swing.JOptionPane.showConfirmDialog(
-            this,
-            "Are you sure you want to cancel this reservation?",
-            "Cancel Reservation",
-            javax.swing.JOptionPane.YES_NO_OPTION
-    );
+            int confirm = javax.swing.JOptionPane.showConfirmDialog(
+                    this,
+                    "Are you sure you want to cancel this reservation?",
+                    "Cancel Reservation",
+                    javax.swing.JOptionPane.YES_NO_OPTION
+            );
 
-    if (confirm == javax.swing.JOptionPane.YES_OPTION) {
-       Reservation reservation = secondDisplayedReservation;
+            if (confirm == javax.swing.JOptionPane.YES_OPTION) {
+                Reservation reservation = secondDisplayedReservation;
 
-        manager.deleteReservation(reservation.getReservationID());
-        manager.saveToFile();
-        refreshReservationCards("All");
+                manager.deleteReservation(reservation.getReservationID());
+                manager.saveToFile();
+                refreshReservationCards("All");
 
-        javax.swing.JOptionPane.showMessageDialog(
-                this, "Reservation cancelled successfully!");
-    }
-}
+                javax.swing.JOptionPane.showMessageDialog(
+                        this, "Reservation cancelled successfully!");
+            }
+        }
     }//GEN-LAST:event_CancelBtn2ActionPerformed
 
     private void ViewBtn2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ViewBtn2ActionPerformed
         if (secondDisplayedReservation != null) {
-    ViewGUI view = new ViewGUI(this, secondDisplayedReservation);
-    view.setLocationRelativeTo(this);
-    view.setVisible(true);
-    this.setVisible(false);
-}
+            ViewGUI view = new ViewGUI(this, secondDisplayedReservation);
+            view.setLocationRelativeTo(this);
+            view.setVisible(true);
+            this.setVisible(false);
+        }
     }//GEN-LAST:event_ViewBtn2ActionPerformed
 
     private void ViewVBtn1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ViewVBtn1ActionPerformed
-       if (firstDisplayedReservation != null) {
-    ViewGUI view = new ViewGUI(this, firstDisplayedReservation);
-    view.setLocationRelativeTo(this);
-    view.setVisible(true);
-    this.setVisible(false);
-}
+        if (firstDisplayedReservation != null) {
+            ViewGUI view = new ViewGUI(this, firstDisplayedReservation);
+            view.setLocationRelativeTo(this);
+            view.setVisible(true);
+            this.setVisible(false);
+        }
     }//GEN-LAST:event_ViewVBtn1ActionPerformed
 
     private void BackToDashboardBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BackToDashboardBtnActionPerformed
@@ -546,23 +626,23 @@ private JPanel createReservationCard(Reservation r) {
     private void CancelBtn1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CancelBtn1ActionPerformed
         if (firstDisplayedReservation != null) {
 
-    int confirm = javax.swing.JOptionPane.showConfirmDialog(
-            this,
-            "Are you sure you want to cancel this reservation?",
-            "Cancel Reservation",
-            javax.swing.JOptionPane.YES_NO_OPTION
-    );
+            int confirm = javax.swing.JOptionPane.showConfirmDialog(
+                    this,
+                    "Are you sure you want to cancel this reservation?",
+                    "Cancel Reservation",
+                    javax.swing.JOptionPane.YES_NO_OPTION
+            );
 
-    if (confirm == javax.swing.JOptionPane.YES_OPTION) {
-        Reservation reservation = firstDisplayedReservation;
+            if (confirm == javax.swing.JOptionPane.YES_OPTION) {
+                Reservation reservation = firstDisplayedReservation;
 
-        manager.deleteReservation(reservation.getReservationID());
-        manager.saveToFile();
-        refreshReservationCards("All");
+                manager.deleteReservation(reservation.getReservationID());
+                manager.saveToFile();
+                refreshReservationCards("All");
 
-        javax.swing.JOptionPane.showMessageDialog(
-                this, "Reservation cancelled successfully!");
-       }
+                javax.swing.JOptionPane.showMessageDialog(
+                        this, "Reservation cancelled successfully!");
+            }
         }
     }//GEN-LAST:event_CancelBtn1ActionPerformed
 
