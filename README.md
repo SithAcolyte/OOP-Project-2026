@@ -38,7 +38,6 @@ Food Saver is a Java Swing desktop application designed to reduce food waste by 
 - Java
 - Java Swing
 - Apache NetBeans
-- Apache Ant
 - ArrayLists
 - Persistent text file storage
 - Git and GitHub
