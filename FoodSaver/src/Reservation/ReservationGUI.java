@@ -270,7 +270,7 @@ private JPanel createReservationCard(Reservation r) {
         NewRequestBtn.setText("+ New Request");
         NewRequestBtn.addActionListener(this::NewRequestBtnActionPerformed);
 
-        BackToDashboardBtn.setText("home");
+        BackToDashboardBtn.setText("Home");
         BackToDashboardBtn.addActionListener(this::BackToDashboardBtnActionPerformed);
 
         firstPnl.setBackground(new java.awt.Color(204, 204, 204));

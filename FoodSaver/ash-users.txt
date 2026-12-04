@@ -1,0 +1,31 @@
+ASH-USERS-1
+Donor|D001|Jamie Sisk|045123456|janedoe@gmail.com|123 Manger Street|Keep warm
+Donor|D002|The Green Kitchen|010000002|green.kitchen@example.com|12 Dawson Street Dublin|Collect from rear entrance
+Donor|D003|Sunrise Bakery|010000003|sunrise@example.com|24 Camden Street Dublin|Keep bread dry
+Donor|D004|Emma Murphy|010000004|emma.murphy@example.com|18 Rathmines Road Dublin|Ring doorbell on arrival
+Donor|D005|Dublin Fresh Foods|010000005|dublin.fresh@example.com|32 Capel Street Dublin|Keep refrigerated
+Donor|D006|The Daily Loaf|010000006|daily.loaf@example.com|15 Thomas Street Dublin|Collect before closing
+Donor|D007|Patrick Kelly|010000007|patrick.kelly@example.com|42 Clontarf Road Dublin|Bring collection bags
+Donor|D008|Harvest Cafe|010000008|harvest.cafe@example.com|21 Baggot Street Dublin|Collect from kitchen
+Donor|D009|Aoife Byrne|010000009|aoife.byrne@example.com|16 Drumcondra Road Dublin|Keep food upright
+Donor|D010|The Rolling Scone|010000010|rolling.scone@example.com|8 Grafton Street Dublin|Handle with care
+Donor|D011|Community Kitchen|010000011|community.kitchen@example.com|25 Pearse Street Dublin|Bring insulated containers
+Donor|D012|Sean O'Brien|010000012|sean.obrien@example.com|14 North Circular Road Dublin|Call before arrival
+Donor|D013|Emerald Bakery|010000013|emerald.bakery@example.com|37 Talbot Street Dublin|Keep in a cool dry place
+Donor|D014|The Healthy Plate|010000014|healthy.plate@example.com|19 Leeson Street Dublin|Keep refrigerated
+Donor|D015|Riverside Restaurant|010000015|riverside@example.com|28 Grand Canal Dock Dublin|Collect from reception
+Recipient|R001|Ashling Graham|043125679|ashling@gmail.com|Volunteer collection|
+Recipient|R002|Sarah Walsh|0800000002|sarah.walsh@example.com|Self-pickup|
+Recipient|R003|Michael Ryan|0800000003|michael.ryan@example.com|Volunteer collection|
+Recipient|R004|Ciara Nolan|0800000004|ciara.nolan@example.com|Self-pickup|
+Recipient|R005|Daniel Doyle|0800000005|daniel.doyle@example.com|Self-pickup|
+Recipient|R006|Sophie Brennan|0800000006|sophie.brennan@example.com|Volunteer collection|
+Recipient|R007|Conor Fitzgerald|0800000007|conor.fitzgerald@example.com|Self-pickup|
+Recipient|R008|Niamh Gallagher|0800000008|niamh.gallagher@example.com|Volunteer collection|
+Recipient|R009|Liam O'Connor|0800000009|liam.oconnor@example.com|Self-pickup|
+Recipient|R010|Rachel Kennedy|0800000010|rachel.kennedy@example.com|Volunteer collection|
+Recipient|R011|Jack Murray|0800000011|jack.murray@example.com|Self-pickup|
+Recipient|R012|Emily Clarke|0800000012|emily.clarke@example.com|Volunteer collection|
+Recipient|R013|Adam Quinn|0800000013|adam.quinn@example.com|Self-pickup|
+Recipient|R014|Megan Farrell|0800000014|megan.farrell@example.com|Volunteer collection|
+Recipient|R015|Dublin Community Food Bank|0800000015|foodbank@example.com|Volunteer collection|
