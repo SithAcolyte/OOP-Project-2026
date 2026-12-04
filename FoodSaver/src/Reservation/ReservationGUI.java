@@ -25,6 +25,7 @@ public class ReservationGUI extends javax.swing.JFrame {
      * Creates new form ReservationGUI
      */
     public ReservationGUI() {
+
         initComponents();
         manager.loadFromFile();
 
@@ -33,65 +34,67 @@ public class ReservationGUI extends javax.swing.JFrame {
 
         AllBtn.addActionListener(evt -> showAllReservations());
         ActiveBtn.addActionListener(evt -> showActiveReservations());
+        CompleteBtn.addActionListener(evt -> showCompleteReservations());
 
         refreshReservationCards("All");
     }
 
     private void setupDashboardLayout() {
 
-        JPanel mainPanel = new JPanel(new BorderLayout(20, 20));
-        mainPanel.setBackground(new Color(245, 248, 245));
-        mainPanel.setBorder(BorderFactory.createEmptyBorder(25, 30, 25, 30));
+        Color background = new Color(245, 248, 245);
 
-        // Heading and action buttons
+        JPanel mainPanel = new JPanel(new BorderLayout(20, 20));
+        mainPanel.setBackground(background);
+        mainPanel.setBorder(
+                BorderFactory.createEmptyBorder(25, 30, 25, 30));
+
         JPanel headingRow = new JPanel(new BorderLayout());
         headingRow.setOpaque(false);
 
-        JPanel actionButtons = new JPanel(new FlowLayout(FlowLayout.RIGHT, 10, 0));
+        JPanel actionButtons = new JPanel(
+                new FlowLayout(FlowLayout.RIGHT, 10, 0));
         actionButtons.setOpaque(false);
-        NewRequestBtn.setText("+ Add Request");
-        BackToDashboardBtn.setText("Home");
+
         actionButtons.add(BackToDashboardBtn);
         actionButtons.add(NewRequestBtn);
 
         headingRow.add(HeadingLbl, BorderLayout.WEST);
         headingRow.add(actionButtons, BorderLayout.EAST);
 
-        // Filter buttons
-        JPanel filterPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 0));
+        JPanel filterPanel = new JPanel(
+                new FlowLayout(FlowLayout.LEFT, 10, 0));
         filterPanel.setOpaque(false);
+
         filterPanel.add(AllBtn);
         filterPanel.add(ActiveBtn);
         filterPanel.add(CompleteBtn);
 
-        // Top section
         JPanel topPanel = new JPanel();
         topPanel.setLayout(new BoxLayout(topPanel, BoxLayout.Y_AXIS));
         topPanel.setOpaque(false);
+
         topPanel.add(headingRow);
         topPanel.add(Box.createVerticalStrut(20));
         topPanel.add(filterPanel);
 
-        // Dynamic reservation cards
         reservationListPanel = new JPanel();
         reservationListPanel.setLayout(
-                new BoxLayout(reservationListPanel, BoxLayout.Y_AXIS)
-        );
-        reservationListPanel.setBackground(new Color(245, 248, 245));
+                new BoxLayout(reservationListPanel, BoxLayout.Y_AXIS));
+        reservationListPanel.setBackground(background);
 
         JScrollPane scrollPane = new JScrollPane(reservationListPanel);
         scrollPane.setBorder(null);
         scrollPane.getVerticalScrollBar().setUnitIncrement(16);
-        scrollPane.getViewport().setBackground(new Color(245, 248, 245));
+        scrollPane.getViewport().setBackground(background);
+
+        firstPnl.setVisible(false);
+        jPanel3.setVisible(false);
 
         mainPanel.add(topPanel, BorderLayout.NORTH);
         mainPanel.add(scrollPane, BorderLayout.CENTER);
 
-        // Hide the two old example cards
-        firstPnl.setVisible(false);
-        jPanel3.setVisible(false);
-
         setContentPane(mainPanel);
+        setTitle("FoodSaver - My Reservations");
         setSize(1100, 800);
         setMinimumSize(new Dimension(850, 650));
         setLocationRelativeTo(null);
@@ -105,43 +108,26 @@ public class ReservationGUI extends javax.swing.JFrame {
         Color softGreen = new Color(225, 239, 226);
         Color textColor = new Color(45, 55, 48);
 
-        // Window
         setTitle("FoodSaver - My Reservations");
-        setSize(1100, 800);
-        setMinimumSize(new Dimension(950, 700));
-        setLocationRelativeTo(null);
-
         getContentPane().setBackground(background);
 
-        // Main heading
         HeadingLbl.setText("My Food Reservations");
         HeadingLbl.setFont(new Font("SansSerif", Font.BOLD, 28));
         HeadingLbl.setForeground(darkGreen);
 
-        // Reservation cards
         JPanel[] cards = {firstPnl, jPanel3};
 
         for (JPanel card : cards) {
             card.setBackground(white);
             card.setBorder(BorderFactory.createCompoundBorder(
-                    BorderFactory.createLineBorder(
-                            new Color(215, 228, 216), 1),
+                    BorderFactory.createLineBorder(new Color(215, 228, 216), 1),
                     BorderFactory.createEmptyBorder(15, 15, 15, 15)
             ));
         }
 
-        // Inner panels
         Panel1Pnl.setBackground(softGreen);
         jPanel6.setBackground(softGreen);
 
-        // Food names
-        jLabel4.setFont(new Font("SansSerif", Font.BOLD, 21));
-        jLabel4.setForeground(darkGreen);
-
-        FoodLbl2.setFont(new Font("SansSerif", Font.BOLD, 21));
-        FoodLbl2.setForeground(darkGreen);
-
-        // Reservation information
         JLabel[] details = {
             ReservationIdLbl1, LocationLbl1, PickUpLbl1,
             ReservationIdLbl2, LocationLbl2, PickUpLbl2
@@ -152,29 +138,12 @@ public class ReservationGUI extends javax.swing.JFrame {
             label.setForeground(textColor);
         }
 
-        // Buttons
-        JButton[] buttons = {
-            NewRequestBtn, BackToDashboardBtn,
-            AllBtn, ActiveBtn, CompleteBtn,
-            CancelBtn1, CancelBtn2, ViewVBtn1, ViewBtn2
-        };
-
-        for (JButton button : buttons) {
-            button.setFont(new Font("SansSerif", Font.BOLD, 14));
-            button.setFocusPainted(false);
-            button.setCursor(new Cursor(Cursor.HAND_CURSOR));
-        }
-
-        // Main action buttons
-        // Home and New Request buttons
         JButton[] navigationButtons = {BackToDashboardBtn, NewRequestBtn};
 
         for (JButton button : navigationButtons) {
             button.setFont(new Font("SansSerif", Font.BOLD, 14));
-
-            button.setBackground(Color.WHITE);
-            button.setForeground(new Color(48, 91, 65));
-
+            button.setBackground(white);
+            button.setForeground(darkGreen);
             button.setOpaque(true);
             button.setContentAreaFilled(true);
             button.setBorderPainted(false);
@@ -182,62 +151,21 @@ public class ReservationGUI extends javax.swing.JFrame {
             button.setCursor(new Cursor(Cursor.HAND_CURSOR));
         }
 
-// Home button
-        BackToDashboardBtn.setForeground(new Color(48, 91, 65));
-        BackToDashboardBtn.setBorderPainted(false);
-
-// View buttons (old example cards)
-        ViewVBtn1.setBackground(new Color(48, 91, 65));
-        ViewVBtn1.setForeground(Color.WHITE);
-
-        ViewBtn2.setBackground(new Color(48, 91, 65));
-        ViewBtn2.setForeground(Color.WHITE);
-
-// Cancel buttons
-        CancelBtn1.setBackground(new Color(250, 235, 232));
-        CancelBtn2.setBackground(new Color(250, 235, 232));
-        CancelBtn1.setForeground(new Color(160, 65, 55));
-        CancelBtn2.setForeground(new Color(160, 65, 55));
-
-// Filter buttons
         JButton[] filters = {AllBtn, ActiveBtn, CompleteBtn};
 
         for (JButton button : filters) {
-            button.setBackground(new Color(225, 239, 226));
-            button.setForeground(new Color(48, 91, 65));
-            button.setBorderPainted(false);
-            button.setOpaque(true);
-            button.setContentAreaFilled(true);
-        }
-
-        // Dashboard background
-        getContentPane().setBackground(background);
-
-        // Fix button text visibility
-        JButton[] allButtons = {
-            NewRequestBtn, BackToDashboardBtn,
-            AllBtn, ActiveBtn, CompleteBtn,
-            CancelBtn1, CancelBtn2, ViewVBtn1, ViewBtn2
-        };
-
-        for (JButton button : allButtons) {
             button.setFont(new Font("SansSerif", Font.BOLD, 14));
+            button.setBackground(softGreen);
+            button.setForeground(darkGreen);
             button.setOpaque(true);
             button.setContentAreaFilled(true);
             button.setBorderPainted(false);
             button.setFocusPainted(false);
-            button.setEnabled(true);
+            button.setCursor(new Cursor(Cursor.HAND_CURSOR));
         }
 
         NewRequestBtn.setText("+ Add Request");
         BackToDashboardBtn.setText("Home");
-        AllBtn.setText("All");
-        ActiveBtn.setText("Active");
-        CompleteBtn.setText("Complete");
-        CancelBtn1.setText("Cancel");
-        CancelBtn2.setText("Cancel");
-        ViewVBtn1.setText("View");
-        ViewBtn2.setText("View");
     }
 
     private void showAllReservations() {
@@ -252,164 +180,136 @@ public class ReservationGUI extends javax.swing.JFrame {
         refreshReservationCards("Complete");
     }
 
-    // Display reservation data
+    /* Show Reservation Data */
     private void refreshReservationCards(String filter) {
 
         currentFilter = filter;
         reservationListPanel.removeAll();
 
-        java.util.ArrayList<Reservation> reservations
-                = new java.util.ArrayList<>();
+        int count = 0;
 
         for (Reservation r : manager.getAllReservations()) {
 
-            if (filter.equals("All")) {
-                reservations.add(r);
+            boolean complete
+                    = "Complete".equalsIgnoreCase(r.getStatus());
 
-            } else if (filter.equals("Active")
-                    && !"Complete".equalsIgnoreCase(r.getStatus())) {
-                reservations.add(r);
+            if (filter.equals("All")
+                    || (filter.equals("Active") && !complete)
+                    || (filter.equals("Complete") && complete)) {
 
-            } else if (filter.equals("Complete")
-                    && "Complete".equalsIgnoreCase(r.getStatus())) {
-                reservations.add(r);
+                reservationListPanel.add(createReservationCard(r));
+
+                reservationListPanel.add(
+                        Box.createVerticalStrut(10));
+
+                count++;
             }
         }
 
-        if (reservations.isEmpty()) {
-            JLabel emptyLabel = new JLabel("No reservations found.");
-            emptyLabel.setFont(new Font("SansSerif", Font.PLAIN, 17));
-            emptyLabel.setForeground(new Color(100, 110, 100));
-            emptyLabel.setAlignmentX(Component.LEFT_ALIGNMENT);
-
-            reservationListPanel.add(Box.createVerticalStrut(20));
-            reservationListPanel.add(emptyLabel);
-
-        } else {
-
-            for (Reservation r : reservations) {
-
-                JPanel card = new JPanel(new BorderLayout(15, 10));
-                card.setBackground(Color.WHITE);
-                card.setBorder(BorderFactory.createCompoundBorder(
-                        BorderFactory.createLineBorder(
-                                new Color(215, 228, 216)
-                        ),
-                        BorderFactory.createEmptyBorder(18, 20, 18, 20)
-                ));
-
-                card.setMaximumSize(new Dimension(Integer.MAX_VALUE, 170));
-                card.setAlignmentX(Component.LEFT_ALIGNMENT);
-
-                // Reservation details
-                JPanel details = new JPanel();
-                details.setLayout(new BoxLayout(details, BoxLayout.Y_AXIS));
-                details.setOpaque(false);
-
-                JLabel foodName = new JLabel(r.getFoodName());
-                foodName.setFont(new Font("SansSerif", Font.BOLD, 21));
-                foodName.setForeground(new Color(48, 91, 65));
-
-                JLabel id = new JLabel(
-                        "Reservation ID: " + r.getReservationID()
-                );
-
-                JLabel location = new JLabel(
-                        "Location: " + r.getPickupLocation()
-                );
-
-                JLabel pickup = new JLabel(
-                        "Pickup: " + r.getPickupDate() + " " + r.getPickupTime()
-                );
-
-                JLabel status = new JLabel("Status: " + r.getStatus());
-
-                details.add(foodName);
-                details.add(Box.createVerticalStrut(8));
-                details.add(id);
-                details.add(location);
-                details.add(pickup);
-                details.add(status);
-
-                // Card buttons
-                JPanel buttons = new JPanel(
-                        new FlowLayout(FlowLayout.RIGHT)
-                );
-                buttons.setOpaque(false);
-
-                JButton viewButton = new JButton("View");
-                JButton cancelButton = new JButton("Cancel");
-
-// View button styling
-                viewButton.setFont(new Font("SansSerif", Font.BOLD, 14));
-                viewButton.setBackground(new Color(48, 91, 65));
-                viewButton.setForeground(Color.WHITE);
-                viewButton.setOpaque(true);
-                viewButton.setContentAreaFilled(true);
-                viewButton.setBorderPainted(false);
-                viewButton.setFocusPainted(false);
-                viewButton.setEnabled(true);
-
-// Cancel button styling
-                cancelButton.setFont(new Font("SansSerif", Font.BOLD, 14));
-                cancelButton.setBackground(new Color(250, 235, 232));
-                cancelButton.setForeground(new Color(160, 65, 55));
-                cancelButton.setOpaque(true);
-                cancelButton.setContentAreaFilled(true);
-                cancelButton.setBorderPainted(false);
-                cancelButton.setFocusPainted(false);
-
-                viewButton.setBackground(new Color(48, 91, 65));
-                viewButton.setForeground(Color.WHITE);
-                viewButton.setFocusPainted(false);
-
-                cancelButton.setBackground(new Color(250, 235, 232));
-                cancelButton.setForeground(new Color(160, 65, 55));
-                cancelButton.setFocusPainted(false);
-
-                buttons.add(cancelButton);
-                buttons.add(viewButton);
-
-                // View reservation
-                viewButton.addActionListener(evt -> {
-                    ViewGUI viewPage = new ViewGUI(this, r);
-                    viewPage.setLocationRelativeTo(this);
-                    viewPage.setVisible(true);
-                    this.setVisible(false);
-                });
-
-                // Cancel reservation
-                cancelButton.addActionListener(evt -> {
-
-                    int confirm = JOptionPane.showConfirmDialog(
-                            this,
-                            "Are you sure you want to cancel this reservation?",
-                            "Cancel Reservation",
-                            JOptionPane.YES_NO_OPTION
-                    );
-
-                    if (confirm == JOptionPane.YES_OPTION) {
-                        manager.deleteReservation(r.getReservationID());
-                        manager.saveToFile();
-                        refreshReservationCards(currentFilter);
-
-                        JOptionPane.showMessageDialog(
-                                this,
-                                "Reservation cancelled successfully!"
-                        );
-                    }
-                });
-
-                card.add(details, BorderLayout.CENTER);
-                card.add(buttons, BorderLayout.SOUTH);
-
-                reservationListPanel.add(card);
-                reservationListPanel.add(Box.createVerticalStrut(15));
-            }
+        if (count == 0) {
+            reservationListPanel.add(
+                    new JLabel("No reservations found."));
         }
 
         reservationListPanel.revalidate();
         reservationListPanel.repaint();
+    }
+
+    private JPanel createReservationCard(Reservation r) {
+
+        JPanel card = new JPanel(new BorderLayout(10, 10));
+
+        card.setBackground(Color.WHITE);
+
+        card.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(
+                        new Color(200, 215, 200)),
+                BorderFactory.createEmptyBorder(15, 15, 15, 15)
+        ));
+
+        card.setMaximumSize(
+                new Dimension(Integer.MAX_VALUE, 200));
+
+        JLabel title = new JLabel(r.getFoodName());
+
+        title.setFont(new Font("SansSerif", Font.BOLD, 18));
+        title.setForeground(new Color(46, 125, 50));
+
+        JPanel details = new JPanel(new GridLayout(4, 1, 5, 5));
+
+        details.setOpaque(false);
+
+        details.add(new JLabel(
+                "Reservation ID: " + r.getReservationID()));
+
+        details.add(new JLabel(
+                "Location: " + r.getPickupLocation()));
+
+        details.add(new JLabel(
+                "Pickup: " + r.getPickupDate()
+                + " " + r.getPickupTime()));
+
+        details.add(new JLabel(
+                "Status: " + r.getStatus()));
+
+        JButton viewButton = new JButton("View");
+        JButton cancelButton = new JButton("Cancel");
+
+        viewButton.addActionListener(evt -> {
+
+            ViewGUI view = new ViewGUI(this, r);
+
+            view.setLocationRelativeTo(this);
+            view.setVisible(true);
+
+            this.setVisible(false);
+        });
+
+        cancelButton.setEnabled(
+                !"Complete".equalsIgnoreCase(r.getStatus()));
+
+        cancelButton.addActionListener(evt -> {
+
+            int confirm = JOptionPane.showConfirmDialog(
+                    this,
+                    "Are you sure you want to cancel this reservation?",
+                    "Cancel Reservation",
+                    JOptionPane.YES_NO_OPTION
+            );
+
+            if (confirm == JOptionPane.YES_OPTION) {
+
+                if (manager.deleteReservation(r.getReservationID())) {
+
+                    if (manager.saveToFile()) {
+
+                        JOptionPane.showMessageDialog(this,
+                                "Reservation cancelled successfully!");
+
+                    } else {
+
+                        manager.addReservation(r);
+
+                        JOptionPane.showMessageDialog(this,
+                                "Cancellation could not be saved.");
+                    }
+
+                    refreshReservationCards(currentFilter);
+                }
+            }
+        });
+
+        JPanel buttons = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+
+        buttons.setOpaque(false);
+        buttons.add(cancelButton);
+        buttons.add(viewButton);
+
+        card.add(title, BorderLayout.NORTH);
+        card.add(details, BorderLayout.CENTER);
+        card.add(buttons, BorderLayout.SOUTH);
+
+        return card;
     }
 
     /**
@@ -447,10 +347,10 @@ public class ReservationGUI extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        NewRequestBtn.setText("+ Add Request");
+        NewRequestBtn.setText("+ New Request");
         NewRequestBtn.addActionListener(this::NewRequestBtnActionPerformed);
 
-        BackToDashboardBtn.setText("home");
+        BackToDashboardBtn.setText("Home");
         BackToDashboardBtn.addActionListener(this::BackToDashboardBtnActionPerformed);
 
         firstPnl.setBackground(new java.awt.Color(204, 204, 204));
@@ -508,7 +408,7 @@ public class ReservationGUI extends javax.swing.JFrame {
                             .addComponent(LocationLbl1)
                             .addComponent(ReservationIdLbl1)
                             .addComponent(PickUpLbl1))))
-                .addContainerGap(25, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         firstPnlLayout.setVerticalGroup(
             firstPnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -629,16 +529,16 @@ public class ReservationGUI extends javax.swing.JFrame {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(layout.createSequentialGroup()
-                                .addComponent(ActiveBtn)
-                                .addGap(0, 0, Short.MAX_VALUE))
-                            .addGroup(layout.createSequentialGroup()
                                 .addGap(0, 0, Short.MAX_VALUE)
                                 .addComponent(BackToDashboardBtn)
-                                .addGap(26, 26, 26)
-                                .addComponent(NewRequestBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 151, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                                .addGap(37, 37, 37)
+                                .addComponent(NewRequestBtn))
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(ActiveBtn)
+                                .addGap(0, 0, Short.MAX_VALUE))))
                     .addComponent(firstPnl, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(jPanel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addContainerGap())
+                .addGap(25, 25, 25))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)

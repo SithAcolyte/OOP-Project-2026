@@ -3,121 +3,126 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package Reservation;
+
+import javax.swing.JFrame;
+import javax.swing.WindowConstants;
+import java.io.File;
 import java.awt.*;
 import javax.swing.*;
+import javax.swing.border.*;
 
 /**
  *
  * @author chaca
  */
 public class NewRequestGUI extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(NewRequestGUI.class.getName());
 
     /**
      * Creates new form NewRequestGUI
      */
+    private JFrame previousPage;
+
     public NewRequestGUI() {
-        
         initComponents();
         styleForm();
-    } 
-    
-    
-private void styleForm() {
-
-    Color background = new Color(245, 248, 245);
-    Color darkGreen = new Color(48, 91, 65);
-    Color softGreen = new Color(225, 239, 226);
-    Color textColor = new Color(45, 55, 48);
-
-    getContentPane().setBackground(background);
-
-    // Window
-    setTitle("FoodSaver - Make a Reservation");
-    setSize(780, 820);
-    setMinimumSize(new Dimension(720, 760));
-    setLocationRelativeTo(null);
-
-    // Main title
-    jLabel1.setFont(new Font("SansSerif", Font.BOLD, 28));
-    jLabel1.setForeground(darkGreen);
-
-    jLabel2.setFont(new Font("SansSerif", Font.PLAIN, 15));
-    jLabel2.setForeground(Color.GRAY);
-
-    // Section headings
-    JLabel[] headings = {
-        jLabel3, jLabel5, jLabel7, jLabel11
-    };
-
-    for (JLabel label : headings) {
-        label.setFont(new Font("SansSerif", Font.BOLD, 19));
-        label.setForeground(darkGreen);
     }
 
-    // Field labels
-    JLabel[] labels = {
-        jLabel4, jLabel6, jLabel8, jLabel9, jLabel10
-    };
-
-    for (JLabel label : labels) {
-        label.setFont(new Font("SansSerif", Font.BOLD, 15));
-        label.setForeground(textColor);
+    public NewRequestGUI(String foodName, String requesterName, JFrame previousPage) {
+        this();
+        this.previousPage = previousPage;
+        jTextField2.setText(foodName);
+        jTextField2.setEditable(false);
+        jTextField3.setText(requesterName);
+        jTextField3.setEditable(false);
+        setLocationRelativeTo(null);
+        setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
+        addWindowListener(new java.awt.event.WindowAdapter() {
+            @Override
+            public void windowClosing(java.awt.event.WindowEvent e) {
+                previousPage.setVisible(true);
+                dispose();
+            }
+        });
     }
 
-    // Text fields
-    JTextField[] fields = {
-        jTextField1, jTextField2, jTextField3,
-        jTextField4, jTextField5
-    };
+    private void styleForm() {
 
-    for (JTextField field : fields) {
-        field.setFont(new Font("SansSerif", Font.PLAIN, 15));
-        field.setBackground(Color.WHITE);
-        field.setForeground(textColor);
+        Color background = new Color(245, 248, 245);
+        Color darkGreen = new Color(48, 91, 65);
+        Color softGreen = new Color(225, 239, 226);
+        Color textColor = new Color(45, 55, 48);
 
-        field.setBorder(BorderFactory.createCompoundBorder(
-            BorderFactory.createLineBorder(
-                new Color(205, 218, 207), 1),
-            BorderFactory.createEmptyBorder(8, 10, 8, 10)
-        ));
+        getContentPane().setBackground(background);
+
+        jLabel1.setForeground(darkGreen);
+        jLabel1.setFont(new Font("SansSerif", Font.BOLD, 28));
+
+        jLabel2.setForeground(textColor);
+
+        JLabel[] headings = {jLabel3, jLabel5, jLabel7, jLabel11};
+
+        for (JLabel label : headings) {
+            label.setForeground(darkGreen);
+            label.setFont(new Font("SansSerif", Font.BOLD, 18));
+        }
+
+        JLabel[] labels = {
+            jLabel4, jLabel6, jLabel8, jLabel9, jLabel10
+        };
+
+        for (JLabel label : labels) {
+            label.setForeground(textColor);
+            label.setFont(new Font("SansSerif", Font.BOLD, 13));
+        }
+
+        JTextField[] fields = {
+            jTextField1, jTextField2, jTextField3,
+            jTextField4, jTextField5
+        };
+
+        for (JTextField field : fields) {
+            field.setFont(new Font("SansSerif", Font.PLAIN, 14));
+            field.setBackground(Color.WHITE);
+            field.setForeground(textColor);
+            field.setBorder(BorderFactory.createCompoundBorder(
+                    BorderFactory.createLineBorder(new Color(210, 225, 211)),
+                    BorderFactory.createEmptyBorder(8, 10, 8, 10)
+            ));
+        }
+
+        JRadioButton[] radios = {jRadioButton1, jRadioButton2};
+
+        for (JRadioButton radio : radios) {
+            radio.setBackground(background);
+            radio.setForeground(textColor);
+            radio.setFont(new Font("SansSerif", Font.PLAIN, 14));
+        }
+
+        JButton[] buttons = {jButton1, jButton2};
+
+        for (JButton button : buttons) {
+            button.setFont(new Font("SansSerif", Font.BOLD, 14));
+            button.setFocusPainted(false);
+            button.setBorderPainted(false);
+            button.setOpaque(true);
+            button.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        }
+
+        jButton1.setText("Submit Reservation");
+        jButton1.setBackground(darkGreen);
+        jButton1.setForeground(Color.WHITE);
+
+        jButton2.setText("Cancel");
+        jButton2.setBackground(softGreen);
+        jButton2.setForeground(darkGreen);
+
+        setTitle("FoodSaver - Make a Reservation");
+        setSize(750, 850);
+        setMinimumSize(new Dimension(700, 800));
+        setLocationRelativeTo(null);
     }
-
-    // Collection method
-    jRadioButton1.setFont(new Font("SansSerif", Font.PLAIN, 15));
-    jRadioButton2.setFont(new Font("SansSerif", Font.PLAIN, 15));
-
-    jRadioButton1.setBackground(background);
-    jRadioButton2.setBackground(background);
-
-    // Buttons
-    // Buttons
-jButton1.setText("Submit Reservation");
-jButton1.setFont(new Font("SansSerif", Font.BOLD, 14));
-jButton1.setPreferredSize(new Dimension(170, 40));
-jButton1.setBackground(darkGreen);
-jButton1.setForeground(Color.WHITE);
-jButton1.setOpaque(true);
-jButton1.setContentAreaFilled(true);
-jButton1.setBorderPainted(false);
-jButton1.setFocusPainted(false);
-jButton1.setCursor(new Cursor(Cursor.HAND_CURSOR));
-
-jButton2.setText("Cancel");
-jButton2.setFont(new Font("SansSerif", Font.BOLD, 14));
-jButton2.setPreferredSize(new Dimension(110, 40));
-jButton2.setBackground(softGreen);
-jButton2.setForeground(darkGreen);
-jButton2.setOpaque(true);
-jButton2.setContentAreaFilled(true);
-jButton2.setBorderPainted(false);
-jButton2.setFocusPainted(false);
-jButton2.setCursor(new Cursor(Cursor.HAND_CURSOR));
-}
-
-    
-    
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -315,121 +320,141 @@ jButton2.setCursor(new Cursor(Cursor.HAND_CURSOR));
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
         String foodName = jTextField2.getText().trim();
-    String requesterName = jTextField3.getText().trim();
-    String location = jTextField1.getText().trim();
-    String pickupDate = jTextField5.getText().trim();
-    String pickupTime = jTextField4.getText().trim();
+        String requesterName = jTextField3.getText().trim();
+        String location = jTextField1.getText().trim();
+        String pickupDate = jTextField5.getText().trim();
+        String pickupTime = jTextField4.getText().trim();
 
-    // Check empty fields
-    if (foodName.isEmpty() || requesterName.isEmpty()
-            || location.isEmpty() || pickupDate.isEmpty()
-            || pickupTime.isEmpty()
-            || foodName.startsWith("Enter ")
-            || requesterName.startsWith("Enter ")
-            || location.startsWith("Enter ")
-            || pickupDate.startsWith("Enter ")
-            || pickupTime.startsWith("Enter ")) {
+        // Check empty fields
+        if (foodName.isEmpty() || requesterName.isEmpty()
+                || location.isEmpty() || pickupDate.isEmpty()
+                || pickupTime.isEmpty()
+                || foodName.startsWith("Enter ")
+                || requesterName.startsWith("Enter ")
+                || location.startsWith("Enter ")
+                || pickupDate.startsWith("Enter ")
+                || pickupTime.startsWith("Enter ")) {
 
-        javax.swing.JOptionPane.showMessageDialog(this,
-                "Please fill in all fields.");
-        return;
-    }
-
-    // Check collection method
-    if (!jRadioButton1.isSelected()
-            && !jRadioButton2.isSelected()) {
-
-        javax.swing.JOptionPane.showMessageDialog(this,
-                "Please select a collection method.");
-        return;
-    }
-
-    // Generate unique reservation ID
-    int number = 1;
-    String reservationID;
-
-    do {
-        reservationID = String.format("FS%03d", number);
-        number++;
-    } while (ReservationGUI.manager.searchReservation(reservationID) != null);
-
-    Reservation reservation;
-
-    // Self Pickup
-    if (jRadioButton1.isSelected()) {
-
-        reservation = new SelfPickupReservation(
-                reservationID,
-                foodName,
-                requesterName,
-                location,
-                pickupDate,
-                pickupTime
-        );
-
-    } else {
-
-        // Ask for proxy information
-        String proxyName = javax.swing.JOptionPane.showInputDialog(
-                this, "Enter proxy name:");
-
-        if (proxyName == null || proxyName.trim().isEmpty()) {
-            return;
-        }
-
-        String relationship = javax.swing.JOptionPane.showInputDialog(
-                this, "Enter relationship (Friend/Family):");
-
-        if (relationship == null || relationship.trim().isEmpty()) {
-            return;
-        }
-
-        reservation = new ProxyPickupReservation(
-                reservationID,
-                foodName,
-                requesterName,
-                location,
-                pickupDate,
-                pickupTime,
-                proxyName.trim(),
-                relationship.trim()
-        );
-    }
-
-    // Add reservation to ArrayList
-    boolean added = ReservationGUI.manager.addReservation(reservation);
-
-    if (added) {
-
-        boolean saved = ReservationGUI.manager.saveToFile();
-
-        if (saved) {
             javax.swing.JOptionPane.showMessageDialog(this,
-            "Reservation created successfully!\n"
-            + "Reservation ID: " + reservationID);
+                    "Please fill in all fields.");
+            return;
+        }
 
-    ReservationGUI page = new ReservationGUI();
-    page.setLocationRelativeTo(null);
-    page.setVisible(true);
+        // Check collection method
+        if (!jRadioButton1.isSelected()
+                && !jRadioButton2.isSelected()) {
 
-    this.dispose();
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Please select a collection method.");
+            return;
+        }
+
+        File reservationFile = new File("reservations.txt");
+
+        if (reservationFile.exists()) {
+            if (!ReservationGUI.manager.loadFromFile()) {
+                javax.swing.JOptionPane.showMessageDialog(this,
+                        "Existing reservations could not be loaded");
+                return;
+            }
+        }
+
+        // Generate unique reservation ID
+        int number = 1;
+        String reservationID;
+
+        do {
+            reservationID = String.format("FS%03d", number);
+            number++;
+        } while (ReservationGUI.manager.searchReservation(reservationID) != null);
+
+        Reservation reservation;
+
+        // Self Pickup
+        if (jRadioButton1.isSelected()) {
+
+            reservation = new SelfPickupReservation(
+                    reservationID,
+                    foodName,
+                    requesterName,
+                    location,
+                    pickupDate,
+                    pickupTime
+            );
+
         } else {
-            javax.swing.JOptionPane.showMessageDialog(this,
-                    "Reservation added, but file could not be saved.");
+
+            // Ask for proxy information
+            String proxyName = javax.swing.JOptionPane.showInputDialog(
+                    this, "Enter proxy name:");
+
+            if (proxyName == null || proxyName.trim().isEmpty()) {
+                return;
+            }
+
+            String relationship = javax.swing.JOptionPane.showInputDialog(
+                    this, "Enter relationship (Friend/Family):");
+
+            if (relationship == null || relationship.trim().isEmpty()) {
+                return;
+            }
+
+            reservation = new ProxyPickupReservation(
+                    reservationID,
+                    foodName,
+                    requesterName,
+                    location,
+                    pickupDate,
+                    pickupTime,
+                    proxyName.trim(),
+                    relationship.trim()
+            );
         }
 
-    } else {
-        javax.swing.JOptionPane.showMessageDialog(this,
-                "Reservation could not be created.");
-    }
+        // Add reservation to ArrayList
+        boolean added = ReservationGUI.manager.addReservation(reservation);
+
+        if (added) {
+
+            boolean saved = ReservationGUI.manager.saveToFile();
+
+            if (saved) {
+                javax.swing.JOptionPane.showMessageDialog(this,
+                        "Reservation created successfully!\n"
+                        + "Reservation ID: " + reservationID);
+
+                if (previousPage != null) {
+                    previousPage.setVisible(true);
+                } else {
+                    ReservationGUI page = new ReservationGUI();
+                    page.setLocationRelativeTo(null);
+                    page.setVisible(true);
+                }
+
+                this.dispose();
+            } else {
+                javax.swing.JOptionPane.showMessageDialog(this,
+                        "Reservation added, but file could not be saved.");
+            }
+
+        } else {
+            // Remove the unsaved reservation from memory
+            ReservationGUI.manager.deleteReservation(reservationID);
+
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Reservation could not be saved.");
+        }
 
     }//GEN-LAST:event_jButton1ActionPerformed
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
-       ReservationGUI previousPage = new ReservationGUI();
-    previousPage.setLocationRelativeTo(null);
-    previousPage.setVisible(true);
-    this.dispose();
+        if (previousPage != null) {
+            previousPage.setVisible(true);
+        } else {
+            ReservationGUI page = new ReservationGUI();
+            page.setLocationRelativeTo(null);
+            page.setVisible(true);
+        }
     }//GEN-LAST:event_jButton2ActionPerformed
 
     /**
